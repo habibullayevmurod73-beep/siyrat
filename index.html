@@ -1589,7 +1589,7 @@ function renderHome(){
   </div>
   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>🔥 Ketma-ket kunlar: ${st}</b><span class="muted">Har kuni ozgina o'rganing</span></div><div class="streak">${strip}</div></div>
   <div class="grid2">
-   <div class="tile" onclick="startCards()"><span class="i">🃏</span><b>Takrorlash</b><small>${due} ta karta kutmoqda</small></div>
+   <div class="tile" onclick="startCards()"><span class="i">🔁</span><b>Takrorlash</b><small>${due} ta karta kutmoqda</small></div>
    <div class="tile" onclick="go('mashq');quickTest()"><span class="i">⚡</span><b>Kunlik test</b><small>10 ta tasodifiy savol</small></div>
    <div class="tile" onclick="go('mashq');startChrono()"><span class="i">⏳</span><b>Xronologiya</b><small>Voqealarni tartiblang</small></div>
    <div class="tile" onclick="go('mashq');startWho()"><span class="i">⭐</span><b>Bu qaysi sahoba?</b><small>Belgilaridan toping</small></div>
@@ -1696,7 +1696,7 @@ function testHome(){
   $("#testBody").innerHTML=`
    <div class="hero" style="padding:20px 16px"><div style="font-size:34px">🎯</div><h2>Mashq markazi</h2><p>${QS.length} ta savol · 6 xil mashq turi</p></div>
    <div class="grid2" style="margin-top:14px">
-    <div class="tile" onclick="startCards()"><span class="i">🃏</span><b>Takrorlash kartalari</b><small>${due} ta navbatda</small></div>
+    <div class="tile" onclick="startCards()"><span class="i">🔁</span><b>Takrorlash kartalari</b><small>${due} ta navbatda</small></div>
     <div class="tile" onclick="startChrono()"><span class="i">⏳</span><b>Xronologiya</b><small>Voqealar tartibi</small></div>
     <div class="tile" onclick="startWho()"><span class="i">⭐</span><b>Bu qaysi sahoba?</b><small>Belgilar bo'yicha</small></div>
     <div class="tile" onclick="startTF()"><span class="i">⚖️</span><b>To'g'ri / Noto'g'ri</b><small>Tezkor tekshiruv</small></div>
@@ -1792,7 +1792,7 @@ function startCards(){
 }
 function renderCard(){
   const q=C.list[C.i],b=store.get("box",{}),bx=(b[q[1]]||{b:0}).b;
-  $("#testBody").innerHTML=`<div class="qhead"><span>🃏 Takrorlash · quti ${bx}/5</span><span>${C.i+1} / ${C.list.length}</span></div>
+  $("#testBody").innerHTML=`<div class="qhead"><span>🔁 Takrorlash · quti ${bx}/5</span><span>${C.i+1} / ${C.list.length}</span></div>
    <div class="pbar"><i style="width:${C.i/C.list.length*100}%"></i></div>
    <div class="card flash ${C.back?"back":""}" id="fc">${C.back?`<div><div style="font-size:21px">${q[2][0]}</div><p style="font-weight:400;font-size:14.5px;color:#d5e8df">${q[3]}</p></div>`:`<div>${q[1]}</div>`}<div class="hint">${C.back?"":"👆 Javobni ko'rish uchun bosing"}</div></div>
    ${C.back?`<div class="row"><button class="btn sec" id="cNo" style="border-color:var(--bad);color:var(--bad)">✘ Bilmadim</button><button class="btn" id="cYes">✔ Bildim</button></div>`:`<button class="btn" id="cShow">Javobni ko'rish</button>`}
@@ -1809,7 +1809,7 @@ function rate(ok){
   if(ok){x.b=Math.min(5,x.b+1);x.d=t+INT[x.b];C.known++;P.addXP(5)}else{x.b=1;x.d=t+1;C.list.push(q);P.day()}
   b[q[1]]=x;store.set("box",b);C.i++;C.back=false;
   if(C.i<C.list.length)renderCard();
-  else{$("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:52px">🃏</div><h2>Takrorlash tugadi!</h2><p>${C.known} ta karta yodlandi · +${C.known*5} ⭐</p></div><button class="btn" onclick="testHome()">Mashq menyusi</button>`;checkBadges()}
+  else{$("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:52px">🔁</div><h2>Takrorlash tugadi!</h2><p>${C.known} ta karta yodlandi · +${C.known*5} ⭐</p></div><button class="btn" onclick="testHome()">Mashq menyusi</button>`;checkBadges()}
 }
 
 /* ---------- Xronologiya ---------- */
@@ -1874,7 +1874,7 @@ const BADGES=[
  ["chr","⏳","Tarixchi",()=>store.get("chrono5",0)],
  ["s3","🔥","3 kun ketma-ket",()=>P.streak()>=3],
  ["s7","☄️","7 kun ketma-ket",()=>P.streak()>=7],
- ["c50","🃏","50 karta yodlandi",()=>Object.values(store.get("box",{})).filter(x=>x.b>=3).length>=50],
+ ["c50","🔁","50 karta yodlandi",()=>Object.values(store.get("box",{})).filter(x=>x.b>=3).length>=50],
  ["x500","🌟","500 XP",()=>P.xp()>=500],
  ["x2000","👑","2000 XP",()=>P.xp()>=2000]
 ];
