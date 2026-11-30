@@ -2655,7 +2655,7 @@ R.audio=()=>{
 /* «Ovoz bilan tinglash» (kompyuter ovozi) tugmasini Kutubxonadan olib tashlash */
 const _rl4=renderLib;renderLib=function(){_rl4();const b=$("#libBody .row");if(b&&b.textContent.includes("Ovoz bilan tinglash"))b.remove()};
 /* Bosh sahifaga plitka */
-const _rh4=renderHome;renderHome=function(){_rh4();const g=$("#p-home .grid2");if(g)g.insertAdjacentHTML("afterbegin",`<div class="tile" onclick="openLib('audio')" style="grid-column:span 2"><span class="i">🎧</span><b>Audio darslar</b><small>${AU_GROUPS.length} bo'lim · tabiiy o'zbekcha ovozda tinglang</small></div>`)};
+const _rh4=renderHome;renderHome=function(){_rh4();const g=$("#p-home .grid2");if(g)g.insertAdjacentHTML("afterbegin",`<div class="tile" onclick="openLib('audio')" style="grid-column:span 2"><span class="i">🎧</span><b>Audio darslar</b><small>52 ta audio · 3 soatdan ortiq · tabiiy ovozda</small></div>`)};
 if($("#p-home").classList.contains("on"))renderHome();
 INDEX.push({sec:"Audio",t:"Audio darslar",d:"tinglash audio ovoz eshitish darslar",go:()=>openLib("audio")});
 
