@@ -244,6 +244,50 @@ body.dark .mpt text{fill:#eee}.mpt.on circle{fill:#c0392b;r:8}
 .fgscore div.on{border-color:var(--gold);background:var(--gold2);color:var(--ink)}
 .grid3 .tile b{font-size:12.5px}
 .grid3 .tile small{font-size:10.5px;display:block;line-height:1.25;margin-top:2px}
+.m3wrap{margin-top:-4px}
+.m3d{position:relative;height:min(68vh,540px);border-radius:20px;overflow:hidden;perspective:900px;perspective-origin:50% 30%;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:var(--shadow);border:1px solid var(--line);background:#2f6f8f}
+.m3sky{position:absolute;inset:0;background:linear-gradient(180deg,#bfe0ef 0%,#8cc3dc 22%,#4f93b5 60%,#2c6e8f 100%)}
+body.dark .m3sky{background:linear-gradient(180deg,#0f2733 0%,#143a4c 30%,#0e3447 100%)}
+.m3cam{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.m3sea{position:absolute;left:0;top:0;background:radial-gradient(ellipse at 50% 40%,#5aa9cc,#2c7aa0 70%,#1f5f80);box-shadow:0 0 0 2px rgba(255,255,255,.15) inset;border-radius:30px}
+.m3sea:after{content:"";position:absolute;inset:0;border-radius:30px;background:repeating-radial-gradient(circle at 40% 45%,rgba(255,255,255,.06) 0 2px,transparent 2px 22px)}
+body.dark .m3sea{background:radial-gradient(ellipse at 50% 40%,#1e4d63,#123447 70%,#0b2433)}
+.m3l{position:absolute;left:0;top:0;width:588px;height:693px;overflow:visible}
+.m3l.top{transform:translateZ(0)}
+.mlabs text{font-family:Inter,Arial,sans-serif;text-anchor:middle;pointer-events:none}
+.ml1{font-size:13px;font-weight:800;letter-spacing:3px;fill:#9a7a42;opacity:.75}
+.ml2{font-size:10px;font-style:italic;fill:#a0743a;letter-spacing:1px}
+.ml3{font-size:12px;font-style:italic;fill:#e8f6fc;font-weight:600;letter-spacing:1px}
+.ml4{font-size:8px;font-style:italic;fill:#2f7ea6}
+.hjbase{fill:none;stroke:rgba(192,57,43,.25);stroke-width:3;stroke-dasharray:4 3}
+.hjline{fill:none;stroke:#c0392b;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:0}
+.kglow{animation:kg 2.4s ease-in-out infinite}@keyframes kg{50%{opacity:.35}}
+.bb{position:absolute;width:0;height:0;transform-style:preserve-3d;transform:rotateZ(calc(-1*var(--rot))) rotateX(calc(-1*var(--tilt)))}
+.mtn{position:absolute;bottom:0;left:0;transform:translateX(-50%);clip-path:polygon(50% 0,100% 100%,0 100%);pointer-events:none}
+.mtn.sand{background:linear-gradient(100deg,#e2c690 0 48%,#a7814a 52% 100%)}
+.mtn.rock{background:linear-gradient(100deg,#cdb89a 0 48%,#7f6a52 52% 100%)}
+.mtn.green{background:linear-gradient(100deg,#b9c98a 0 48%,#6f8a4c 52% 100%)}
+.mtn:after{content:"";position:absolute;left:38%;top:0;width:24%;height:22%;background:rgba(255,255,255,.35);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.shd{position:absolute;width:14px;height:6px;margin:-3px 0 0 -7px;border-radius:50%;background:rgba(0,0,0,.35);filter:blur(1px)}
+.pinw{z-index:5}
+.pin{position:absolute;bottom:0;left:0;transform:translateX(-50%) scale(var(--iz));transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding-bottom:0}
+.pin .pi{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.35);border:2px solid #fff;margin-bottom:6px}
+.pin .pi{font-style:normal}
+.pin .pi{line-height:1}
+.pin .stem{display:none}
+.pin .pl{background:rgba(255,253,248,.95);color:#1b2621;font-size:11px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap;margin-bottom:3px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pin.cs .pi{background:#14634a}.pin.cj .pi{background:#c0392b}.pin.cp .pi{background:#2e6fa3}.pin.cf .pi{background:#7b4f9a}
+.pin .pi>b{transform:rotate(45deg);font-weight:400}
+.pin.on .pl{background:#c59a3c;color:#fff}.pin.on .pi{transform:rotate(-45deg) scale(1.25)}
+.m3d:not(.zin) .pinw.min .pl{display:none}
+.camel{position:absolute;bottom:0;left:0;transform:translateX(-50%) scale(var(--iz));transform-origin:50% 100%;font-size:26px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.m3ctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:10}
+.m3ctl button{width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,253,248,.92);color:#0b3d2e;font-size:17px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer;font-family:inherit}
+body.dark .m3ctl button{background:rgba(21,33,28,.92);color:#e2b75a}
+.m3hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:6px 12px;border-radius:12px;white-space:nowrap;transition:opacity .5s;pointer-events:none}
+.m3cap{position:absolute;left:10px;right:56px;top:10px;background:rgba(11,61,46,.92);color:#fff;font-size:13.5px;padding:9px 12px;border-radius:14px;opacity:0;transform:translateY(-10px);transition:.35s;pointer-events:none;border:1px solid #c59a3c}
+.m3cap.on{opacity:1;transform:none}.m3cap b{color:#f1d48f;margin-right:4px}
+#hjPlay{margin-top:4px}
 </style>
 </head>
 <body>
@@ -2071,6 +2115,196 @@ function shajaraHTML(){
 
 /* ---------- Darslar ---------- */
 Object.assign(LC,{L17:()=>R.anbiyo(),L18:()=>R.sunnat()+`<div class="sec-t">Duolar</div>`+R.duo(),L19:()=>R.ulamo()});
+
+/* ======================= 3D XARITA ======================= */
+const MP={lon0:30,lat1:37,kx:24.5,ky:26.67,W:588,H:693};
+const mx=lo=>(lo-MP.lon0)*MP.kx, my=la=>(MP.lat1-la)*MP.ky;
+const mpts=a=>a.map(p=>mx(p[1]).toFixed(1)+","+my(p[0]).toFixed(1)).join(" ");
+const mpath=a=>"M"+a.map(p=>mx(p[1]).toFixed(1)+" "+my(p[0]).toFixed(1)).join(" L")+" Z";
+const mline=a=>"M"+a.map(p=>mx(p[1]).toFixed(1)+" "+my(p[0]).toFixed(1)).join(" L");
+
+const GEO={
+ africa:[[31.3,30],[31.5,31.5],[31.3,32.3],[30.5,32.35],[29.95,32.55],[29.2,32.75],[28.6,32.95],[27.9,33.5],[27.2,33.85],[26.1,34.3],[24.9,35.1],[23.9,35.7],[23,35.8],[22,36.85],[21,37.2],[19.6,37.25],[18.5,38.3],[17,38.9],[15.6,39.5],[14.9,40.2],[13.9,41.2],[12.7,42.6],[12.5,43.3],[11.8,43.2],[11.5,43.9],[11,44.2],[11,30]],
+ asia:[[37,30],[36.6,30.5],[36.85,30.7],[36.55,32.0],[36.1,32.8],[36.38,33.93],[36.8,34.6],[36.75,35.6],[36.6,36.15],[36.2,35.85],[35.5,35.8],[34.4,35.8],[33.9,35.5],[33.27,35.2],[32.8,35.0],[32.1,34.77],[31.5,34.45],[31.1,33.8],[31.25,32.4],[30.5,32.4],[29.95,32.62],[29.2,32.95],[28.5,33.3],[27.75,34.25],[28.5,34.5],[29.5,34.9],[29.5,35.0],[28.9,34.82],[28.0,34.68],[27.35,35.6],[26.25,36.45],[25.0,37.25],[24.1,38.05],[23.2,38.6],[22.8,39.0],[21.5,39.17],[20.15,40.27],[19.1,41.05],[17.9,41.8],[16.9,42.55],[15.8,42.75],[14.8,42.95],[13.3,43.25],[12.65,43.45],[12.8,45.0],[13.35,45.7],[14.0,48.0],[14.5,49.1],[15.3,51.0],[16.2,52.3],[16.7,53.1],[17.0,54.1],[17.1,54.5],[37,54.5]],
+ gulf:[[29.35,47.95],[29.9,48.15],[30.0,48.6],[30.05,50.15],[28.97,50.84],[28.3,51.3],[27.5,52.4],[27.0,53.3],[26.75,53.9],[26.6,54.5],[24.3,54.5],[24.4,54.4],[24.0,53.8],[24.2,52.5],[24.6,51.4],[25.3,51.6],[26.15,51.2],[25.6,50.8],[25.0,50.8],[25.8,50.25],[26.3,50.2],[27.0,49.6],[28.0,48.8]],
+ cyprus:[[35.05,32.3],[35.4,32.9],[35.7,34.6],[35.4,34.1],[34.95,34.0],[34.6,33.0],[34.75,32.4]],
+ deadsea:[[31.75,35.5],[31.5,35.58],[31.1,35.45],[31.3,35.38],[31.7,35.45]],
+ nile:[[31.4,31.0],[30.05,31.25],[27.2,31.2],[25.7,32.65],[24.1,32.9],[22.5,31.6],[21.5,30.6],[21,30]],
+ euphrates:[[37,38.2],[36.3,38.3],[35.3,40.1],[34.4,41.0],[33.4,43.3],[32.5,44.4],[31.3,45.3],[31.0,46.2],[30.95,47.4],[30.0,48.5]],
+ tigris:[[37,42.2],[36.36,43.15],[34.6,43.7],[33.3,44.4],[32.5,45.8],[31.8,47.1],[30.95,47.4]],
+ jordan:[[32.8,35.6],[32.3,35.57],[31.75,35.55]]
+};
+const RANGES=[
+ {p:[[28.6,35.6],[27.8,36.3],[27,36.9],[26.2,37.6],[25.3,38.3],[24.5,38.95],[23.7,39.3],[22.8,39.7],[21.8,40.05],[21.0,40.5],[20.0,41.2],[19.0,42.0],[18.2,42.6],[17.2,43.3],[16.0,43.8],[15.2,44.0],[14.2,44.3],[13.5,44.6]],h:[16,30],c:"sand"},
+ {p:[[15.6,45.3],[15.2,46.6],[14.9,47.8],[15.1,49.0]],h:[10,16],c:"sand"},
+ {p:[[34.4,36.1],[33.8,35.8],[33.3,35.8],[33.4,36.2]],h:[14,22],c:"green"},
+ {p:[[35.6,45.6],[34.6,46.6],[33.6,47.5],[32.6,48.6],[31.6,49.8],[30.6,50.9],[29.6,52.0],[28.6,53.2],[27.9,54.2]],h:[18,30],c:"rock"},
+ {p:[[36.9,31.5],[37,33],[37,34.5],[36.9,36.6],[36.8,38]],h:[16,26],c:"rock"},
+ {p:[[28.9,33.5],[28.55,33.95],[28.3,34.2]],h:[12,20],c:"rock"},
+ {p:[[15.2,38.9],[14.3,39.3],[13.4,39.1],[12.5,38.6],[11.6,38.4],[13.6,38.0],[12.4,37.6]],h:[16,26],c:"green"},
+ {p:[[25.8,45.6],[24.6,46.3],[23.3,46.2],[22.2,45.9]],h:[7,11],c:"sand"},
+ {p:[[29.8,35.4],[30.8,35.6],[31.8,35.8]],h:[8,13],c:"sand"}
+];
+const MLABELS=[["MISR",27.2,31.4,1],["HABASHA",12.2,36.8,1],["SHOM",34.5,38.6,1],["IROQ",33.9,42.4,1],["FORS",32.2,51.2,1],["HIJOZ",25.6,38.9,1],["NAJD",24.6,43.6,1],["YAMAN",15.8,46.2,1],["TIHOMA",19.4,41.4,1],
+ ["Rub' al-Xoliy",20.0,50.0,2],["An-Nafud",28.4,41.4,2],["Sino",29.3,33.6,2],
+ ["O'rta yer dengizi",34.2,31.6,3],["Qizil dengiz",21.3,37.9,3,-58],["Fors ko'rfazi",27.4,51.0,3,-38],["Adan ko'rfazi",12.2,47.6,3],["Nil",27,31.6,4,-80],["Furot",33.8,42.0,4,-30],["Dajla",33.6,44.8,4,-55]];
+
+/* cat: s-shahar, j-jang, p-payg'ambarlar, f-fath; m=asosiy */
+const MPOINTS=[
+ ["Makka",21.42,39.83,"s",1,"Payg'ambarimiz tug'ilgan shahar, Ka'ba. 53 yoshgacha shu yerda yashadilar. Hiro va Savr g'orlari shu yerda. 8-h.da fath qilindi."],
+ ["Madina",24.47,39.61,"s",1,"Hijrat shahri (avvalgi nomi Yasrib). 10 yil yashab, shu yerda vafot etdilar. Xandaq g'azoti shu shahar atrofida bo'lgan."],
+ ["Toif",21.27,40.42,"s",1,"Nubuvvatning 10-yilidagi da'vat safari; 8-h.da qamal qilindi."],
+ ["Quddus",31.78,35.23,"p",1,"Masjidul Aqso — Isro manzili va birinchi qibla. Ko'plab payg'ambarlar yurti. 16-h.da Umar r.a. kalitlarini o'zi qabul qilgan."],
+ ["Damashq",33.51,36.29,"f",1,"Shom markazi. 14-h.da Abu Ubayda va Xolid fath qildi. Bilol r.a. shu yerda dafn qilingan."],
+ ["Busro",32.52,36.48,"s",0,"12 yoshda Abu Tolib bilan savdo safarida Bahiro rohib bilan uchrashuv; 25 yoshda Xadicha savdosi bilan kelingan."],
+ ["Habasha (Aksum)",14.13,38.72,"s",1,"Najoshiy yurti — Islomdagi birinchi hijrat manzili (nubuvvatning 5-yili)."],
+ ["Badr",23.78,38.79,"j",1,"2-h., 17 Ramazon. 313 sahoba 1000 mushrikni yengdi — «Yavmul furqon»."],
+ ["Uhud",24.52,39.61,"j",0,"3-h., Shavvol. Madina shimolidagi tog'. 70 sahoba, jumladan Hamza shahid bo'ldi."],
+ ["Xaybar",25.70,39.29,"j",1,"7-h., yahudiylarning mustahkam qal'alari fath qilindi; bayroq Ali r.a.da."],
+ ["Hudaybiya",21.44,39.62,"j",0,"6-h., Ridvon bay'ati va 10 yillik sulh — «aniq fath»."],
+ ["Hunayn",21.55,40.12,"j",0,"8-h., 12 000 kishilik qo'shin avval chekindi, so'ng g'alaba qozondi."],
+ ["Tabuk",28.38,36.57,"j",1,"9-h., 30 000 kishilik eng uzoq yurish; Rum to'qnashuvga chiqmadi."],
+ ["Mu'ta",31.07,35.70,"j",1,"8-h., uch amir — Zayd, Ja'far, Abdulloh ibn Ravoha — shahid bo'ldi. Xolid «Sayfulloh» laqabini oldi."],
+ ["Dumatul Jandal",29.81,39.87,"j",0,"5-h.dagi g'azot; dushman tarqab ketdi."],
+ ["Najron",17.5,44.13,"s",0,"Nasroniy elchilar kelgan yurt. Payg'ambarimiz ularga «haqiqiy amin» — Abu Ubaydani yuborganlar."],
+ ["San'o",15.35,44.2,"s",0,"Yaman markazi. 10-h.da Muoz ibn Jabal va Ali r.a. yuborilgan."],
+ ["Bahrayn",26.1,50.55,"s",0,"Umar davrida Abu Hurayra hokim bo'lgan."],
+ ["Yarmuk",32.8,35.95,"f",1,"15-h., Xolid va Abu Ubayda qo'mondonligida Rumning ulkan qo'shini yengildi."],
+ ["Qodisiya",31.7,44.5,"f",1,"15-h., Sa'd ibn Abu Vaqqos qo'mondonligida Fors imperiyasi ustidan g'alaba."],
+ ["Madoyin",33.09,44.58,"f",0,"Fors poytaxti (Ktesifon). Sa'd fath qildi; Salmon Forsiy hokim bo'ldi."],
+ ["Kufa",32.03,44.4,"f",1,"Sa'd ibn Abu Vaqqos asos solgan; Ibn Mas'ud muallim bo'lgan; Ali r.a. poytaxti va shahid bo'lgan joyi."],
+ ["Basra",30.5,47.8,"f",0,"Umar davrida asos solingan. Talha va Zubayr dafn qilingan; Anas ibn Molik shu yerda vafot etgan."],
+ ["Nahovand",34.19,48.37,"f",0,"21-h., «fathlar fathi» — Fors davlatining yakuniy mag'lubiyati."],
+ ["Misr (Fustot)",30.0,31.23,"f",1,"20-h. atrofida Amr ibn Os fath qildi. Muqavqis yurti — Moriya onamiz shu yerdan."],
+ ["Hims",34.73,36.71,"f",0,"Xolid ibn Valid shu yerda vafot etgan."],
+ ["Hijr (Madoyin Solih)",26.79,37.95,"p",1,"Solih a.s. qavmi Samudning tog'ni o'yib qurilgan uylari. Payg'ambarimiz Tabukka ketayotib tez o'tishni buyurganlar."],
+ ["Madyan",28.48,35.0,"p",0,"Shuayb a.s. qavmi yurti. Muso a.s. Misrdan qochib shu yerga kelgan."],
+ ["Tur tog'i",28.54,33.97,"p",1,"Muso a.s. Alloh bilan so'zlashgan va Tavrot berilgan tog' (Sino)."],
+ ["Lut dengizi (Sadum)",31.4,35.5,"p",0,"Lut a.s. qavmi halok qilingan hudud (O'lik dengiz atrofi)."],
+ ["Bobil",32.54,44.42,"p",0,"Ibrohim a.s. olovga tashlangan Iroq zamini (rivoyatlarga ko'ra)."],
+ ["Naynavo",36.36,43.15,"p",0,"Yunus a.s. yuborilgan, tavba qilib azobdan qutulgan yagona qavm shahri."],
+ ["Ahqof (Od qavmi)",17.9,49.0,"p",0,"Hud a.s. yuborilgan Od qavmi yashagan qumli o'lka (Arabiston janubi)."]
+];
+const CATN={s:["🕌","Shaharlar"],j:["⚔️","G'azotlar"],p:["📜","Payg'ambarlar"],f:["🏳️","Fathlar"]};
+const HIJ=[[21.42,39.83,"Makka — Abu Bakr uyidan kechasi chiqildi"],[21.38,39.85,"Savr g'ori — 3 kecha yashirindilar"],[21.25,39.55,"Janubi-g'arbga, quvg'inchilar kutmagan yo'lga"],[21.75,39.25,"Tihoma sohili tomon"],[21.93,39.35,"Usfon yonidan o'tildi"],[22.35,39.1,"Qudayd — Ummu Ma'bad chodiri, Suroqa voqeasi"],[23.0,38.95,"Sohil bo'ylab shimolga"],[23.6,38.9,"Kam yuriladigan yo'llar orqali"],[24.1,39.2,"Arj vodiysi"],[24.43,39.62,"Quba — 4 kun turib, birinchi masjid qurildi"],[24.47,39.61,"Madina — Abu Ayyub Ansoriy uyiga tushdilar 🎉"]];
+
+function rnd(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function map3dHTML(){
+  const r=rnd(7);let mts="";
+  RANGES.forEach(R=>{for(let i=0;i<R.p.length-1;i++){const a=R.p[i],b=R.p[i+1];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const n=Math.max(1,Math.round(d/0.3));
+    for(let k=0;k<n;k++){const t=k/n;const la=a[0]+(b[0]-a[0])*t+(r()-.5)*.5,lo=a[1]+(b[1]-a[1])*t+(r()-.5)*.5;const h=(R.h[0]+r()*(R.h[1]-R.h[0]))*.55;
+      mts+=`<div class="bb" style="left:${mx(lo).toFixed(1)}px;top:${my(la).toFixed(1)}px"><i class="mtn ${R.c}" style="width:${(h*(1.5+r()*.8)).toFixed(0)}px;height:${h.toFixed(0)}px"></i></div>`}}});
+  const land=`<path d="${mpath(GEO.asia)} ${mpath(GEO.gulf)}" fill-rule="evenodd"/><path d="${mpath(GEO.africa)}"/><path d="${mpath(GEO.cyprus)}"/>`;
+  let sides="";for(let i=8;i>=1;i--)sides+=`<svg class="m3l side" viewBox="0 0 ${MP.W} ${MP.H}" style="transform:translateZ(${-i*2.2}px)"><g fill="${i>6?"#6b4d27":"#8b6a3c"}">${land}</g></svg>`;
+  const pins=MPOINTS.map((p,i)=>`<div class="shd c${p[3]}" data-cat="${p[3]}" style="left:${mx(p[2])}px;top:${my(p[1])}px"></div><div class="bb pinw ${p[4]?"maj":"min"}" data-cat="${p[3]}" style="left:${mx(p[2])}px;top:${my(p[1])}px"><div class="pin c${p[3]}" data-pin="${i}"><span class="pl">${p[0]}</span><span class="pi"><b>${p[0]==="Makka"?"🕋":CATN[p[3]][0]}</b></span><i class="stem"></i></div></div>`).join("");
+  const labs=MLABELS.map(l=>`<text x="${mx(l[2])}" y="${my(l[1])}" class="ml${l[3]}" ${l[4]?`transform="rotate(${l[4]} ${mx(l[2])} ${my(l[1])})"`:""}>${l[0]}</text>`).join("");
+  const hijPath=mline(HIJ);
+  return `<div class="m3wrap">
+   <div class="m3d" id="m3d"><div class="m3sky"></div>
+    <div class="m3cam" id="m3cam">
+     <div class="m3sea" style="width:${MP.W+400}px;height:${MP.H+400}px;transform:translate(-200px,-200px) translateZ(-19px)"></div>
+     ${sides}
+     <svg class="m3l top" viewBox="0 0 ${MP.W} ${MP.H}">
+      <defs>
+       <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cf9e"/><stop offset=".35" stop-color="#ecd9a8"/><stop offset=".7" stop-color="#efd39a"/><stop offset="1" stop-color="#e4c48a"/></linearGradient>
+       <radialGradient id="gr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9fbf72" stop-opacity=".75"/><stop offset="1" stop-color="#9fbf72" stop-opacity="0"/></radialGradient>
+       <radialGradient id="ds" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8b871" stop-opacity=".8"/><stop offset="1" stop-color="#e8b871" stop-opacity="0"/></radialGradient>
+       <pattern id="dune" width="14" height="9" patternUnits="userSpaceOnUse"><path d="M0 7 Q3.5 2 7 7 T14 7" fill="none" stroke="#c99a55" stroke-opacity=".45" stroke-width="1"/></pattern>
+       <clipPath id="lc">${land}</clipPath>
+       <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <g fill="url(#lg)" stroke="#a88552" stroke-width="1.2">${land}</g>
+      <g clip-path="url(#lc)">
+       <ellipse cx="${mx(36)}" cy="${my(33.6)}" rx="70" ry="95" fill="url(#gr)"/>
+       <ellipse cx="${mx(44)}" cy="${my(33)}" rx="110" ry="70" fill="url(#gr)" opacity=".7"/>
+       <ellipse cx="${mx(44)}" cy="${my(15)}" rx="55" ry="60" fill="url(#gr)" opacity=".8"/>
+       <ellipse cx="${mx(38.5)}" cy="${my(12.5)}" rx="75" ry="70" fill="url(#gr)"/>
+       <ellipse cx="${mx(50)}" cy="${my(20)}" rx="105" ry="70" fill="url(#ds)"/><ellipse cx="${mx(50)}" cy="${my(20)}" rx="95" ry="58" fill="url(#dune)"/>
+       <ellipse cx="${mx(41.3)}" cy="${my(28.3)}" rx="55" ry="32" fill="url(#ds)"/><ellipse cx="${mx(41.3)}" cy="${my(28.3)}" rx="48" ry="26" fill="url(#dune)"/>
+       <path d="${mline(GEO.nile)}" stroke="#8fb866" stroke-width="12" fill="none" opacity=".7" stroke-linecap="round"/>
+       <path d="${mline(GEO.euphrates)}" stroke="#8fb866" stroke-width="14" fill="none" opacity=".45"/><path d="${mline(GEO.tigris)}" stroke="#8fb866" stroke-width="12" fill="none" opacity=".45"/>
+      </g>
+      <g fill="none" stroke="#4f9cc2" stroke-linecap="round" stroke-linejoin="round"><path d="${mline(GEO.nile)}" stroke-width="2.2"/><path d="${mline(GEO.euphrates)}" stroke-width="2"/><path d="${mline(GEO.tigris)}" stroke-width="1.8"/><path d="${mline(GEO.jordan)}" stroke-width="1.4"/></g>
+      <path d="${mpath(GEO.deadsea)}" fill="#7fb6cf"/>
+      <g class="mlabs">${labs}</g>
+      <circle cx="${mx(39.83)}" cy="${my(21.42)}" r="14" fill="#f5d27a" filter="url(#glow)" class="kglow"/>
+      <path d="${hijPath}" class="hjbase"/><path d="${hijPath}" class="hjline" id="hjline"/>
+     </svg>
+     ${mts}${pins}
+     <div class="bb" id="camel" style="display:none"><span class="camel">🐪</span></div>
+    </div>
+    <div class="m3cap" id="m3cap"></div>
+    <div class="m3ctl">
+     <button data-mc="in">＋</button><button data-mc="out">－</button><button data-mc="rl">⟲</button><button data-mc="rr">⟳</button><button data-mc="tilt" id="m3tilt">2D</button><button data-mc="home">⌂</button>
+    </div>
+    <div class="m3hint" id="m3hint">☝️ Suring · 🤏 kattalashtiring · ✌️ aylantiring</div>
+   </div>
+   <div class="chips" style="margin-top:10px">${Object.entries(CATN).map(([k,v])=>`<button class="chip on" data-mlay="${k}">${v[0]} ${v[1]}</button>`).join("")}</div>
+   <button class="btn gold" id="hjPlay">🐪 Hijrat yo'lini ko'rsatish</button>
+   <div class="card" id="mapInfo" style="margin-top:12px"><h3>📍 Joyni tanlang</h3><p class="muted" style="margin:0">Xaritadagi belgini bosing. Barmoq bilan suring, ikki barmoq bilan kattalashtiring va aylantiring. Xarita qirg'oqlar va tog' tizmalari bo'yicha taxminiy chizilgan.</p></div>
+   <div class="sec-t">Hijrat yo'li</div><div class="card"><p style="margin:0">Payg'ambarimiz va Abu Bakr Makkadan <b>janubga</b> — Savr g'origa yo'l oldilar (quvg'inchilar shimolni izlashini hisobga olib). 3 kechadan so'ng yo'lboshchi Abdulloh ibn Urayqit ularni <b>Qizil dengiz sohili</b> bo'ylab kam yuriladigan yo'ldan olib bordi. Taxminan 8–10 kunda Qubaga, so'ng Madinaga yetib keldilar (~450 km).</p></div>
+   ${Object.entries(CATN).map(([k,v])=>`<div class="sec-t">${v[0]} ${v[1]}</div>`+MPOINTS.map((p,i)=>p[3]===k?`<details><summary><span>${p[0]}</span><button class="chip" data-fly="${i}" style="padding:4px 10px;font-size:12px">📍 Ko'rsatish</button></summary><div class="in">${p[5]}</div></details>`:"").join("")).join("")}
+  </div>`;
+}
+
+/* ---------- Kamera va boshqaruv ---------- */
+let CAM={x:mx(40),y:my(25),z:.62,r:-8,t:52};let camAnim=null;
+function camApply(){const c=$("#m3cam");if(!c)return;
+  c.style.transform=`rotateX(${CAM.t}deg) rotateZ(${CAM.r}deg) scale(${CAM.z}) translate(${-CAM.x}px,${-CAM.y}px)`;
+  c.style.setProperty("--rot",CAM.r+"deg");c.style.setProperty("--tilt",CAM.t+"deg");c.style.setProperty("--iz",(1/Math.max(CAM.z,.5)).toFixed(3));
+  const m=$("#m3d");if(m)m.classList.toggle("zin",CAM.z>1.15);const tb=$("#m3tilt");if(tb)tb.textContent=CAM.t>10?"2D":"3D"}
+function camTo(o,ms){if(camAnim)cancelAnimationFrame(camAnim);const s={...CAM},e={...CAM,...o},t0=performance.now();ms=ms||700;
+  const st=now=>{let k=Math.min(1,(now-t0)/ms);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;for(const key of["x","y","z","r","t"])CAM[key]=s[key]+(e[key]-s[key])*k;camApply();if(k<1)camAnim=requestAnimationFrame(st)};camAnim=requestAnimationFrame(st)}
+function clampCam(){CAM.z=Math.max(.45,Math.min(3.2,CAM.z));CAM.t=Math.max(0,Math.min(62,CAM.t));CAM.x=Math.max(0,Math.min(MP.W,CAM.x));CAM.y=Math.max(0,Math.min(MP.H,CAM.y))}
+function showPin(i,fly){const p=MPOINTS[i];document.querySelectorAll(".pin.on").forEach(x=>x.classList.remove("on"));const el=document.querySelector(`[data-pin="${i}"]`);if(el)el.classList.add("on");
+  $("#mapInfo").innerHTML=`<h3>${CATN[p[3]][0]} ${p[0]}</h3><span class="tag">${CATN[p[3]][1]}</span><p style="margin:6px 0 0">${p[5]}</p>`;
+  if(fly)camTo({x:mx(p[2]),y:my(p[1]),z:Math.max(CAM.z,1.7)},800)}
+function init3d(){
+  const m=$("#m3d");if(!m||m.dataset.ok)return;m.dataset.ok=1;
+  CAM={x:mx(40),y:my(25),z:Math.min(.75,(m.clientWidth/MP.W)*1.05),r:-8,t:52};camApply();
+  setTimeout(()=>camTo({x:mx(39.4),y:my(23),z:Math.max(1.05,CAM.z*1.6)},1400),400);
+  const P2=new Map();let last=null;
+  const dist=()=>{const a=[...P2.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+  const ang=()=>{const a=[...P2.values()];return Math.atan2(a[1].y-a[0].y,a[1].x-a[0].x)*180/Math.PI};
+  const mid=()=>{const a=[...P2.values()];return {x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2}};
+  let moved=0;
+  m.addEventListener("pointerdown",e=>{if(e.target.closest(".m3ctl"))return;m.setPointerCapture(e.pointerId);P2.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;
+    if(P2.size===2)last={d:dist(),a:ang(),m:mid()};else last={x:e.clientX,y:e.clientY};$("#m3hint").style.opacity=0;if(camAnim)cancelAnimationFrame(camAnim)});
+  m.addEventListener("pointermove",e=>{if(!P2.has(e.pointerId))return;P2.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(P2.size===1&&last&&last.x!==undefined){const dx=e.clientX-last.x,dy=e.clientY-last.y;moved+=Math.abs(dx)+Math.abs(dy);
+      const rr=CAM.r*Math.PI/180,ct=Math.max(.35,Math.cos(CAM.t*Math.PI/180));const sx=dx/CAM.z,sy=dy/CAM.z/ct;
+      CAM.x-=sx*Math.cos(rr)+sy*Math.sin(rr);CAM.y-=-sx*Math.sin(rr)+sy*Math.cos(rr);last={x:e.clientX,y:e.clientY}}
+    else if(P2.size===2&&last&&last.d){const d=dist(),a=ang(),mm=mid();CAM.z*=d/last.d;let da=a-last.a;if(da>180)da-=360;if(da<-180)da+=360;CAM.r+=da;CAM.t-= (mm.y-last.m.y)*.25;last={d,a,m:mm};moved=99}
+    clampCam();camApply()});
+  const up=e=>{P2.delete(e.pointerId);if(P2.size===1){const v=[...P2.values()][0];last={x:v.x,y:v.y}}else last=null;
+    if(moved<6){const pin=document.elementFromPoint(e.clientX,e.clientY);const pp=pin&&pin.closest("[data-pin]");if(pp)showPin(+pp.dataset.pin,true)}};
+  m.addEventListener("pointerup",up);m.addEventListener("pointercancel",up);
+  m.addEventListener("wheel",e=>{e.preventDefault();CAM.z*=e.deltaY<0?1.1:.9;clampCam();camApply()},{passive:false});
+  m.querySelector(".m3ctl").addEventListener("click",e=>{const b=e.target.closest("[data-mc]");if(!b)return;const c=b.dataset.mc;
+    if(c==="in")camTo({z:Math.min(3.2,CAM.z*1.4)},300);if(c==="out")camTo({z:Math.max(.45,CAM.z/1.4)},300);
+    if(c==="rl")camTo({r:CAM.r-30},400);if(c==="rr")camTo({r:CAM.r+30},400);if(c==="tilt")camTo({t:CAM.t>10?0:52},600);
+    if(c==="home")camTo({x:mx(40),y:my(25),z:Math.min(.75,(m.clientWidth/MP.W)*1.05),r:-8,t:52},900)});
+  document.querySelectorAll("[data-mlay]").forEach(b=>b.onclick=()=>{b.classList.toggle("on");const on=b.classList.contains("on");document.querySelectorAll(`#m3cam [data-cat="${b.dataset.mlay}"]`).forEach(x=>x.style.display=on?"":"none")});
+  document.querySelectorAll("[data-fly]").forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();showPin(+b.dataset.fly,true);$("#m3d").scrollIntoView({behavior:"smooth",block:"center"})});
+  $("#hjPlay").onclick=playHijrat;
+}
+function playHijrat(){
+  const line=$("#hjline"),camel=$("#camel"),cap=$("#m3cap");if(!line)return;
+  $("#m3d").scrollIntoView({behavior:"smooth",block:"center"});
+  const L=line.getTotalLength();line.style.strokeDasharray=L;line.style.strokeDashoffset=L;camel.style.display="";
+  camTo({x:mx(39.6),y:my(23),z:2.1,t:55,r:-20},1000);
+  const segs=[];let acc=0;for(let i=1;i<HIJ.length;i++){acc+=Math.hypot(mx(HIJ[i][1])-mx(HIJ[i-1][1]),my(HIJ[i][0])-my(HIJ[i-1][0]));segs.push(acc)}
+  const T=13000,t0=performance.now()+900;let lastStep=-1;
+  const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/T));const d=L*k;line.style.strokeDashoffset=L-d;
+    const pt=line.getPointAtLength(d);camel.style.left=pt.x+"px";camel.style.top=pt.y+"px";
+    let si=0;while(si<segs.length&&segs[si]<d*(acc/L))si++;if(k>=1)si=HIJ.length-1;
+    if(si!==lastStep){lastStep=si;cap.innerHTML=`<b>${si+1}/${HIJ.length}</b> ${HIJ[si][2]}`;cap.classList.add("on")}
+    CAM.x+=(pt.x-CAM.x)*.06;CAM.y+=(pt.y-CAM.y)*.06;camApply();
+    if(k<1)requestAnimationFrame(step);else{setTimeout(()=>{cap.classList.remove("on");showPin(1,false)},2500);P.addXP(5)}};
+  requestAnimationFrame(step);
+}
+R.xarita=map3dHTML;
+const _rl3=renderLib;renderLib=function(){_rl3();if(libCur==="xarita")setTimeout(init3d,30)};
 
 /* ======================= O'YINLAR ======================= */
 /* ---------- Juftlash ---------- */
