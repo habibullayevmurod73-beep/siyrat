@@ -3,215 +3,223 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d4d3a">
+<meta name="theme-color" content="#0b3d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Siyrat">
-<title>Siyrat — Payg'ambarimiz ﷺ hayoti</title>
+<title>Siyrat ﷺ — Payg'ambarimiz hayoti va sahobalar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b3d2e'/%3E%3Cpath d='M50 14l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z' fill='%23d4a94a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b3d2e'/%3E%3Cpath d='M50 14l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z' fill='%23d4a94a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f3ea; --card:#ffffff; --ink:#1d2a24; --mute:#5f6d66; --line:#e4ddc9;
-  --pri:#0d4d3a; --pri2:#14684f; --gold:#b8892b; --gold2:#e9d6a6; --ok:#1f8a4c; --bad:#c0392b;
-  --shadow:0 2px 10px rgba(20,40,30,.08);
+  --bg:#f5f1e6; --bg2:#ede6d3; --card:#fffdf8; --ink:#1b2621; --mute:#66736c; --line:#e6dcc4;
+  --pri:#0b3d2e; --pri2:#14634a; --pri3:#1f8a66; --gold:#c59a3c; --gold2:#f1e3bd; --gold3:#8a6516;
+  --ok:#1f8a4c; --bad:#c0392b; --fs:16px;
+  --shadow:0 1px 2px rgba(20,40,30,.06),0 6px 20px rgba(20,40,30,.07);
+  --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23d4a94a' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M30 4l7.5 18.5L56 30l-18.5 7.5L30 56l-7.5-18.5L4 30l18.5-7.5z'/%3E%3Cpath d='M30 14l11.3 4.7L46 30l-4.7 11.3L30 46l-11.3-4.7L14 30l4.7-11.3z'/%3E%3C/g%3E%3C/svg%3E");
 }
 body.dark{
-  --bg:#0f1714; --card:#17221d; --ink:#e8eee9; --mute:#9db0a6; --line:#26352e;
-  --pri:#2fa37c; --pri2:#3cbf92; --gold:#e0b354; --gold2:#4a3d1e; --shadow:0 2px 10px rgba(0,0,0,.4);
+  --bg:#0c1411; --bg2:#121d18; --card:#15211c; --ink:#e9efe9; --mute:#9fb2a8; --line:#24352d;
+  --pri:#2fae84; --pri2:#3cc596; --pri3:#56d6a8; --gold:#e2b75a; --gold2:#3a2f17; --gold3:#e2b75a;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-body.dark header{background:#0b3a2c}
-header h1{font-size:18px;margin:0;flex:1;font-weight:700;letter-spacing:.2px}
-header h1 small{display:block;font-size:11px;font-weight:400;opacity:.8}
-.ibtn{background:rgba(255,255,255,.14);border:0;color:#fff;width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:var(--fs);padding-bottom:calc(78px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.ar{font-family:Amiri,"Traditional Arabic","Noto Naskh Arabic",serif}
+.serif{font-family:"Playfair Display",Georgia,serif}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#0b3d2e,#08291f);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.logo{width:36px;height:36px;border-radius:11px;background:rgba(212,169,74,.15);display:flex;align-items:center;justify-content:center;color:#e2b75a;font-size:20px}
+header h1{font-size:17px;margin:0;flex:1;font-weight:700;line-height:1.2}
+header h1 small{display:block;font-size:11px;font-weight:500;color:#c9dcd3}
+.ibtn{background:rgba(255,255,255,.1);border:0;color:#fff;width:36px;height:36px;border-radius:11px;font-size:16px;cursor:pointer;font-weight:700}
+.xpbadge{background:rgba(226,183,90,.18);color:#f1d48f;border-radius:10px;padding:4px 9px;font-size:12px;font-weight:700;white-space:nowrap}
 main{max-width:760px;margin:0 auto;padding:14px}
-.page{display:none;animation:fade .25s}
-.page.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav.bottom button{flex:1;background:none;border:0;padding:8px 2px 9px;color:var(--mute);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-nav.bottom button span{font-size:21px;line-height:1}
+.page{display:none}
+.page.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 20px rgba(0,0,0,.05)}
+nav.bottom button{flex:1;background:none;border:0;padding:8px 2px 9px;color:var(--mute);font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative;font-family:inherit}
+nav.bottom button span{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.75;transition:.2s}
 nav.bottom button.on{color:var(--pri);font-weight:700}
-.hero{background:linear-gradient(135deg,var(--pri),#0a3326);color:#fff;border-radius:20px;padding:22px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(233,214,166,.25),transparent 45%),radial-gradient(circle at 10% 90%,rgba(233,214,166,.15),transparent 40%)}
-.hero .ar{font-family:"Amiri","Traditional Arabic","Noto Naskh Arabic",serif;font-size:40px;color:var(--gold2);position:relative;line-height:1.3}
-.hero h2{margin:6px 0 4px;font-size:22px;position:relative}
-.hero p{margin:0;opacity:.88;font-size:14px;position:relative}
-.sec-t{font-size:18px;margin:22px 4px 10px;color:var(--pri);display:flex;align-items:center;gap:8px}
-.sec-t:after{content:"";flex:1;height:1px;background:var(--line)}
-.card{background:var(--card);border-radius:16px;padding:14px 15px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
-.card h3{margin:0 0 6px;font-size:16.5px}
+nav.bottom button.on span{filter:none;opacity:1;transform:translateY(-2px)}
+nav.bottom button.on:before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 4px 4px;background:var(--gold)}
+/* Hero */
+.hero{background:linear-gradient(145deg,#0f4a37 0%,#0b3d2e 50%,#072619 100%);color:#fff;border-radius:22px;padding:26px 18px 22px;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(11,61,46,.3)}
+.hero:before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.9}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% -10%,rgba(226,183,90,.35),transparent 55%)}
+.hero>*{position:relative;z-index:1}
+.hero .ar{font-size:38px;color:#f1d48f;line-height:1.5;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.hero h2{margin:4px 0 4px;font-size:21px;font-family:"Playfair Display",Georgia,serif}
+.hero p{margin:0;color:#cfe2d9;font-size:14px}
+.hero .orn{color:#e2b75a;letter-spacing:6px;font-size:12px;margin:8px 0 2px}
+.sec-t{font-size:17px;margin:24px 2px 10px;color:var(--pri);display:flex;align-items:center;gap:10px;font-weight:800}
+.sec-t:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.card{background:var(--card);border-radius:18px;padding:15px 16px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card h3{margin:0 0 6px;font-size:16.5px;line-height:1.35}
 .card p{margin:6px 0}
-.muted{color:var(--mute);font-size:14px}
+.muted{color:var(--mute);font-size:.88em}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:15px;color:var(--pri)}
-.stat small{color:var(--mute);font-size:12.5px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:14.5px;color:var(--pri);line-height:1.35}
+.stat small{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.4px;font-weight:600}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;transition:.15s}
+.tile:active{transform:scale(.97)}
+.tile .i{font-size:28px;display:block;margin-bottom:4px}
+.tile b{font-size:13.5px;display:block;line-height:1.25}
+.tile small{color:var(--mute);font-size:11.5px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;margin:0 -14px;padding-left:14px;padding-right:14px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.tl{position:relative;padding-left:22px}
-.tl:before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--gold2)}
-.ev{position:relative;margin-bottom:12px}
-.ev:before{content:"";position:absolute;left:-19px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
-.ev .when{display:inline-block;font-size:12px;font-weight:700;background:var(--gold2);color:#5a4210;padding:2px 9px;border-radius:8px;margin-bottom:5px}
-body.dark .ev .when{color:var(--gold)}
-.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:7px;background:rgba(13,77,58,.1);color:var(--pri);margin:2px 4px 2px 0}
-.chain{display:flex;flex-direction:column;align-items:center;gap:0}
-.node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-align:center;min-width:220px;box-shadow:var(--shadow);font-size:14.5px}
-.node.main{background:var(--pri);color:#fff;font-weight:700;border:0}
-.node.anc{background:var(--gold2);border-color:var(--gold)}
-body.dark .node.anc{color:var(--gold)}
-.node small{display:block;color:var(--mute);font-size:12px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap;font-family:inherit;font-weight:500}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri);box-shadow:0 4px 12px rgba(11,61,46,.25)}
+body.dark .chip.on{color:#06140f}
+.tl{position:relative;padding-left:24px}
+.tl:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--gold2))}
+.ev{position:relative}
+.ev:before{content:"";position:absolute;left:-21px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--gold)}
+.when{display:inline-block;font-size:12px;font-weight:700;background:var(--gold2);color:var(--gold3);padding:3px 10px;border-radius:8px;margin-bottom:6px}
+.tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:7px;background:rgba(20,99,74,.1);color:var(--pri2);margin:2px 4px 2px 0;font-weight:600}
+.chain{display:flex;flex-direction:column;align-items:center}
+.node{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px;text-align:center;min-width:230px;box-shadow:var(--shadow);font-size:14.5px;font-weight:600}
+.node.main{background:linear-gradient(135deg,var(--pri2),#0b3d2e);color:#fff;border:0}
+.node.anc{background:var(--gold2);border-color:var(--gold);color:var(--gold3)}
+.node small{display:block;color:var(--mute);font-size:12px;font-weight:400}
 .node.main small{color:#d9efe6}
-.arrow{color:var(--gold);font-size:14px;line-height:1;padding:2px}
+.arrow{color:var(--gold);font-size:12px;line-height:1;padding:3px}
 .person{display:flex;gap:12px;align-items:flex-start}
-.av{flex:none;width:46px;height:46px;border-radius:14px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
-.av.g{background:var(--gold)}
-.av.f{background:#8e5a9c}
+.av{flex:none;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--pri2),#0b3d2e);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.av.g{background:linear-gradient(135deg,#d9b25f,#a47a26)}
+.av.f{background:linear-gradient(135deg,#9a6aa8,#6b3f7a)}
 .person .bd{flex:1;min-width:0}
-.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px;margin-top:6px}
-.kv dt{color:var(--mute)}
-.kv dd{margin:0}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
-summary{padding:13px 15px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:.88em;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.kv dt{color:var(--mute)} .kv dd{margin:0;font-weight:500}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+summary{padding:13px 15px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:"▾";color:var(--gold);transition:.2s}
 details[open] summary:after{transform:rotate(180deg)}
-details .in{padding:0 15px 13px}
+details .in{padding:0 15px 14px}
 .sah{cursor:pointer;display:flex;gap:12px;align-items:center}
-.sah .num{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold)}
-.sah .done{margin-left:auto;font-size:20px}
-.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+.medal{flex:none;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#f6e2a8,#c59a3c 60%,#8a6516);color:#3b2a06;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;box-shadow:0 3px 8px rgba(197,154,60,.4)}
+.sah .done{margin-left:auto;font-size:20px;color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,15,10,.55);display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .modal.on{display:flex}
-.sheet{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:0 0 calc(20px + env(safe-area-inset-bottom));animation:up .25s}
-@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
-.sheet .top{position:sticky;top:0;background:var(--pri);color:#fff;padding:16px;border-radius:22px 22px 0 0;display:flex;gap:10px;align-items:center}
-.sheet .top h2{margin:0;font-size:18px;flex:1}
-.sheet .top small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:94vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:0 0 calc(24px + env(safe-area-inset-bottom));animation:up .28s ease}
+@keyframes up{from{transform:translateY(50px);opacity:.4}to{transform:none;opacity:1}}
+.sheet .top{position:sticky;top:0;z-index:2;background:linear-gradient(135deg,#0f4a37,#0b3d2e);color:#fff;padding:18px 16px 16px;border-radius:24px 24px 0 0;display:flex;gap:10px;align-items:center;overflow:hidden}
+.sheet .top:before{content:"";position:absolute;inset:0;background:var(--pat);opacity:.6}
+.sheet .top>*{position:relative}
+.sheet .top h2{margin:0;font-size:18px;flex:1;line-height:1.3}
+.sheet .top small{display:block;font-weight:400;color:#cfe2d9;font-size:12.5px}
+.sheet .top .ar{font-size:20px;color:#f1d48f}
 .sheet .body{padding:14px}
-.sheet h4{margin:16px 0 6px;color:var(--pri);font-size:15px}
-.sheet ul{margin:4px 0;padding-left:20px}
-.sheet li{margin:4px 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pri);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-size:15.5px;font-weight:600;cursor:pointer;width:100%}
-.btn.sec{background:var(--card);color:var(--pri);border:1.5px solid var(--pri)}
-.btn.gold{background:var(--gold);color:#fff}
-.btn:disabled{opacity:.5}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:14px;padding:13px 14px;margin:8px 0;font-size:15.5px;cursor:pointer}
-.opt.ok{border-color:var(--ok);background:rgba(31,138,76,.12)}
-.opt.bad{border-color:var(--bad);background:rgba(192,57,43,.1)}
-.pbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 14px}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--gold));width:0;transition:.3s}
-.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.qtxt{font-size:18px;font-weight:600;margin:6px 0 8px}
-.expl{border-left:4px solid var(--gold);background:var(--card);padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14.5px}
-.big{font-size:44px;font-weight:800;color:var(--pri);text-align:center;margin:6px 0}
-.flash{min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:600;cursor:pointer;perspective:800px}
-.flash.back{background:var(--pri);color:#fff}
-.search{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:16px;outline:none}
+.sheet h4{margin:18px 0 6px;color:var(--pri);font-size:15px;display:flex;gap:6px;align-items:center}
+.sheet ul{margin:4px 0;padding-left:20px} .sheet li{margin:5px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff;border:0;border-radius:15px;padding:14px 18px;font-size:15.5px;font-weight:700;cursor:pointer;width:100%;font-family:inherit;box-shadow:0 4px 14px rgba(11,61,46,.25);transition:.15s}
+body.dark .btn{color:#06140f}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--card);color:var(--pri);border:1.5px solid var(--pri);box-shadow:none}
+.btn.gold{background:linear-gradient(135deg,#d9b25f,#a47a26);color:#fff}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px} .row>*{flex:1}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:15px;padding:13px 14px;margin:9px 0;font-size:15.5px;cursor:pointer;font-family:inherit;transition:.15s;line-height:1.45}
+.opt:active{transform:scale(.99)}
+.opt .l{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--bg2);align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-right:8px;color:var(--pri)}
+.opt.ok{border-color:var(--ok);background:rgba(31,138,76,.12)} .opt.ok .l{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:rgba(192,57,43,.1)} .opt.bad .l{background:var(--bad);color:#fff}
+.opt.picked{border-color:var(--gold);background:var(--gold2)}
+.pbar{height:8px;background:var(--bg2);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri3),var(--gold));width:0;transition:.4s;border-radius:8px}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);font-weight:600}
+.qtxt{font-size:18px;font-weight:700;margin:4px 0 8px;line-height:1.4}
+.expl{border-left:4px solid var(--gold);background:var(--gold2);padding:10px 12px;border-radius:12px;margin:10px 0;font-size:.92em}
+body.dark .expl{color:var(--ink)}
+.big{font-size:52px;font-weight:800;color:var(--pri);text-align:center;margin:4px 0;font-family:"Playfair Display",Georgia,serif}
+.flash{min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:700;cursor:pointer;background:var(--card);position:relative}
+.flash.back{background:linear-gradient(145deg,#0f4a37,#0b3d2e);color:#fff;border:0}
+.flash .hint{position:absolute;bottom:10px;left:0;right:0;font-size:12px;font-weight:500;color:var(--mute)}
+.flash.back .hint{color:#bcd6ca}
+.search{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:15px;padding:13px 15px;font-size:16px;outline:none;font-family:inherit}
 .search:focus{border-color:var(--pri)}
-.hl{background:var(--gold2);border-radius:3px}
-.note{font-size:12.5px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
-.sel{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;margin:6px 0 12px}
-.fact{font-size:15px}
-.fact b{color:var(--gold)}
-.salawat{text-align:center;font-family:"Amiri","Traditional Arabic",serif;font-size:22px;color:var(--gold);margin:10px 0}
+.note{font-size:.82em;color:var(--mute);background:var(--card);border:1px dashed var(--gold);border-radius:14px;padding:12px 14px;margin-top:12px}
+.sel{width:100%;padding:12px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;margin:6px 0 12px;font-family:inherit}
+.salawat{text-align:center;font-size:23px;color:var(--gold);margin:18px 0 6px}
+.lesson{display:flex;gap:12px;align-items:center;cursor:pointer;position:relative}
+.lesson .ic{flex:none;width:54px;height:54px;border-radius:17px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:26px;position:relative}
+.lesson.done .ic{background:linear-gradient(135deg,#d9b25f,#a47a26)}
+.lesson .ic em{position:absolute;bottom:-5px;right:-5px;background:var(--ok);color:#fff;border-radius:50%;width:20px;height:20px;font-size:11px;font-style:normal;display:none;align-items:center;justify-content:center;border:2px solid var(--card)}
+.lesson.done .ic em{display:flex}
+.lesson .n{font-size:11.5px;color:var(--gold3);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.lesson .sc{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--mute);text-align:right}
+.keypts{background:linear-gradient(135deg,var(--gold2),var(--card));border:1px solid var(--gold);border-radius:16px;padding:12px 14px}
+.keypts h4{margin:0 0 6px!important;color:var(--gold3)!important}
+.keypts ol{margin:0;padding-left:20px} .keypts li{margin:5px 0}
+.ring{--p:0;width:86px;height:86px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),var(--bg2) 0);display:flex;align-items:center;justify-content:center;flex:none}
+.ring>div{width:68px;height:68px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:var(--pri);font-size:18px;line-height:1.1}
+.ring>div small{font-size:10px;color:var(--mute);font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.badge{text-align:center;padding:10px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:11px;line-height:1.25;color:var(--mute)}
+.badge i{display:block;font-size:26px;font-style:normal;filter:grayscale(1);opacity:.35;margin-bottom:3px}
+.badge.on{border-color:var(--gold);color:var(--ink);background:linear-gradient(180deg,var(--gold2),var(--card))}
+.badge.on i{filter:none;opacity:1}
+table.t{width:100%;border-collapse:collapse;font-size:.85em}
+table.t th{background:var(--pri);color:#fff;padding:8px 6px;text-align:left;font-weight:600}
+body.dark table.t th{color:#06140f}
+table.t td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t tr:nth-child(even) td{background:var(--bg2)}
+.tbl{overflow-x:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hadis{border-left:4px solid var(--gold)}
+.hadis .tx{font-size:1.02em;font-weight:500;line-height:1.55}
+.hadis .src{font-size:12.5px;color:var(--gold3);font-weight:700;margin-top:6px}
+.timer{height:5px;background:var(--bg2);border-radius:5px;overflow:hidden;margin-bottom:10px}
+.timer i{display:block;height:100%;background:var(--bad);width:100%}
+.ord{display:flex;align-items:center;gap:10px}
+.ord .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--pri)}
+.ord.picked .no{background:var(--gold);color:#fff}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);background:#0b3d2e;color:#fff;padding:10px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:99;opacity:0;transition:.3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25);border:1px solid var(--gold)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.streak{display:flex;gap:6px;justify-content:space-between}
+.streak div{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+.streak div b{display:flex;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;background:var(--bg2);align-items:center;justify-content:center;font-size:14px}
+.streak div.on b{background:linear-gradient(135deg,#f0a43a,#d9661f);color:#fff}
+.fact b{color:var(--gold3)}
 </style>
 </head>
 <body>
 <header>
-  <h1>Siyrat ﷺ<small>Payg'ambarimiz hayoti va sahobalar</small></h1>
+  <div class="logo ar">ﷺ</div>
+  <h1>Siyrat<small>Payg'ambarimiz hayoti va sahobalar</small></h1>
+  <span class="xpbadge" id="xpTop">⭐ 0</span>
   <button class="ibtn" id="searchBtn" aria-label="Qidirish">🔍</button>
-  <button class="ibtn" id="themeBtn" aria-label="Mavzu">🌙</button>
+  <button class="ibtn" id="moreBtn" aria-label="Sozlamalar">⚙️</button>
 </header>
-
 <main>
-<!-- ========== BOSH ========== -->
-<section class="page on" id="p-home">
-  <div class="hero">
-    <div class="ar">مُحَمَّدٌ رَسُولُ اللّٰهِ ﷺ</div>
-    <h2>Muhammad sollallohu alayhi vasallam</h2>
-    <p>Allohning so'nggi Payg'ambari — olamlarga rahmat</p>
-  </div>
-
-  <div class="sec-t">Asosiy ma'lumotlar</div>
-  <div class="grid2" id="quickFacts"></div>
-
-  <div class="sec-t">O'rganish natijangiz</div>
-  <div class="card" id="progressCard"></div>
-
-  <div class="sec-t">Bugungi ma'lumot</div>
-  <div class="card fact" id="dailyFact"></div>
-
-  <div class="sec-t">Muborak ismlari</div>
-  <div class="card" id="namesCard"></div>
-
-  <div class="sec-t">Shamoillari (tashqi ko'rinishi)</div>
-  <div class="card" id="shamoilCard"></div>
-
-  <div class="sec-t">Mo'jizalari</div>
-  <div class="card" id="mojizaCard"></div>
-
-  <div class="sec-t">Qiziqarli ma'lumotlar</div>
-  <div id="extraFacts"></div>
-
-  <div class="salawat">اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
-  <p class="note">Eslatma: Siyrat manbalarida ayrim sanalar va raqamlar bo'yicha turli rivoyatlar bor. Bu yerda ulamolar orasida <b>mashhur</b> bo'lgan qavllar berildi, farqli joylar alohida belgilandi. Ma'lumotlar mumtoz siyrat manbalari (Ibn Hishom «As-Siyratun-nabaviyya», Ibn Kasir «Al-Bidoya van-nihoya», Safiyurrahmon Muborakpuriy «Ar-Rahiqul maxtum»), Buxoriy, Muslim, Termiziy hadislari va Termiziyning «Shamoil»i asosida tayyorlandi.<br><br><b>Tavsiya etiladigan o'zbek tilidagi manbalar:</b> Shayx Muhammad Sodiq Muhammad Yusuf hazratlarining «Rasululloh sollallohu alayhi vasallam» kitobi va «Hadis va hayot» turkumi, shuningdek <b>islom.uz</b> sayti. Ixtilofli sana yoki raqam uchraganda shu kitoblarga va ustozlarga murojaat qiling.</p>
-</section>
-
-<!-- ========== SIYRAT ========== -->
-<section class="page" id="p-siyrat">
-  <div class="chips" id="tlChips"></div>
-  <div class="tl" id="timeline"></div>
-</section>
-
-<!-- ========== OILA ========== -->
-<section class="page" id="p-oila">
-  <div class="chips" id="famChips"></div>
-  <div id="famBody"></div>
-</section>
-
-<!-- ========== SAHOBALAR ========== -->
-<section class="page" id="p-sahoba">
-  <div class="hero" style="padding:16px">
-    <h2 style="margin:0">Ashara mubashshara</h2>
-    <p>Hayotligidayoq jannat bashorati berilgan o'n sahoba</p>
-  </div>
-  <div class="card" style="margin-top:12px">
-    <p class="muted" style="margin:0">Abdurrahmon ibn Avf va Said ibn Zayd roziyallohu anhumodan rivoyat qilingan hadisda (Termiziy, Abu Dovud) Payg'ambarimiz ﷺ: «Abu Bakr jannatda, Umar jannatda, Usmon jannatda, Ali jannatda, Talha jannatda, Zubayr jannatda, Abdurrahmon ibn Avf jannatda, Sa'd ibn Abu Vaqqos jannatda, Said ibn Zayd jannatda, Abu Ubayda ibn Jarroh jannatda», dedilar.</p>
-  </div>
-  <div id="sahobaList"></div>
-</section>
-
-<!-- ========== TEST ========== -->
-<section class="page" id="p-test">
-  <div id="testBody"></div>
-</section>
-
-<!-- ========== QIDIRUV ========== -->
+<section class="page on" id="p-home"></section>
+<section class="page" id="p-dars"></section>
+<section class="page" id="p-kutub"><div class="chips" id="libChips"></div><div id="libBody"></div></section>
+<section class="page" id="p-mashq"><div id="testBody"></div></section>
+<section class="page" id="p-natija"></section>
 <section class="page" id="p-search">
   <input class="search" id="searchInput" placeholder="Ism, voqea yoki yil yozing..." autocomplete="off">
   <div id="searchRes" style="margin-top:12px"></div>
 </section>
 </main>
-
 <nav class="bottom" id="nav">
   <button data-p="home" class="on"><span>🕌</span>Bosh</button>
-  <button data-p="siyrat"><span>📜</span>Siyrat</button>
-  <button data-p="oila"><span>🌳</span>Oila</button>
-  <button data-p="sahoba"><span>⭐</span>Sahobalar</button>
-  <button data-p="test"><span>🎯</span>Test</button>
+  <button data-p="dars"><span>🎓</span>Darslar</button>
+  <button data-p="kutub"><span>📚</span>Kutubxona</button>
+  <button data-p="mashq"><span>🎯</span>Mashq</button>
+  <button data-p="natija"><span>🏆</span>Natijalar</button>
 </nav>
-
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-
+<div class="toast" id="toast"></div>
 <script>
-/* ===================== MA'LUMOTLAR ===================== */
 const QUICK = [
   ["Tug'ilgan","Fil yili, 12 Rabiul avval, dushanba (milodiy 571)"],
   ["Tug'ilgan joyi","Makka, Bani Hoshim mahallasi"],
@@ -358,7 +366,7 @@ const PARENTS = [
 const WIVES = [
   {n:"Xadicha binti Xuvaylid",l:"Tohira, «Ummul mo'minin», Kubro",y:"Payg'ambarlikdan 15 yil oldin (595-y.)",d:"Qurayshning badavlat, oqila savdogar ayoli, Asad urug'idan. Payg'ambarimiz 25, u 40 yoshda edi (mashhur qavl). 25 yil birga yashadilar, u hayotligida boshqa ayolga uylanmadilar. Ibrohimdan boshqa barcha farzandlar undan. Birinchi bo'lib iymon keltirgan, molini Islomga sarflagan. Jabroil unga Allohdan salom va jannatdagi marvarid uy bashoratini keltirgan. Payg'ambarlikning 10-yilida 65 yoshda vafot etib, Makkadagi Hajun (Ma'lo) qabristoniga dafn qilindi.",dd:"Nubuvvat 10-yil"},
   {n:"Savda binti Zam'a",l:"",y:"Nubuvvat 10-yil, Makkada",d:"Xadicha vafotidan keyin uylangan birinchi ayollari. Birinchi eri Sakron ibn Amr bilan Habashaga hijrat qilgan, eri vafot etib beva qolgan. Juda xushchaqchaq, saxiy edi. Keksayganida navbatini Oisha onamizga bergan.",dd:"Umar xalifaligi oxirlarida (mashhur qavl)"},
-  {n:"Oisha binti Abu Bakr",l:"Siddiqa, Humayro, Ummu Abdulloh",y:"Nikoh Makkada; to'y 1–2 hijriy, Madinada",d:"Ayollari ichida yagona bokira. Eng ilmli ayol sahoba — 2210 ga yaqin hadis rivoyat qilgan, katta sahobalar ham undan fatvo so'rardi. Pokligi Nur surasida e'lon qilingan. Payg'ambarimiz uning hujrasida, uning bag'rida vafot etdilar va o'sha yerga dafn qilindilar.",dd:"57 yoki 58 hijriy, Madina, Baqi'"},
+  {n:"Oisha binti Abu Bakr",l:"Siddiqa, Humayro, Ummu Abdulloh",y:"Nikoh Makkada (hijratdan oldin), Madinada 1-hijriy Shavvolda oilaga kirgan",d:"Ayollari ichida yagona bokira. Eng ilmli ayol sahoba — 2210 ga yaqin hadis rivoyat qilgan, katta sahobalar ham undan fatvo so'rardi. Pokligi Nur surasida e'lon qilingan. Payg'ambarimiz uning hujrasida, uning bag'rida vafot etdilar va o'sha yerga dafn qilindilar.",dd:"57 yoki 58 hijriy, Madina, Baqi'"},
   {n:"Hafsa binti Umar",l:"",y:"3-hijriy",d:"Umar ibn Xattobning qizi. Birinchi eri Xunays ibn Huzofa Badrda olgan jarohatdan vafot etgan. Ko'p ro'za tutuvchi, tahajjudchi edi. Abu Bakr davrida to'plangan Qur'on sahifalari unda saqlangan, Usmon r.a. mushaflarni shundan ko'chirtirgan.",dd:"41 yoki 45 hijriy, Madina"},
   {n:"Zaynab binti Xuzayma",l:"Ummul masokin (miskinlar onasi)",y:"3–4 hijriy",d:"Faqir-miskinlarga juda ko'p ehson qilgani uchun jaholiyat davridayoq «miskinlar onasi» deb atalgan. Birinchi eri Uhudda shahid bo'lgan. Nikohdan bir necha oy o'tib vafot etdi; Xadichadan keyin Payg'ambarimiz hayotligida vafot etgan ikkinchi ayol.",dd:"4-hijriy, Baqi'"},
   {n:"Ummu Salama (Hind binti Abu Umayya)",l:"",y:"4-hijriy",d:"Birinchi eri Abu Salama bilan Habashaga va Madinaga hijrat qilgan. Hijratda eri va bolasidan ajratilib, bir yil yig'lagan. Abu Salama Uhud jarohatidan vafot etgach, Payg'ambarimizga nikohlandi. Hudaybiyada sahobalar qurbonlik so'yishga ikkilanganda, «Siz o'zingiz so'ying» degan dono maslahati bilan mashhur.",dd:"59–62 hijriy; ayollaridan eng oxirgi vafot etgani (mashhur qavl)"},
@@ -461,7 +469,7 @@ const SAHABA = [
   islom:"Bolalardan birinchi musulmon, 10 yoshlarda. Makkadagi ocharchilik yili Payg'ambarimiz uni o'z uylariga olib tarbiyalaganlar, shuning uchun hech qachon butga sig'inmagan.",
   hayot:["Hijrat kechasi Payg'ambarimizning to'shagida yotib, jonini fido qildi va omonatlarni egalariga qaytarib, keyin hijrat qildi.","2-hijriyda Fotima az-Zahroga uylandi.","Badrda bir necha mushrik pahlavonni yengdi. Uhud, Xandaqda (Amr ibn Abduvudni o'ldirdi) qahramonlik ko'rsatdi.","Xaybarda Payg'ambarimiz bayroqni unga berdilar, u Qamus qal'asini fath qildi.","Tabukka ketayotib Payg'ambarimiz uni Madinada qoldirib: «Men uchun Muso oldidagi Horun kabi bo'lishga rozi emasmisan? Faqat mendan keyin payg'ambar yo'q», dedilar.","Payg'ambarimizni o'zi g'usl qildirdi. Qozilikda eng bilimdon sahobalardan edi."],
   xalifa:"35–40 hijriy (656–661), 4 yil 9 oyga yaqin. Poytaxtni Kufaga ko'chirdi. Fitna davrida Jamal (36-h.) va Siffin (37-h.) voqealari bo'ldi; keyin Xavorijlar bilan Nahravon jangi. Adolati, zuhdi, ilmi va notiqligi bilan mashhur. Arab tili grammatikasi (nahv) asosini Abul Asvad Du'aliyga o'rgatgani rivoyat qilinadi.",
-  fazl:["«Men ilm shahriman, Ali uning eshigi» (ma'nosi mashhur rivoyat).","«Men kimning mavlosi bo'lsam, Ali ham uning mavlosi» (G'adiri Xum, Termiziy).","«Seni faqat mo'min yaxshi ko'radi, faqat munofiq yomon ko'radi» (Muslim)."],
+  fazl:["«Men kimning do'sti (mavlosi) bo'lsam, Ali ham uning do'stidir» — G'adiri Xum hadisi (Termiziy, Ahmad).","«Seni faqat mo'min yaxshi ko'radi, faqat munofiq yomon ko'radi» (Muslim)."],
   oila:"Fotimadan: Hasan, Husayn, Muhsin, Zaynab, Ummu Kulsum. Boshqa ayollaridan Muhammad ibn Hanafiyya, Abbos va boshqalar.",
   vafot:"40-hijriy, Ramazon oyida (17–19 Ramazon) Kufa masjidiga bomdod namoziga ketayotganida xorijiy Abdurrahmon ibn Muljam zaharli qilich bilan urdi. 2 kundan keyin, 63 yoshda vafot etdi. Kufada dafn qilindi (qabrining aniq joyi haqida ixtilof bor; mashhur — Najaf)."},
  {id:"talha",n:"Talha ibn Ubaydulloh",ar:"طلحة بن عبيد الله",sub:"Uhud qahramoni",
@@ -488,7 +496,7 @@ const SAHABA = [
   laqab:["Jaholiyatdagi ismi Abdu Amr (yoki Abdul Ka'ba) edi, Payg'ambarimiz «Abdurrahmon» deb o'zgartirdilar","Kunyasi — Abu Muhammad"],
   islom:"Abu Bakr da'vati bilan, Dorul Arqamga kirishdan oldin, ilk 8 musulmondan biri bo'lib qabul qildi.",
   hayot:["Ikki marta Habashaga va Madinaga hijrat qildi.","Madinada ansoriy Sa'd ibn Robi' bilan birodar qilindi. Sa'd molining yarmini va ikki ayolidan birini taklif qildi. Abdurrahmon: «Alloh molingga va oilangga baraka bersin. Menga bozorni ko'rsat», dedi va savdo orqali katta boylik orttirdi.","Badr, Uhud va barcha g'azotlarda qatnashdi; Uhudda 20 dan ortiq jarohat oldi, oyog'i oqsoq bo'lib qoldi, tishlari sindi.","Tabuk safarida Payg'ambarimiz bomdodga kechikkanlarida u imomlik qildi va Payg'ambarimiz uning ortida bir rakat o'qidilar.","Bir marta 700 tuyalik butun karvonini yuki bilan Alloh yo'lida sadaqa qildi. Ummahotul mo'mininga bog' vasiyat qilgan.","Umar vafotidan keyin shuroda o'zi nomzodlikdan voz kechib, odamlar fikrini so'rab Usmonni xalifa qilib saylashni tashkil qildi."],
-  fazl:["Payg'ambarimiz «Abdurrahmon — osmon ahlining ham, yer ahlining ham ishonchlisi», deganlar.","Boy bo'lsa ham, xizmatkorlari orasida ajralib turmasdi."],
+  fazl:["Islomni ilk qabul qilgan sakkiz kishidan biri, Badr ahlidan.","Boy bo'lsa ham, xizmatkorlari orasida ajralib turmasdi."],
   oila:"Ko'p farzandli edi: Muhammad, Ibrohim, Humayd, Abu Salama (mashhur faqih tobe'in) va boshqalar.",
   vafot:"32-hijriy, Madinada 72–75 yoshlarda vafot etdi. Janozasini Usmon r.a. (yoki Zubayr) o'qidi, Baqi'ga dafn qilindi. Ali r.a.: «Bor, ey Ibn Avf, dunyoning tiniqligini topding, loyqasini qoldirding», dedi."},
  {id:"sad",n:"Sa'd ibn Abu Vaqqos",ar:"سعد بن أبي وقاص",sub:"Islomning birinchi kamonchisi",
@@ -557,7 +565,7 @@ const QS = [
  ["s","Uhudda musulmonlar zarba yeyishiga asosiy sabab nima bo'ldi?",["Kamonchilar tepalikdagi joyini tashlab ketdi","Qo'shin juda kam edi","Yomg'ir yog'di","Ittifoqchilar xiyonat qildi"],"50 kamonchining ko'pi g'animat yig'ish uchun tushib ketgach, Xolid ibn Valid orqadan hujum qildi."],
  ["s","Xandaq qazish maslahatini kim bergan?",["Salmon Forsiy","Abu Bakr","Umar","Hubob ibn Munzir"],"Forsliklar urush usuli edi."],
  ["s","Hudaybiya sulhi qaysi yili tuzilgan?",["6-hijriy","4-hijriy","7-hijriy","8-hijriy"],"Alloh uni Fath surasida «aniq fath» deb atadi."],
- ["s","Hudaybiyada daraxt ostida qilingan bay'at nima deb ataladi?",["Ridvon bay'ati","Aqaba bay'ati","Shajara bay'ati emas, Hiro bay'ati","Vido bay'ati"],"Usmon o'ldirildi degan xabardan keyin bo'lgan (Fath, 18)."],
+ ["s","Hudaybiyada daraxt ostida qilingan bay'at nima deb ataladi?",["Ridvon bay'ati","Aqaba bay'ati","Hiro bay'ati","Vido bay'ati"],"Usmon o'ldirildi degan xabardan keyin bo'lgan (Fath, 18)."],
  ["s","Xaybar fathida bayroq kimga berildi?",["Ali ibn Abu Tolib","Umar","Abu Bakr","Xolid ibn Valid"],"«Ertaga bayroqni Alloh va Rasulini sevadigan, Alloh va Rasuli ham uni sevadigan kishiga beraman»."],
  ["s","Mu'ta jangida ketma-ket shahid bo'lgan uch amir kimlar?",["Zayd ibn Horisa, Ja'far ibn Abu Tolib, Abdulloh ibn Ravoha","Hamza, Mus'ab, Abdulloh ibn Jahsh","Ali, Zubayr, Talha","Xolid, Amr, Abu Ubayda"],"Keyin bayroqni Xolid ibn Valid oldi."],
  ["s","Xolid ibn Validga qanday laqab berilgan?",["Sayfulloh (Allohning qilichi)","Asadulloh","Foruq","Aminul umma"],"Mu'tada qo'shinni qutqargani uchun Payg'ambarimiz shu laqabni berganlar."],
@@ -663,130 +671,326 @@ const QS = [
  ["u","Payg'ambarimizning uzuklaridagi yozuv qanday edi?",["Muhammad Rasululloh","La iloha illalloh","Bismillah","Allohu Akbar"],"Uch qatorda: Muhammad / Rasul / Alloh."]
 ];
 
-const CATS = {all:"Barchasi",s:"Siyrat (hayoti)",o:"Oila va yaqinlar",n:"Nasab",h:"Ashara mubashshara",u:"Umumiy"};
+
+
+/* ===================== QO'SHIMCHA MA'LUMOTLAR ===================== */
+const AXLOQ = [
+ ["Qur'oniy xulq","Alloh taolo: «Albatta, Siz ulug' xulq ustidasiz» (Qalam, 4). Oisha onamizdan Payg'ambarimizning xulqlari haqida so'rashganda: «U zotning xulqlari Qur'on edi», dedi (Muslim)."],
+ ["Mehribonlik","Anas ibn Molik: «Rasulullohga 10 yil xizmat qildim. Menga biror marta «uf» demadilar, qilgan ishimga «nega qilding?», qilmagan ishimga «nega qilmading?» demadilar» (Buxoriy, Muslim)."],
+ ["Oilada","Oisha onamizdan uylarida nima qilishlari so'raldi. «Ahllarining xizmatida bo'lardilar, namoz vaqti kirsa, namozga chiqardilar», dedi (Buxoriy). Kiyimlarini o'zlari yamar, poyabzallarini o'zlari tikar edilar (Ahmad)."],
+ ["Taomga munosabat","Abu Hurayra: «Rasululloh hech qachon taomni aybladilar emas. Yoqsa yerdilar, yoqmasa tark qilardilar» (Buxoriy, Muslim)."],
+ ["Yengillik va kechirimlilik","Oisha: «Ikki ish o'rtasida ixtiyor berilsa, gunoh bo'lmasa, ularning osonini tanlardilar. O'zlari uchun hech qachon intiqom olmadilar, faqat Allohning harom qilganlari buzilsa, Alloh uchun g'azablanardilar» (Buxoriy, Muslim)."],
+ ["Saxovat","Ibn Abbos: «Rasululloh odamlarning eng saxiysi edilar, Ramazonda Jabroil bilan uchrashganlarida esa esgan shamoldan ham saxiyroq bo'lardilar» (Buxoriy). Hech kimga «yo'q» demaganlar."],
+ ["Hayo","Abu Said Xudriy: «Rasululloh pardadagi qizdan ham hayoliroq edilar» (Buxoriy, Muslim)."],
+ ["Kamtarlik","«Nasroniylar Maryam o'g'lini ortiqcha maqtaganidek, meni ortiqcha maqtamanglar. Men bir bandaman, «Allohning bandasi va Rasuli» denglar» (Buxoriy). Yerda o'tirib taomlanar, qulning taklifiga ham borar edilar."],
+ ["Bolalarga muhabbat","Anas bolalar yonidan o'tib, ularga salom berdi va «Rasululloh shunday qilardilar», dedi (Buxoriy, Muslim). Nabiralari Hasan va Husaynni o'pib, quchoqlardilar."],
+ ["Ibodat","Kechalari oyoqlari shishib ketguncha namoz o'qirdilar. Oisha «Gunohlaringiz kechirilgan bo'lsa ham shunday qilasizmi?» deganida: «Shukr qiluvchi banda bo'lmaymi?» dedilar (Buxoriy, Muslim)."],
+ ["Rostgo'ylik","Payg'ambarlikdan oldin ham «al-Amin» edilar. Hazil qilsalar ham faqat rost gapirardilar (Termiziy). Hatto dushmanlari ham omonatlarini u zotga topshirar edi."],
+ ["Rahm-shafqat","Toifda tosh otganlarni duoibad qilmadilar. Makka fathida yillar bo'yi azob berganlarni kechirdilar. «Rahm qilmaganga rahm qilinmaydi», deganlar (Buxoriy, Muslim)."],
+ ["Hayvonlarga rahm","Chanqagan itga suv bergan kishi mag'firat topganini aytganlar (Buxoriy). Mushukni qamab och qoldirgan ayolning azoblanishini xabar berganlar (Buxoriy, Muslim)."],
+ ["Adolat","«Agar Muhammadning qizi Fotima o'g'irlik qilsa ham, qo'lini kesardim», deb qonun oldida hamma tengligini bayon qilganlar (Buxoriy, Muslim)."]
+];
+
+const HADIS = [
+ ["Amallar niyatlarga bog'liqdir va har bir kishiga niyat qilgan narsasi bo'ladi.","Buxoriy, Muslim","Umar ibn Xattob"],
+ ["Sizlarning eng yaxshilaringiz Qur'onni o'rganib, uni o'rgatganingizdir.","Buxoriy","Usmon ibn Affon"],
+ ["Musulmon — musulmonlar uning tili va qo'lidan salomat bo'lgan kishidir.","Buxoriy, Muslim","Abdulloh ibn Amr"],
+ ["Sizlardan biringiz o'zi uchun yaxshi ko'rgan narsani birodari uchun ham yaxshi ko'rmaguncha (komil) mo'min bo'lmaydi.","Buxoriy, Muslim","Anas ibn Molik"],
+ ["Kim Allohga va oxirat kuniga iymon keltirsa, yaxshi gapirsin yoki jim tursin.","Buxoriy, Muslim","Abu Hurayra"],
+ ["Din — nasihatdir.","Muslim","Tamim ad-Doriy"],
+ ["Poklik iymonning yarmidir.","Muslim","Abu Molik al-Ash'ariy"],
+ ["Kim ilm talab qilib yo'lga chiqsa, Alloh unga jannatga yo'lni oson qiladi.","Muslim","Abu Hurayra"],
+ ["— Ey Allohning Rasuli, yaxshi muomalamga eng haqli kim? — Onang. — Keyin kim? — Onang. — Keyin kim? — Onang. — Keyin kim? — Otang.","Buxoriy, Muslim","Abu Hurayra"],
+ ["Kuchli kishi kurashda yiqituvchi emas, balki g'azab paytida o'zini tuta oluvchidir.","Buxoriy, Muslim","Abu Hurayra"],
+ ["Mo'minlar bir-birlariga mehr-muhabbat va shafqatda bir jasad kabidir: bir a'zosi og'risa, butun jasad bedorlik va isitma bilan unga javob beradi.","Buxoriy, Muslim","Nu'mon ibn Bashir"],
+ ["Birodaringning yuziga tabassum qilishing sen uchun sadaqadir.","Termiziy","Abu Zarr"],
+ ["Alloh sizlarning suratlaringiz va mollaringizga qaramaydi, balki qalblaringiz va amallaringizga qaraydi.","Muslim","Abu Hurayra"],
+ ["Sizlarning yaxshilaringiz ahllariga yaxshi bo'lganlaringizdir, men ahlimga eng yaxshingizman.","Termiziy","Oisha"],
+ ["Ikki ne'mat borki, odamlarning ko'pi ularda aldanadi: sog'liq va bo'sh vaqt.","Buxoriy","Ibn Abbos"],
+ ["Kim bizni aldasa, bizdan emas.","Muslim","Abu Hurayra"],
+ ["Boylik mol-dunyoning ko'pligi emas, balki boylik — qalb boyligidir.","Buxoriy, Muslim","Abu Hurayra"],
+ ["Mendan bir oyat bo'lsa ham yetkazinglar.","Buxoriy","Abdulloh ibn Amr"],
+ ["Kim menga bir marta salovat aytsa, Alloh unga o'n marta rahmat yog'diradi.","Muslim","Abu Hurayra"],
+ ["Odamlarga rahm qilmaganga Alloh rahm qilmaydi.","Buxoriy, Muslim","Jarir ibn Abdulloh"],
+ ["Halol ham aniq, harom ham aniq, ikkisining o'rtasida shubhali ishlar bor.","Buxoriy, Muslim","Nu'mon ibn Bashir"],
+ ["Islom besh narsa ustiga qurilgan: Allohdan o'zga iloh yo'q va Muhammad Allohning Rasuli deb guvohlik berish, namozni to'kis ado etish, zakot berish, haj qilish va Ramazon ro'zasini tutish.","Buxoriy, Muslim","Ibn Umar"]
+];
+
+const GAZOT = [
+ {n:"Badr",y:"2-h., 17 Ramazon",m:"313–317",k:"~950–1000",r:"Buyuk g'alaba. 14 shahid; 70 mushrik o'ldi, 70 asir."},
+ {n:"Bani Qaynuqo'",y:"2-h., Shavvol",m:"—",k:"Yahudiy qabilasi",r:"15 kunlik qamaldan so'ng Madinadan chiqarildi."},
+ {n:"Uhud",y:"3-h., Shavvol",m:"700",k:"3000",r:"Avval g'alaba, so'ng og'ir sinov. 70 shahid, jumladan Hamza."},
+ {n:"Bani Nazir",y:"4-h., Rabiul avval",m:"—",k:"Yahudiy qabilasi",r:"Suiqasd uyushtirgani uchun chiqarildi (Hashr surasi)."},
+ {n:"Bani Mustaliq",y:"5 yoki 6-h.",m:"~700",k:"Bani Mustaliq",r:"G'alaba; Juvayriya bilan nikoh; Ifk voqeasi."},
+ {n:"Xandaq (Ahzob)",y:"5-h., Shavvol",m:"3000",k:"10 000",r:"Xandaq qazildi, Alloh shamol bilan ittifoqchilarni tarqatdi."},
+ {n:"Bani Qurayza",y:"5-h., Zulqa'da",m:"3000",k:"Yahudiy qabilasi",r:"Xandaqdagi xiyonati uchun jazolandi."},
+ {n:"Hudaybiya",y:"6-h., Zulqa'da",m:"1400",k:"Quraysh",r:"Jang bo'lmadi; Ridvon bay'ati, 10 yillik sulh — «aniq fath»."},
+ {n:"Xaybar",y:"7-h., Muharram",m:"1400–1600",k:"~10 000",r:"Qal'alar fath qilindi; bayroq Ali r.a.da."},
+ {n:"Mu'ta (sariya)",y:"8-h., Jumodul avval",m:"3000",k:"Rum va ittifoqchilari",r:"Uch amir shahid, Xolid qo'shinni qutqardi. Payg'ambarimiz qatnashmaganlar."},
+ {n:"Makka fathi",y:"8-h., 20 Ramazon",m:"10 000",k:"Quraysh",r:"Deyarli qonsiz fath, umumiy afv, butlar sindirildi."},
+ {n:"Hunayn",y:"8-h., Shavvol",m:"12 000",k:"Havozin va Saqif",r:"Avval chekinish, so'ng g'alaba (Tavba, 25–26)."},
+ {n:"Toif",y:"8-h., Shavvol",m:"12 000",k:"Saqif",r:"Qamal qilindi, so'ng qaytildi; keyinroq Saqif o'zi kelib Islomni qabul qildi."},
+ {n:"Tabuk",y:"9-h., Rajab",m:"30 000",k:"Rum",r:"Jang bo'lmadi; Rum qo'shini to'qnashuvga chiqmadi; atrof qabilalar bilan sulh."}
+];
+
+/* Har bir dars: o'qish + asosiy nuqtalar + yakuniy test */
+const LESSONS = [
+ {id:"L1",ic:"🌳",t:"Nasab va oila daraxti",d:"Payg'ambarimiz qaysi xonadondan, bobolari kimlar",lib:["oila","nasab"],
+  key:["To'liq nasab: Muhammad ibn Abdulloh ibn Abdulmuttalib ibn Hoshim ibn Abdumanof ibn Qusay ibn Kilob...","Qabilasi — Quraysh, urug'i — Bani Hoshim.","Ota va ona nasabi Kilobda qo'shiladi; ona tomoni — Bani Zuhra.","Nasab Adnongacha ijmo' bilan sahih, Adnon — Ismoil alayhissalom naslidan.","Abdulmuttalib Zamzamni qayta qazigan; Abdulloh uchun 100 tuya fidya berilgan."],
+  q:[["n",0,99]]},
+ {id:"L2",ic:"🌙",t:"Tavallud va yoshlik",d:"Fil yilidan 40 yoshgacha",lib:["siyrat","oldin"],
+  key:["Fil yili (571), 12 Rabiul avval, dushanba — mashhur qavl.","Otasi tug'ilishidan oldin, onasi 6 yoshda (Abvo'da), bobosi 8 yoshda vafot etgan.","Halima Sa'diya emizgan, Ummu Ayman enaga bo'lgan, Abu Tolib kafil bo'lgan.","12 yoshda Shom safari — Bahiro rohib.","25 yoshda Xadicha onamizga uylandilar; 35 yoshda Hajarul asvad hakamligi."],
+  q:[["s",0,9]]},
+ {id:"L3",ic:"📖",t:"Vahiy va Makkadagi da'vat",d:"Hiro g'oridan hijratgacha 13 yil",lib:["siyrat","makka"],
+  key:["40 yoshda, Ramazonda, Hiro g'orida Alaq surasining 1–5 oyatlari tushdi.","Uch yil maxfiy, so'ng ochiq da'vat (Safo tepaligi).","Birinchilar: Xadicha, Abu Bakr, Ali, Zayd ibn Horisa.","5-yil — Habashaga hijrat; 6-yil — Hamza va Umar Islomi; 7–10-yillar — Shi'b qamali.","10-yil — Qayg'u yili va Toif safari; Isro va Me'roj — besh vaqt namoz farz bo'ldi."],
+  q:[["s",10,22]]},
+ {id:"L4",ic:"🐪",t:"Hijrat",d:"Makkadan Madinaga — yangi davr boshlanishi",lib:["siyrat","makka"],
+  key:["Ikki Aqaba bay'ati hijrat yo'lini ochdi (12 va 75 kishi).","Ali r.a. to'shakda qoldi, Payg'ambarimiz Abu Bakr bilan chiqdilar.","Savr g'orida 3 kecha — Tavba surasi, 40-oyat.","Qubada birinchi masjid; Madinada Abu Ayyub Ansoriy uyiga tushdilar.","Hijriy taqvim aynan shu voqeadan boshlanadi (Umar r.a. joriy qilgan)."],
+  q:[["s",21,26]]},
+ {id:"L5",ic:"⚔️",t:"Madina davri va g'azotlar",d:"Badrdan Tabukgacha",lib:["gazot"],
+  key:["2-h.: qibla o'zgarishi, Ramazon ro'zasi farz, Badr g'alabasi.","3-h.: Uhud — kamonchilar xatosi, Hamza shahid.","5-h.: Xandaq; 6-h.: Hudaybiya sulhi va Ridvon bay'ati.","7-h.: Xaybar; 8-h.: Mu'ta, Makka fathi, Hunayn.","9-h.: Tabuk va Elchilar yili."],
+  q:[["s",27,41]]},
+ {id:"L6",ic:"🕊️",t:"Vidolashuv haji va vafot",d:"Risolatning mukammal bo'lishi",lib:["siyrat","madina"],
+  key:["10-h.: Vidolashuv haji, Arafot xutbasi, Moida 3-oyat.","Kasallikda Abu Bakrni imom qildilar.","11-h., Rabiul avval, dushanba, 63 yoshda vafot etdilar.","Oisha onamiz hujrasiga dafn qilindilar.","Makkada 13 yil, Madinada 10 yil — jami 23 yil payg'ambarlik."],
+  q:[["s",42,47]]},
+ {id:"L7",ic:"🌷",t:"Ummahotul mo'minin",d:"Mo'minlarning onalari — 11 nafar",lib:["oila","ayol"],
+  key:["Birinchisi Xadicha, oxirgisi Maymuna; yagona bokira — Oisha.","Hafsa — Umarning, Ummu Habiba — Abu Sufyonning qizi.","Zaynab binti Jahsh nikohi Qur'onda zikr qilingan (Ahzob, 37).","Zaynab binti Xuzayma — «miskinlar onasi».","Safiyya — Horun a.s. naslidan; Juvayriya nikohi 100 xonadonni ozod qildi."],
+  q:[["o",10,18]]},
+ {id:"L8",ic:"👨‍👧",t:"Farzandlar va nevaralar",d:"3 o'g'il, 4 qiz va ahli bayt",lib:["oila","farzand"],
+  key:["O'g'illari: Qosim, Abdulloh (Toyyib, Tohir), Ibrohim — hammasi go'daklikda vafot etgan.","Qizlari: Zaynab, Ruqayya, Ummu Kulsum, Fotima.","Ibrohim Moriyadan, qolganlari Xadichadan.","Usmon — Zunnurayn (Ruqayya va Ummu Kulsum).","Nasl faqat Fotima orqali — Hasan va Husayn, «jannat yigitlarining sayyidlari»."],
+  q:[["o",0,9],["o",26,26]]},
+ {id:"L9",ic:"🤝",t:"Amakilar, ammalar va yaqinlar",d:"Hamza, Abbos, Abu Tolib va boshqalar",lib:["oila","amaki"],
+  key:["Amakilardan faqat Hamza va Abbos Islomni qabul qilgan.","Hamza — Sayyidush-shuhado, Uhudda shahid.","Abu Lahab (Abdul'uzzo) — Masad surasi u haqda.","Ammalardan Safiyya musulmon bo'lgani ijmo' bilan sobit — Zubayrning onasi.","Zayd ibn Horisa — Qur'onda nomi kelgan yagona sahoba."],
+  q:[["o",19,25]]},
+ {id:"L10",ic:"👑",t:"Xulafoi roshidin",d:"To'rt xalifa: Abu Bakr, Umar, Usmon, Ali",lib:["sahoba"],
+  key:["Abu Bakr: Siddiq, 11–13 h., Qur'onni jamlatgan.","Umar: Foruq, 13–23 h., hijriy taqvim, katta fathlar.","Usmon: Zunnurayn, 24–35 h., mushaflarni nusxalab tarqatgan.","Ali: Abu Turob, Asadulloh, 35–40 h., Kufada shahid.","Abu Bakr va Umar Payg'ambarimiz yonlarida dafn qilingan."],
+  q:[["h",0,14],["h",34,34],["h",37,37]]},
+ {id:"L11",ic:"⭐",t:"Jannat bashorati berilgan oltovi",d:"Talha, Zubayr, Abdurrahmon, Sa'd, Said, Abu Ubayda",lib:["sahoba"],
+  key:["Talha — Uhudda tanasini qalqon qilgan, «tirik shahid».","Zubayr — «Havoriy», ammavachcha, birinchi qilich ko'targan.","Abdurrahmon ibn Avf — saxiy savdogar, «menga bozorni ko'rsat».","Sa'd — birinchi o'q otgan, Qodisiya g'olibi, o'ntadan oxirgi vafot etgani.","Said ibn Zayd — hanif o'g'li; Abu Ubayda — «ummatning amini», Amvos vabosida vafot etgan."],
+  q:[["h",15,33],["h",35,36]]},
+ {id:"L12",ic:"💎",t:"Axloq, shamoil va mo'jizalar",d:"Olamlarga rahmat bo'lgan zotning sifatlari",lib:["axloq"],
+  key:["«U zotning xulqlari Qur'on edi» (Oisha r.a.).","Ismlari: Muhammad, Ahmad, Mohiy, Hoshir, Oqib.","Eng buyuk mo'jiza — Qur'on; Shaqqul qamar, Isro va Me'roj.","Ikki ish o'rtasida osonini tanlardilar, o'zlari uchun intiqom olmasdilar.","Hijratdan keyin bitta haj, to'rtta umra qilganlar."],
+  q:[["u",0,99],["a",0,99]]}
+];
+
+const LEVELS = ["Tolib","Izlanuvchi","Bilimdon","Siyratshunos","Ustoz","Allomai siyrat"];
+
+/* Qo'shimcha savollar: a — Axloq, hadis, g'azotlar */
+QS.push(
+ ["a","«Albatta, Siz ulug' xulq ustidasiz» oyati qaysi surada?",["Qalam","Ahzob","Fath","Anbiyo"],"Qalam surasi, 4-oyat."],
+ ["a","Oisha onamiz Payg'ambarimiz xulqini qanday ta'rifladi?",["«U zotning xulqlari Qur'on edi»","«U zot eng boy inson edi»","«U zot ko'p kulardilar»","«U zot doimo jim yurardilar»"],"Muslim rivoyati."],
+ ["a","Anas ibn Molik Payg'ambarimizga necha yil xizmat qilgan?",["10 yil","3 yil","23 yil","5 yil"],"Va «menga biror marta «uf» demadilar», degan."],
+ ["a","Payg'ambarimiz taom yoqmasa nima qilardilar?",["Aybsiz tark qilardilar","Aybini aytardilar","Qaytarib yuborardilar","Majburan yerdilar"],"Hech qachon taomni aybladilar emas."],
+ ["a","«Amallar niyatlarga bog'liqdir» hadisini qaysi sahoba rivoyat qilgan?",["Umar ibn Xattob","Abu Hurayra","Oisha","Anas ibn Molik"],"Buxoriy kitobining birinchi hadisi."],
+ ["a","«Sizlarning eng yaxshilaringiz — ...» davomi qaysi?",["Qur'onni o'rganib, uni o'rgatganingiz","eng boylaringiz","eng kuchlilaringiz","eng keksalaringiz"],"Buxoriy rivoyati."],
+ ["a","Hadisga ko'ra kuchli kishi kim?",["G'azab paytida o'zini tuta oluvchi","Kurashda yiqituvchi","Ko'p yuk ko'taruvchi","Ko'p mol to'plovchi"],"Buxoriy va Muslim rivoyati."],
+ ["a","«Yaxshi muomalamga eng haqli kim?» savoliga necha marta «Onang» deb javob berganlar?",["3 marta","1 marta","2 marta","4 marta"],"To'rtinchisida «Otang» deganlar."],
+ ["a","Hadisga ko'ra «poklik — ...»",["iymonning yarmi","namozning kaliti","sunnat","odob"],"Muslim rivoyati."],
+ ["a","Ko'p odamlar aldanadigan ikki ne'mat qaysi?",["Sog'liq va bo'sh vaqt","Mol va farzand","Ilm va mol","Yoshlik va kuch"],"Buxoriy rivoyati."],
+ ["a","Payg'ambarimizga bir salovat aytganga Alloh necha marta rahmat yog'diradi?",["10 marta","1 marta","70 marta","100 marta"],"Muslim rivoyati."],
+ ["a","«Mendan bir oyat bo'lsa ham ...» davomi?",["yetkazinglar","yodlanglar","yozinglar","o'qinglar"],"Buxoriy rivoyati."],
+ ["a","Islom nechta narsa ustiga qurilgan?",["5","3","6","7"],"Shahodat, namoz, zakot, haj, ro'za."],
+ ["a","Payg'ambarimiz ishtirok etmagan, lekin uch amir shahid bo'lgan jang qaysi?",["Mu'ta","Uhud","Hunayn","Tabuk"],"Bu sariya bo'lgan."],
+ ["a","Qaysi yurishda jang bo'lmagan?",["Tabuk","Badr","Uhud","Xaybar"],"Rum qo'shini to'qnashuvga chiqmadi."],
+ ["a","Hunaynda musulmonlar soni qancha edi?",["12 000","3 000","313","1 400"],"Ko'pliklariga mag'rurlanishgani Tavba, 25-oyatda zikr qilingan."],
+ ["a","Xandaqda dushman qo'shini soni taxminan qancha edi?",["10 000","3 000","1 000","30 000"],"Ittifoqchi qabilalar (Ahzob)."],
+ ["a","Hijrat paytida birinchi juma namozi qayerda o'qilgan?",["Bani Solim yurtida","Qubada","Makkada","Masjidi Nabaviyda"],"Qubadan Madinaga yo'lda."],
+ ["a","Payg'ambarimiz qaysi hukmda «hatto Fotima bo'lsa ham» deganlar?",["O'g'rilik jazosida — qonun oldida tenglik","Namozda","Zakotda","Mirosda"],"Buxoriy, Muslim — Maxzum qabilasidagi ayol voqeasi."],
+ ["a","Toifda tosh otganlarga Payg'ambarimiz qanday munosabatda bo'ldilar?",["Duoibad qilmadilar, naslidan mo'minlar chiqishini umid qildilar","Duoibad qildilar","Urush e'lon qildilar","Hech narsa demadilar va unutdilar"],"Rahm-shafqat namunasi."]
+);
+
+const CATS = {all:"Barchasi",s:"Siyrat (hayoti)",o:"Oila va yaqinlar",n:"Nasab",h:"Ashara mubashshara",u:"Umumiy ma'lumotlar",a:"Axloq, hadis, g'azotlar"};
 
 /* ===================== YORDAMCHI ===================== */
 const $ = s => document.querySelector(s);
 const store = {
-  get(k,d){try{const v=localStorage.getItem("siyrat_"+k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem("siyrat_"+k,JSON.stringify(v))}catch(e){}}
+  get(k,d){try{const v=localStorage.getItem("siyrat2_"+k);return v!==null?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("siyrat2_"+k,JSON.stringify(v))}catch(e){}}
 };
 const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc = s => String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-const initial = n => n.replace(/^(Abu |Ummu |Ibn )/,"").charAt(0);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const initial = n => n.replace(/^\d+\.\s*/,"").replace(/^(Abu |Ummu |Ibn )/,"").charAt(0);
+const dayNum = () => {const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+let toastT;
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2200)}
+
+/* ===================== PROGRESS ===================== */
+const P = {
+  xp(){return store.get("xp",0)},
+  addXP(n){const x=this.xp()+n;store.set("xp",x);$("#xpTop").textContent="⭐ "+x;this.day()},
+  day(){const d=store.get("days",[]);const t=dayNum();if(!d.includes(t)){d.push(t);store.set("days",d.slice(-400))}},
+  streak(){const d=new Set(store.get("days",[]));let t=dayNum();if(!d.has(t))t--;let s=0;while(d.has(t)){s++;t--}return s},
+  level(){const x=this.xp();const lv=Math.min(LEVELS.length,Math.floor(Math.sqrt(x/60))+1);const cur=60*(lv-1)**2,nxt=60*lv**2;return {lv,name:LEVELS[lv-1],pct:lv>=LEVELS.length?100:Math.round((x-cur)/(nxt-cur)*100),next:nxt}},
+  cat(c,ok){const s=store.get("cat",{});s[c]=s[c]||[0,0];s[c][1]++;if(ok)s[c][0]++;store.set("cat",s);
+    store.set("ans",store.get("ans",0)+1);if(ok)store.set("ok",store.get("ok",0)+1)},
+  lessons(){return store.get("lessons",{})},
+  read(){return store.get("read",{})}
+};
+$("#xpTop").textContent="⭐ "+P.xp();
 
 /* ===================== NAVIGATSIYA ===================== */
 function go(p){
   document.querySelectorAll(".page").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
   window.scrollTo(0,0);
-  if(p==="home") renderProgress();
-  if(p==="search") setTimeout(()=>$("#searchInput").focus(),100);
+  if(p==="home")renderHome();
+  if(p==="dars")renderLessons();
+  if(p==="natija")renderStats();
+  if(p==="mashq"&&!Q)testHome();
+  if(p==="search")setTimeout(()=>$("#searchInput").focus(),150);
 }
-$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.p)});
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){if(b.dataset.p==="mashq"){Q=null;stopTimer()}go(b.dataset.p)}});
 $("#searchBtn").onclick=()=>go("search");
 
-/* Tema */
-function applyTheme(d){document.body.classList.toggle("dark",d);$("#themeBtn").textContent=d?"☀️":"🌙";
-  document.querySelector('meta[name=theme-color]').content=d?"#0b3a2c":"#0d4d3a"}
-let dark=store.get("dark",window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
-applyTheme(dark);
-$("#themeBtn").onclick=()=>{dark=!dark;store.set("dark",dark);applyTheme(dark)};
+/* Sozlamalar */
+function applyTheme(){const d=store.get("dark",window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.body.classList.toggle("dark",d);document.querySelector('meta[name=theme-color]').content=d?"#08291f":"#0b3d2e";
+  document.documentElement.style.setProperty("--fs",store.get("fs",16)+"px")}
+applyTheme();
+$("#moreBtn").onclick=()=>{
+  const d=document.body.classList.contains("dark"),fs=store.get("fs",16);
+  openSheet("Sozlamalar","Ko'rinish va ma'lumotlar",`
+   <div class="card"><h3>🌙 Tun rejimi</h3><button class="btn ${d?"":"sec"}" id="stDark">${d?"Yoqilgan — o'chirish":"Yoqish"}</button></div>
+   <div class="card"><h3>🔠 Matn o'lchami: ${fs}px</h3><div class="row"><button class="btn sec" id="fsM">A−</button><button class="btn sec" id="fsP">A+</button></div></div>
+   <div class="card"><h3>♻️ Natijalarni tozalash</h3><p class="muted">XP, darslar, test natijalari va kartalar o'chiriladi.</p><button class="btn sec" id="stReset" style="border-color:var(--bad);color:var(--bad)">Hammasini tozalash</button></div>
+   <div class="card"><h3>📚 Manbalar</h3>${SOURCES}</div>`);
+  $("#stDark").onclick=()=>{store.set("dark",!d);applyTheme();$("#moreBtn").click()};
+  $("#fsM").onclick=()=>{store.set("fs",Math.max(13,fs-1));applyTheme();$("#moreBtn").click()};
+  $("#fsP").onclick=()=>{store.set("fs",Math.min(22,fs+1));applyTheme();$("#moreBtn").click()};
+  $("#stReset").onclick=()=>{if(confirm("Rostdan ham barcha natijalarni o'chirasizmi?")){["xp","days","cat","ans","ok","lessons","read","box","wrong","best","badges","tests","chrono5"].forEach(k=>store.set(k,null));try{Object.keys(localStorage).filter(k=>k.startsWith("siyrat2_")).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}};
+};
+const SOURCES=`<p class="muted" style="margin:0">Ma'lumotlar quyidagi manbalarga tayanib, ulamolar orasida <b>mashhur</b> qavllar asosida tayyorlangan; ixtilofli o'rinlar alohida belgilangan:</p>
+<ul class="muted" style="padding-left:18px;margin:8px 0 0">
+<li>Shayx Muhammad Sodiq Muhammad Yusuf — «Rasululloh sollallohu alayhi vasallam», «Hadis va hayot» turkumi</li>
+<li>islom.uz va muslim.uz (O'zbekiston musulmonlari idorasi) maqolalari</li>
+<li>Ibn Hishom — «As-Siyratun-nabaviyya»; Ibn Sa'd — «At-Tabaqotul kubro»</li>
+<li>Ibn Kasir — «Al-Bidoya van-nihoya»; Safiyurrahmon Muborakpuriy — «Ar-Rahiqul maxtum»</li>
+<li>Buxoriy, Muslim, Termiziy, Abu Dovud hadis to'plamlari; Termiziy — «Shamoil»</li></ul>
+<p class="muted">Biror masalada shubha tug'ilsa, mahalla imomi yoki ishonchli ustozga murojaat qiling.</p>`;
 
-/* ===================== BOSH SAHIFA ===================== */
-$("#quickFacts").innerHTML=QUICK.map(q=>`<div class="stat"><small>${q[0]}</small><b>${q[1]}</b></div>`).join("");
-$("#namesCard").innerHTML=NAMES.map(n=>`<p><b style="color:var(--gold)">${n[0]}</b> — ${n[1]}</p>`).join("")+`<p class="muted">Kunyalari: Abul Qosim. Qur'onda «Muhammad» ismi 4 marta, «Ahmad» 1 marta zikr qilingan.</p>`;
-$("#shamoilCard").innerHTML="<ul style='margin:0;padding-left:20px'>"+SHAMOIL.map(s=>`<li>${s}</li>`).join("")+"</ul><p class='muted'>Termiziyning «Shamoili Muhammadiya» asari asosida.</p>";
-$("#mojizaCard").innerHTML=MOJIZA.map(m=>`<p><b>${m[0]}.</b> ${m[1]}</p>`).join("");
-$("#extraFacts").innerHTML=EXTRA.map(f=>`<details><summary>${f[0]}</summary><div class="in">${f[1]}</div></details>`).join("");
-
-function dailyFact(){
-  const pool=[...TL.map(t=>[t.t,t.d]),...CLOSE,...GRAND];
-  const day=Math.floor(Date.now()/864e5);
-  const f=pool[day%pool.length];
-  $("#dailyFact").innerHTML=`<b>${f[0]}</b><p>${f[1]}</p><button class="btn sec" id="nextFact" style="margin-top:6px">Boshqa ma'lumot ↻</button>`;
-  $("#nextFact").onclick=()=>{const r=pool[Math.floor(Math.random()*pool.length)];$("#dailyFact").querySelector("b").textContent=r[0];$("#dailyFact").querySelector("p").textContent=r[1]};
+/* ===================== MODAL ===================== */
+function openSheet(title,sub,body,ar){
+  $("#sheet").innerHTML=`<div class="top"><h2>${title}${sub?`<small>${sub}</small>`:""}</h2>${ar?`<span class="ar">${ar}</span>`:""}<button class="ibtn" onclick="closeModal()">✕</button></div><div class="body">${body}</div>`;
+  $("#modal").classList.add("on");$("#sheet").scrollTop=0;
 }
-dailyFact();
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 
-function renderProgress(){
-  const read=store.get("read",{});const nRead=SAHABA.filter(s=>read[s.id]).length;
-  const best=store.get("best",0), total=store.get("totalAns",0), corr=store.get("totalOk",0);
-  const pct=total?Math.round(corr/total*100):0;
-  $("#progressCard").innerHTML=`
-    <div class="grid2">
-      <div><small class="muted">O'rganilgan sahobalar</small><div style="font-size:22px;font-weight:800;color:var(--pri)">${nRead} / 10</div></div>
-      <div><small class="muted">Testdagi aniqlik</small><div style="font-size:22px;font-weight:800;color:var(--gold)">${pct}%</div></div>
-    </div>
-    <div class="pbar"><i style="width:${nRead*10}%"></i></div>
-    <p class="muted" style="margin:0">Jami javoblar: ${total} · To'g'ri: ${corr} · Eng yaxshi natija: ${best}%</p>
-    <div class="row" style="margin-top:10px"><button class="btn" onclick="go('test')">🎯 Test</button><button class="btn sec" onclick="go('sahoba')">⭐ Sahobalar</button></div>`;
-}
-renderProgress();
-
-/* ===================== SIYRAT ===================== */
-const TLF=[["all","Hammasi"],["oldin","Payg'ambarlikdan oldin"],["makka","Makka davri"],["madina","Madina davri"]];
-let tlCur="all";
-function renderTL(){
-  $("#tlChips").innerHTML=TLF.map(f=>`<button class="chip ${f[0]===tlCur?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("");
-  const list=TL.filter(t=>tlCur==="all"||t.p===tlCur);
+/* ===================== KONTENT RENDERLARI ===================== */
+const tIdx = t => TL.findIndex(x=>x.t===t);
+function tlHTML(filter,heads){
   let last="";
-  $("#timeline").innerHTML=list.map(t=>{
+  return `<div class="tl">`+TL.map((t,i)=>({t,i})).filter(o=>filter(o.t,o.i)).map(({t})=>{
     let h="";
-    if(tlCur==="all"&&t.p!==last){last=t.p;h=`<div class="sec-t" style="margin-left:-22px">${{oldin:"🌙 Payg'ambarlikdan oldin",makka:"🕋 Makka davri (13 yil)",madina:"🕌 Madina davri (10 yil)"}[t.p]}</div>`}
-    return h+`<div class="ev card"><span class="when">${t.w}</span><h3>${t.t}</h3><p>${t.d}</p></div>`;
-  }).join("");
+    if(heads&&t.p!==last){last=t.p;h=`<div class="sec-t" style="margin-left:-24px">${{oldin:"🌙 Payg'ambarlikdan oldin",makka:"🕋 Makka davri (13 yil)",madina:"🕌 Madina davri (10 yil)"}[t.p]}</div>`}
+    return h+`<div class="ev card"><span class="when">${t.w}</span><h3>${t.t}</h3><p>${t.d}</p></div>`}).join("")+`</div>`;
 }
-$("#tlChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tlCur=b.dataset.f;renderTL()}});
-renderTL();
-
-/* ===================== OILA ===================== */
-const FAM=[["nasab","Nasab"],["ota","Ota-ona, bobo"],["ayol","Ayollari"],["farzand","Farzandlari"],["nevara","Nevaralari"],["amaki","Amakilar"],["amma","Ammalar"],["yaqin","Yaqinlari"]];
-let famCur="nasab";
 function personCard(n,sub,desc,cls,extra){
   return `<div class="card"><div class="person"><div class="av ${cls||""}">${initial(n)}</div><div class="bd"><h3>${n}</h3>${sub?`<div class="muted">${sub}</div>`:""}<p>${desc}</p>${extra||""}</div></div></div>`;
 }
-function renderFam(){
-  $("#famChips").innerHTML=FAM.map(f=>`<button class="chip ${f[0]===famCur?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("");
-  let h="";
-  if(famCur==="nasab"){
-    h=`<div class="card"><p style="margin:0">Payg'ambarimiz ﷺ — Muhammad ibn Abdulloh ibn Abdulmuttalib ibn Hoshim ibn Abdumanof ibn Qusay ibn Kilob ibn Murra ibn Ka'b ibn Luayy ibn G'olib ibn Fihr ibn Molik ibn Nazr ibn Kinona ibn Xuzayma ibn Mudrika ibn Ilyos ibn Muzar ibn Nizor ibn Ma'add ibn Adnon.</p></div><div class="chain">`+
-      NASAB.map((x,i)=>(i?`<div class="arrow">▲</div>`:"")+`<div class="node ${x[2]===1?"main":x[2]===2?"anc":""}">${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</div>`).join("")+
-      `</div><div class="card" style="margin-top:14px"><h3>Ona tomonidan nasab</h3><p>Omina binti Vahb ibn Abdumanof ibn Zuhra ibn <b>Kilob</b>. Ya'ni ota va ona nasabi Kilob ibn Murrada birlashadi.</p><p class="muted">Payg'ambarimiz: «Alloh Ismoil farzandlaridan Kinonani, Kinonadan Qurayshni, Qurayshdan Bani Hoshimni, Bani Hoshimdan meni tanladi», deganlar (Muslim).</p></div>`;
-  }
-  if(famCur==="ota") h=PARENTS.map(p=>personCard(p.n,p.r,p.d,p.f?"f":"")).join("");
-  if(famCur==="ayol"){
-    h=`<div class="card"><p style="margin:0">Payg'ambarimizning ayollari «Ummahotul mo'minin» — mo'minlarning onalari (Ahzob, 6). Ular 11 nafar. Xadichadan boshqa nikohlarining ko'pi beva ayollarni himoya qilish, qabilalarni yaqinlashtirish va ayollarga oid ahkomlarni ummatga yetkazish hikmatiga ega edi.</p></div>`+
-      WIVES.map((w,i)=>personCard((i+1)+". "+w.n,w.l,w.d,"f",`<dl class="kv"><dt>Nikoh:</dt><dd>${w.y}</dd><dt>Vafoti:</dt><dd>${w.dd}</dd></dl>`)).join("")+
-      personCard(MORIYA.n,"Ibrohimning onasi",MORIYA.d,"g");
-  }
-  if(famCur==="farzand"){
-    h=`<div class="card"><p style="margin:0"><b>7 nafar farzand:</b> 3 o'g'il (Qosim, Abdulloh, Ibrohim) va 4 qiz (Zaynab, Ruqayya, Ummu Kulsum, Fotima). Ibrohimdan boshqasi Xadicha onamizdan. Fotimadan boshqa hammasi Payg'ambarimiz hayotligida vafot etgan.</p></div>`+
-      CHILDREN.map(c=>personCard(c.n,(c.s==="qiz"?"👧 Qizlari":"👦 O'g'illari")+" · onasi: "+c.m,c.d,c.s==="qiz"?"f":"")).join("");
-  }
-  if(famCur==="nevara") h=GRAND.map(g=>personCard(g[0],"",g[1],"g")).join("");
-  if(famCur==="amaki"){
-    h=`<div class="card"><p style="margin:0">Abdulmuttalibning o'g'illari — Payg'ambarimizning amakilari. Ulardan faqat <b>Hamza</b> va <b>Abbos</b> Islomni qabul qilgan. Payg'ambarimiz: «Amakisi — otasi kabidir», deganlar.</p></div>`+
-      UNCLES.map(u=>personCard(u.n,u.s,u.d,u.s.startsWith("Musulmon")?"":"g")).join("");
-  }
-  if(famCur==="amma") h=`<div class="card"><p style="margin:0">Abdulmuttalibning qizlari — Payg'ambarimizning ammalari, 6 nafar.</p></div>`+AUNTS.map(a=>personCard(a.n,a.s,a.d,"f")).join("");
-  if(famCur==="yaqin") h=CLOSE.map(c=>personCard(c[0],"",c[1])).join("");
-  $("#famBody").innerHTML=h;
-}
-$("#famChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){famCur=b.dataset.f;renderFam();window.scrollTo(0,0)}});
-renderFam();
+const R = {
+  nasab:()=>`<div class="card"><p style="margin:0">Payg'ambarimiz ﷺ — <b>Muhammad ibn Abdulloh ibn Abdulmuttalib ibn Hoshim ibn Abdumanof ibn Qusay ibn Kilob ibn Murra ibn Ka'b ibn Luayy ibn G'olib ibn Fihr ibn Molik ibn Nazr ibn Kinona ibn Xuzayma ibn Mudrika ibn Ilyos ibn Muzar ibn Nizor ibn Ma'add ibn Adnon</b>.</p></div><div class="chain">`+
+    NASAB.map((x,i)=>(i?`<div class="arrow">▲</div>`:"")+`<div class="node ${x[2]===1?"main":x[2]===2?"anc":""}">${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</div>`).join("")+
+    `</div><div class="card" style="margin-top:14px"><h3>Ona tomonidan nasab</h3><p>Omina binti Vahb ibn Abdumanof ibn Zuhra ibn <b>Kilob</b>. Ota va ona nasabi Kilob ibn Murrada birlashadi.</p><p class="muted">Payg'ambarimiz: «Alloh Ismoil farzandlaridan Kinonani, Kinonadan Qurayshni, Qurayshdan Bani Hoshimni tanladi, Bani Hoshimdan esa meni tanladi», deganlar (Muslim).</p></div>`,
+  ota:()=>PARENTS.map(p=>personCard(p.n,p.r,p.d,p.f?"f":"")).join(""),
+  ayol:()=>`<div class="card"><p style="margin:0">Payg'ambarimizning ayollari — «Ummahotul mo'minin», ya'ni mo'minlarning onalari (Ahzob, 6). Ular 11 nafar. Xadicha onamizdan boshqa nikohlarning ko'pi beva ayollarni himoya qilish, qabilalarni Islomga yaqinlashtirish va ayollarga oid ahkomlarni ummatga yetkazish hikmatiga ega edi.</p></div>`+
+    WIVES.map((w,i)=>personCard((i+1)+". "+w.n,w.l,w.d,"f",`<dl class="kv"><dt>Nikoh:</dt><dd>${w.y}</dd><dt>Vafoti:</dt><dd>${w.dd}</dd></dl>`)).join("")+personCard(MORIYA.n,"Ibrohimning onasi",MORIYA.d,"g"),
+  farzand:()=>`<div class="card"><p style="margin:0"><b>7 nafar farzand:</b> 3 o'g'il (Qosim, Abdulloh, Ibrohim) va 4 qiz (Zaynab, Ruqayya, Ummu Kulsum, Fotima). Ibrohimdan boshqasi Xadicha onamizdan. Fotimadan boshqa hammasi Payg'ambarimiz hayotligida vafot etgan.</p></div>`+
+    CHILDREN.map(c=>personCard(c.n,(c.s==="qiz"?"👧 Qizlari":"👦 O'g'illari")+" · onasi: "+c.m,c.d,c.s==="qiz"?"f":"")).join(""),
+  nevara:()=>GRAND.map(g=>personCard(g[0],"",g[1],"g")).join(""),
+  amaki:()=>`<div class="card"><p style="margin:0">Abdulmuttalibning o'g'illari — Payg'ambarimizning amakilari. Ulardan faqat <b>Hamza</b> va <b>Abbos</b> Islomni qabul qilgan. Payg'ambarimiz: «Kishining amakisi — otasi kabidir», deganlar (Muslim).</p></div>`+UNCLES.map(u=>personCard(u.n,u.s,u.d,u.s.startsWith("Musulmon")?"":"g")).join(""),
+  amma:()=>`<div class="card"><p style="margin:0">Abdulmuttalibning qizlari — Payg'ambarimizning ammalari, 6 nafar.</p></div>`+AUNTS.map(a=>personCard(a.n,a.s,a.d,"f")).join(""),
+  yaqin:()=>CLOSE.map(c=>personCard(c[0],"",c[1])).join(""),
+  sahoba:(from,to)=>{const read=P.read();return SAHABA.map((s,i)=>({s,i})).slice(from||0,to||10).map(({s,i})=>`<div class="card sah" data-sah="${i}"><div class="medal">${i+1}</div><div><h3 style="margin:0">${s.n} <span style="font-weight:400;color:var(--mute)">r.a.</span></h3><div class="muted">${s.sub}</div></div><span class="done">${read[s.id]?"✅":"›"}</span></div>`).join("")},
+  axloq:()=>AXLOQ.map(a=>`<div class="card hadis"><h3>✨ ${a[0]}</h3><p>${a[1]}</p></div>`).join(""),
+  hadis:()=>`<div class="card"><p style="margin:0" class="muted">Payg'ambarimizning eng mashhur va sahih hadislaridan namunalar. Har birining ma'nosi va manbasi ko'rsatilgan.</p></div>`+HADIS.map((h,i)=>`<div class="card hadis"><div class="tx">${i+1}. «${h[0]}»</div><div class="src">📖 ${h[1]} · Roviy: ${h[2]} r.a.</div></div>`).join(""),
+  gazot:()=>`<div class="card"><p style="margin:0">Payg'ambarimiz o'zlari qatnashgan yurishlar — <b>g'azot</b> (27 ta, shundan 9 tasida jang bo'lgan), sahobalarni yuborganlari — <b>sariya</b> deyiladi. Quyida eng muhimlari.</p></div>
+    <div class="tbl"><table class="t"><tr><th>Nomi</th><th>Vaqti</th><th>Musulmonlar</th><th>Raqib</th></tr>${GAZOT.map(g=>`<tr><td><b>${g.n}</b></td><td>${g.y}</td><td>${g.m}</td><td>${g.k}</td></tr>`).join("")}</table></div>
+    <div class="sec-t">Natijalari</div>`+GAZOT.map(g=>`<details><summary>⚔️ ${g.n} <span class="tag">${g.y}</span></summary><div class="in">${g.r}</div></details>`).join(""),
+  shamoil:()=>`<div class="sec-t" style="margin-top:4px">Muborak ismlari</div><div class="card">`+NAMES.map(n=>`<p><b style="color:var(--gold3)">${n[0]}</b> — ${n[1]}</p>`).join("")+`<p class="muted">Kunyalari — Abul Qosim. Qur'onda «Muhammad» ismi 4 marta, «Ahmad» 1 marta zikr qilingan.</p></div>
+    <div class="sec-t">Shamoillari (tashqi ko'rinishi)</div><div class="card"><ul style="margin:0;padding-left:20px">`+SHAMOIL.map(s=>`<li>${s}</li>`).join("")+`</ul><p class="muted">Imom Termiziyning «Shamoili Muhammadiya» asari asosida.</p></div>
+    <div class="sec-t">Mo'jizalari</div>`+MOJIZA.map(m=>`<div class="card"><h3>🌟 ${m[0]}</h3><p>${m[1]}</p></div>`).join(""),
+  malumot:()=>EXTRA.map(f=>`<details><summary>${f[0]}</summary><div class="in">${f[1]}</div></details>`).join("")
+};
+document.addEventListener("click",e=>{const c=e.target.closest("[data-sah]");if(c)openSahoba(+c.dataset.sah)});
 
-/* ===================== SAHOBALAR ===================== */
-function renderSahoba(){
-  const read=store.get("read",{});
-  $("#sahobaList").innerHTML=SAHABA.map((s,i)=>`<div class="card sah" data-i="${i}"><div class="num">${i+1}</div><div><h3 style="margin:0">${s.n} <span style="font-weight:400">r.a.</span></h3><div class="muted">${s.sub}</div></div><span class="done">${read[s.id]?"✅":"›"}</span></div>`).join("");
+/* ===================== BOSH SAHIFA ===================== */
+function renderHome(){
+  const L=P.lessons(),done=LESSONS.filter(l=>L[l.id]).length,next=LESSONS.find(l=>!L[l.id]);
+  const due=dueCards().length,st=P.streak(),lv=P.level();
+  const days=new Set(store.get("days",[]));const t=dayNum();const wd=["Ya","Du","Se","Ch","Pa","Ju","Sh"];
+  const strip=[6,5,4,3,2,1,0].map(k=>{const d=new Date(Date.now()-k*864e5);return `<div class="${days.has(t-k)?"on":""}"><b>${days.has(t-k)?"🔥":""}</b>${wd[d.getDay()]}</div>`}).join("");
+  const pool=[...TL.map(x=>[x.t,x.d]),...CLOSE,...GRAND,...AXLOQ];const f=pool[t%pool.length];const h=HADIS[t%HADIS.length];
+  $("#p-home").innerHTML=`
+  <div class="hero"><div class="ar">مُحَمَّدٌ رَسُولُ اللّٰهِ ﷺ</div><div class="orn">✦ ✦ ✦</div>
+   <h2>Muhammad sollallohu alayhi vasallam</h2><p>Allohning so'nggi Payg'ambari — olamlarga rahmat</p></div>
+  <div class="card" style="margin-top:14px;display:flex;gap:14px;align-items:center">
+    <div class="ring" style="--p:${Math.round(done/LESSONS.length*100)}"><div>${done}/${LESSONS.length}<small>DARS</small></div></div>
+    <div style="flex:1"><div class="muted" style="font-weight:600">${lv.name} · ${lv.lv}-daraja</div>
+     <h3 style="margin:2px 0 8px">${next?`Keyingi dars: ${next.ic} ${next.t}`:"Barcha darslar tugatildi! 🎉"}</h3>
+     <button class="btn" onclick="${next?`openLesson(${LESSONS.indexOf(next)})`:`go('mashq')`}">${next?"Davom etish ▶":"Mashq qilish 🎯"}</button></div>
+  </div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>🔥 Ketma-ket kunlar: ${st}</b><span class="muted">Har kuni ozgina o'rganing</span></div><div class="streak">${strip}</div></div>
+  <div class="grid2">
+   <div class="tile" onclick="startCards()"><span class="i">🃏</span><b>Takrorlash</b><small>${due} ta karta kutmoqda</small></div>
+   <div class="tile" onclick="go('mashq');quickTest()"><span class="i">⚡</span><b>Kunlik test</b><small>10 ta tasodifiy savol</small></div>
+   <div class="tile" onclick="go('mashq');startChrono()"><span class="i">⏳</span><b>Xronologiya</b><small>Voqealarni tartiblang</small></div>
+   <div class="tile" onclick="go('mashq');startWho()"><span class="i">⭐</span><b>Bu qaysi sahoba?</b><small>Belgilaridan toping</small></div>
+  </div>
+  <div class="sec-t">Bugungi hadis</div>
+  <div class="card hadis"><div class="tx">«${h[0]}»</div><div class="src">📖 ${h[1]} · Roviy: ${h[2]} r.a.</div></div>
+  <div class="sec-t">Bilasizmi?</div>
+  <div class="card fact" id="dailyFact"><b>${f[0]}</b><p>${f[1]}</p><button class="btn sec" id="nextFact">Boshqa ma'lumot ↻</button></div>
+  <div class="sec-t">Asosiy ma'lumotlar</div>
+  <div class="grid2">${QUICK.map(q=>`<div class="stat"><small>${q[0]}</small><b>${q[1]}</b></div>`).join("")}</div>
+  <div class="salawat ar">اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+  <p class="muted" style="text-align:center;margin:0">«Allohim, Muhammadga va Muhammadning oilalariga salovat yo'lla»</p>
+  <div class="note"><b>📚 Manbalar.</b> ${SOURCES}</div>`;
+  $("#nextFact").onclick=()=>{const r=pool[Math.floor(Math.random()*pool.length)];$("#dailyFact b").textContent=r[0];$("#dailyFact p").textContent=r[1]};
 }
-$("#sahobaList").addEventListener("click",e=>{const c=e.target.closest(".sah");if(c)openSahoba(+c.dataset.i)});
+
+/* ===================== DARSLAR ===================== */
+const LC = {
+  L1:()=>R.nasab()+`<div class="sec-t">Ota-ona va bobolari</div>`+R.ota(),
+  L2:()=>tlHTML(t=>t.p==="oldin"),
+  L3:()=>tlHTML((t,i)=>t.p==="makka"&&i<tIdx("Yasriblik olti kishi")),
+  L4:()=>tlHTML((t,i)=>i>=tIdx("Yasriblik olti kishi")&&i<=tIdx("Yangi jamiyat")),
+  L5:()=>R.gazot()+`<div class="sec-t">Madina davri voqealari</div>`+tlHTML((t,i)=>i>tIdx("Yangi jamiyat")&&i<tIdx("Ibrohimning vafoti")),
+  L6:()=>tlHTML((t,i)=>i>=tIdx("Ibrohimning vafoti")),
+  L7:()=>R.ayol(),
+  L8:()=>R.farzand()+`<div class="sec-t">Nevaralari</div>`+R.nevara(),
+  L9:()=>R.amaki()+`<div class="sec-t">Ammalari</div>`+R.amma()+`<div class="sec-t">Yaqin insonlar</div>`+R.yaqin(),
+  L10:()=>`<div class="card"><p style="margin:0">«Xulafoi roshidin» — to'g'ri yo'ldagi xalifalar. Payg'ambarimiz: «Mening sunnatimni va mendan keyingi hidoyat topgan roshid xalifalarning sunnatini mahkam tutinglar», deganlar (Abu Dovud, Termiziy). Har bir sahobani bosib, to'liq hayotini o'qing.</p></div>`+R.sahoba(0,4),
+  L11:()=>`<div class="card"><p style="margin:0">Ashara mubashsharaning qolgan oltovi. Ularning beshtasi Abu Bakr Siddiq da'vati bilan Islomga kirgan. Har birini bosib to'liq o'qing.</p></div>`+R.sahoba(4,10),
+  L12:()=>`<div class="sec-t" style="margin-top:4px">Axloqi</div>`+R.axloq()+R.shamoil()
+};
+function renderLessons(){
+  const L=P.lessons();const done=LESSONS.filter(l=>L[l.id]).length;
+  $("#p-dars").innerHTML=`<div class="hero" style="padding:20px 16px"><div style="font-size:34px">🎓</div><h2>O'quv kursi</h2><p>${LESSONS.length} ta dars · ${done} tasi tugatildi</p><div class="pbar" style="background:rgba(255,255,255,.15);margin:12px 0 0"><i style="width:${done/LESSONS.length*100}%"></i></div></div>
+  <div class="note" style="margin-bottom:14px">📌 <b>Qanday o'rganish kerak:</b> darsni diqqat bilan o'qing → «Yodda tuting» qismini takrorlang → yakuniy testni kamida <b>70%</b> bilan topshiring. Shunda dars tugatilgan hisoblanadi va savollar takrorlash kartalariga qo'shiladi.</div>`+
+  LESSONS.map((l,i)=>`<div class="card lesson ${L[l.id]?"done":""}" onclick="openLesson(${i})"><div class="ic">${l.ic}<em>✓</em></div><div><div class="n">${i+1}-dars</div><h3 style="margin:0">${l.t}</h3><div class="muted">${l.d}</div></div><div class="sc">${L[l.id]?L[l.id]+"%":"›"}</div></div>`).join("");
+}
+function lessonQs(l){let r=[];l.q.forEach(([c,a,b])=>{r=r.concat(QS.filter(q=>q[0]===c).slice(a,b+1))});return r}
+function openLesson(i){
+  const l=LESSONS[i],L=P.lessons(),qs=lessonQs(l);
+  openSheet(`${l.ic} ${i+1}-dars: ${l.t}`,l.d,`
+   <div class="keypts"><h4>🔑 Yodda tuting</h4><ol>${l.key.map(k=>`<li>${k}</li>`).join("")}</ol></div>
+   <div class="sec-t">📖 Dars matni</div>${LC[l.id]()}
+   <div class="keypts" style="margin-top:16px"><h4>✅ Takrorlash</h4><ol>${l.key.map(k=>`<li>${k}</li>`).join("")}</ol></div>
+   <div class="card" style="margin-top:14px;text-align:center"><h3>Yakuniy test — ${Math.min(qs.length,10)} ta savol</h3><p class="muted">${L[l.id]?`Oldingi natija: ${L[l.id]}%`:"Darsni tugatish uchun kamida 70% to'plang"}</p>
+   <button class="btn gold" id="lsTest">Testni boshlash 🎯</button></div>
+   <div class="row" style="margin-top:6px"><button class="btn sec" ${i?"":"disabled"} onclick="openLesson(${i-1})">‹ Oldingi</button><button class="btn sec" ${i<LESSONS.length-1?"":"disabled"} onclick="openLesson(${i+1})">Keyingi ›</button></div>`);
+  $("#lsTest").onclick=()=>{closeModal();go("mashq");startQuiz(shuffle(qs).slice(0,10),{title:`${i+1}-dars testi`,lesson:l.id})};
+  P.day();
+}
+
+/* ===================== SAHOBA ===================== */
 function openSahoba(i){
-  const s=SAHABA[i];const read=store.get("read",{});
+  const s=SAHABA[i],read=P.read();
   const list=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
-  $("#sheet").innerHTML=`<div class="top"><h2>${s.n}<small>${s.ar} · ${s.sub}</small></h2><button class="ibtn" onclick="closeModal()">✕</button></div>
-  <div class="body">
+  openSheet(s.n+" r.a.",s.sub,`
+   <div class="keypts"><h4>🔑 Qisqacha</h4><ol><li>${s.laqab[0]}</li><li>${s.born}</li><li>${s.vafot.split(".")[0]}.</li></ol></div>
    <h4>🌳 Nasabi</h4><p>${s.nasab}</p>
    <h4>📅 Tug'ilgani</h4><p>${s.born}</p>
    <h4>🏷️ Laqab va kunyalari</h4>${list(s.laqab)}
@@ -796,142 +1000,275 @@ function openSahoba(i){
    <h4>⭐ Fazilatlari</h4>${list(s.fazl)}
    <h4>👨‍👩‍👧 Oilasi</h4><p>${s.oila}</p>
    <h4>🕊️ Vafoti</h4><p>${s.vafot}</p>
-   <div class="row" style="margin-top:16px">
-     <button class="btn ${read[s.id]?"sec":""}" id="markRead">${read[s.id]?"✓ O'rganildi":"O'rgandim ✓"}</button>
-     <button class="btn gold" id="sahTest">Test 🎯</button>
-   </div>
-   <div class="row" style="margin-top:10px">
-     <button class="btn sec" ${i===0?"disabled":""} onclick="openSahoba(${i-1})">‹ Oldingi</button>
-     <button class="btn sec" ${i===9?"disabled":""} onclick="openSahoba(${i+1})">Keyingi ›</button>
-   </div>
-  </div>`;
-  $("#modal").classList.add("on");$("#sheet").scrollTop=0;
-  $("#markRead").onclick=()=>{const r=store.get("read",{});r[s.id]=!r[s.id];store.set("read",r);renderSahoba();openSahoba(i)};
-  $("#sahTest").onclick=()=>{closeModal();go("test");startQuiz("h",10)};
+   <div class="row" style="margin-top:18px"><button class="btn ${read[s.id]?"sec":""}" id="markRead">${read[s.id]?"✓ O'rganildi":"O'rgandim ✓ (+20)"}</button></div>
+   <div class="row" style="margin-top:10px"><button class="btn sec" ${i?"":"disabled"} onclick="openSahoba(${i-1})">‹ Oldingi</button><button class="btn sec" ${i<9?"":"disabled"} onclick="openSahoba(${i+1})">Keyingi ›</button></div>`,s.ar);
+  $("#markRead").onclick=()=>{const r=P.read();if(!r[s.id]){r[s.id]=1;P.addXP(20);toast("+20 ⭐ "+s.n+" o'rganildi")}else delete r[s.id];store.set("read",r);
+    document.querySelectorAll(`[data-sah="${i}"] .done`).forEach(x=>x.textContent=r[s.id]?"✅":"›");openSahoba(i);checkBadges()};
 }
-function closeModal(){$("#modal").classList.remove("on")}
-$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
-renderSahoba();
 
-/* ===================== TEST ===================== */
-let Q=null;
+/* ===================== KUTUBXONA ===================== */
+const LIB=[["siyrat","📜 Siyrat"],["oila","🌳 Oila"],["sahoba","⭐ Sahobalar"],["axloq","✨ Axloqi"],["hadis","📖 Hadislar"],["gazot","⚔️ G'azotlar"],["shamoil","🌙 Shamoil va mo'jiza"],["malumot","💡 Ma'lumotlar"]];
+const FAM=[["nasab","Nasab"],["ota","Ota-ona"],["ayol","Ayollari"],["farzand","Farzandlari"],["nevara","Nevaralari"],["amaki","Amakilar"],["amma","Ammalar"],["yaqin","Yaqinlari"]];
+const TLF=[["all","Hammasi"],["oldin","Payg'ambarlikdan oldin"],["makka","Makka davri"],["madina","Madina davri"]];
+let libCur="siyrat",famCur="nasab",tlCur="all";
+function renderLib(){
+  $("#libChips").innerHTML=LIB.map(f=>`<button class="chip ${f[0]===libCur?"on":""}" data-l="${f[0]}">${f[1]}</button>`).join("");
+  let h="";
+  if(libCur==="siyrat")h=`<div class="chips">${TLF.map(f=>`<button class="chip ${f[0]===tlCur?"on":""}" data-t="${f[0]}">${f[1]}</button>`).join("")}</div>`+tlHTML(t=>tlCur==="all"||t.p===tlCur,tlCur==="all");
+  else if(libCur==="oila")h=`<div class="chips">${FAM.map(f=>`<button class="chip ${f[0]===famCur?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>`+R[famCur]();
+  else if(libCur==="sahoba")h=`<div class="card"><p class="muted" style="margin:0">Abdurrahmon ibn Avf va Said ibn Zayd roziyallohu anhumodan rivoyat qilingan hadisda (Termiziy, Abu Dovud) Payg'ambarimiz ﷺ: «Abu Bakr jannatda, Umar jannatda, Usmon jannatda, Ali jannatda, Talha jannatda, Zubayr jannatda, Abdurrahmon ibn Avf jannatda, Sa'd ibn Abu Vaqqos jannatda, Said ibn Zayd jannatda, Abu Ubayda ibn Jarroh jannatda», dedilar.</p></div>`+R.sahoba();
+  else h=R[libCur]();
+  $("#libBody").innerHTML=h;
+}
+$("#p-kutub").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+  if(b.dataset.l){libCur=b.dataset.l;window.scrollTo(0,0)}if(b.dataset.f)famCur=b.dataset.f;if(b.dataset.t)tlCur=b.dataset.t;renderLib();P.day()});
+renderLib();
+function openLib(l,f){libCur=l;if(f)famCur=f;renderLib();go("kutub")}
+
+/* ===================== MASHQ / TEST ===================== */
+let Q=null,TM=null;
+function stopTimer(){if(TM){clearInterval(TM);TM=null}}
 function testHome(){
-  const best=store.get("best",0);const wrong=store.get("wrong",[]);
+  stopTimer();Q=null;
+  const wrong=store.get("wrong",[]),due=dueCards().length;
   const counts=Object.keys(CATS).map(k=>k==="all"?QS.length:QS.filter(q=>q[0]===k).length);
   $("#testBody").innerHTML=`
-   <div class="hero" style="padding:18px"><div style="font-size:34px">🎯</div><h2 style="margin:4px 0">Savol-javob</h2><p>${QS.length} ta savol · eng yaxshi natija: ${best}%</p></div>
-   <div class="card" style="margin-top:12px">
+   <div class="hero" style="padding:20px 16px"><div style="font-size:34px">🎯</div><h2>Mashq markazi</h2><p>${QS.length} ta savol · 6 xil mashq turi</p></div>
+   <div class="grid2" style="margin-top:14px">
+    <div class="tile" onclick="startCards()"><span class="i">🃏</span><b>Takrorlash kartalari</b><small>${due} ta navbatda</small></div>
+    <div class="tile" onclick="startChrono()"><span class="i">⏳</span><b>Xronologiya</b><small>Voqealar tartibi</small></div>
+    <div class="tile" onclick="startWho()"><span class="i">⭐</span><b>Bu qaysi sahoba?</b><small>Belgilar bo'yicha</small></div>
+    <div class="tile" onclick="startTF()"><span class="i">⚖️</span><b>To'g'ri / Noto'g'ri</b><small>Tezkor tekshiruv</small></div>
+   </div>
+   <div class="card" style="margin-top:4px">
+     <h3>📝 Test tuzish</h3>
      <label class="muted">Bo'lim</label>
      <select class="sel" id="qCat">${Object.entries(CATS).map(([k,v],i)=>`<option value="${k}">${v} (${counts[i]})</option>`).join("")}</select>
      <label class="muted">Savollar soni</label>
      <select class="sel" id="qNum"><option>10</option><option selected>20</option><option>30</option><option value="999">Hammasi</option></select>
-     <button class="btn" id="qStart">Testni boshlash ▶</button>
+     <label class="muted">Rejim</label>
+     <select class="sel" id="qMode"><option value="n">Oddiy — izoh bilan</option><option value="t">Tezkor — har savolga 15 soniya (+50% XP)</option><option value="e">Imtihon — natija oxirida</option></select>
+     <button class="btn" id="qStart">Boshlash ▶</button>
    </div>
-   <div class="row">
-     <button class="btn sec" id="qFlash">🃏 Yodlash kartalari</button>
-     <button class="btn sec" id="qWrong" ${wrong.length?"":"disabled"}>🔁 Xatolar (${wrong.length})</button>
-   </div>
-   <p class="note">Maslahat: avval «Siyrat», «Oila» va «Sahobalar» bo'limlarini o'qib chiqing, so'ng test ishlang. Xato javob bergan savollaringiz saqlanib qoladi va ularni alohida takrorlashingiz mumkin.</p>`;
-  $("#qStart").onclick=()=>startQuiz($("#qCat").value,+$("#qNum").value);
-  $("#qFlash").onclick=()=>startFlash($("#qCat").value);
-  $("#qWrong").onclick=()=>startQuiz("wrong",999);
+   <button class="btn sec" id="qWrong" ${wrong.length?"":"disabled"}>🔁 Xatolar ustida ishlash (${wrong.length})</button>`;
+  $("#qStart").onclick=()=>{const c=$("#qCat").value,n=+$("#qNum").value,m=$("#qMode").value;
+    startQuiz(shuffle(c==="all"?QS:QS.filter(q=>q[0]===c)).slice(0,n),{title:CATS[c],timer:m==="t"?15:0,exam:m==="e"})};
+  $("#qWrong").onclick=()=>startQuiz(shuffle(QS.filter(q=>wrong.includes(q[1]))),{title:"Xatolar ustida ishlash",wrongMode:1});
 }
-function pool(cat){
-  if(cat==="wrong"){const w=store.get("wrong",[]);return QS.filter(q=>w.includes(q[1]))}
-  return cat==="all"?QS:QS.filter(q=>q[0]===cat);
-}
-function startQuiz(cat,n){
-  const qs=shuffle(pool(cat)).slice(0,n).map(q=>{const opts=shuffle(q[2].map((t,i)=>({t,ok:i===0})));return {c:q[0],q:q[1],opts,e:q[3]}});
+function quickTest(){startQuiz(shuffle(QS).slice(0,10),{title:"Kunlik test"})}
+function startQuiz(list,o){
+  stopTimer();
+  const qs=list.map(q=>({c:q[0],q:q[1],opts:shuffle(q[2].map((t,i)=>({t,ok:i===0}))),e:q[3]}));
   if(!qs.length){testHome();return}
-  Q={qs,i:0,ok:0,ans:false,cat};renderQ();
+  Q={qs,i:0,ok:0,o:o||{},log:[]};renderQ();
 }
 function renderQ(){
-  const q=Q.qs[Q.i];
+  const q=Q.qs[Q.i],o=Q.o;
   $("#testBody").innerHTML=`
-   <div class="qhead"><span>${CATS[q.c]||""}</span><span>${Q.i+1} / ${Q.qs.length} · ✅ ${Q.ok}</span></div>
-   <div class="pbar"><i style="width:${(Q.i)/Q.qs.length*100}%"></i></div>
-   <div class="card"><div class="qtxt">${q.q}</div>
-   ${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}) ${o.t}</button>`).join("")}
+   <div class="qhead"><span>${o.title||""}</span><span>${Q.i+1} / ${Q.qs.length} ${o.exam?"":"· ✅ "+Q.ok}</span></div>
+   <div class="pbar"><i style="width:${Q.i/Q.qs.length*100}%"></i></div>
+   ${o.timer?`<div class="timer"><i id="tmBar"></i></div>`:""}
+   <div class="card"><span class="tag">${CATS[q.c]||""}</span><div class="qtxt">${q.q}</div>
+   ${q.opts.map((x,i)=>`<button class="opt" data-i="${i}"><span class="l">${"ABCD"[i]}</span>${x.t}</button>`).join("")}
    <div id="qFeed"></div></div>
-   <button class="btn sec" onclick="testHome()">Testni to'xtatish</button>`;
+   <button class="btn sec" onclick="testHome()">✕ To'xtatish</button>`;
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
   Q.ans=false;
+  if(o.timer){let left=o.timer*10;TM=setInterval(()=>{left--;const b=$("#tmBar");if(b)b.style.width=(left/(o.timer*10)*100)+"%";if(left<=0){stopTimer();answer(-1)}},100)}
 }
 function answer(i){
-  if(Q.ans)return;Q.ans=true;
-  const q=Q.qs[Q.i];const btns=document.querySelectorAll(".opt");
-  const ok=q.opts[i].ok;
-  q.opts.forEach((o,j)=>{if(o.ok)btns[j].classList.add("ok");else if(j===i)btns[j].classList.add("bad")});
+  if(Q.ans)return;Q.ans=true;stopTimer();
+  const q=Q.qs[Q.i],o=Q.o,btns=document.querySelectorAll(".opt");
+  const ok=i>=0&&q.opts[i].ok;
   if(ok)Q.ok++;
-  store.set("totalAns",store.get("totalAns",0)+1);
-  if(ok)store.set("totalOk",store.get("totalOk",0)+1);
+  Q.log.push({q,i,ok});
+  P.cat(q.c,ok);if(ok)P.addXP(o.timer?15:10);else P.day();
   let w=store.get("wrong",[]);
   if(!ok&&!w.includes(q.q))w.push(q.q);
-  if(ok&&Q.cat==="wrong")w=w.filter(x=>x!==q.q);
+  if(ok&&o.wrongMode)w=w.filter(x=>x!==q.q);
   store.set("wrong",w);
-  if(navigator.vibrate&&!ok){try{navigator.vibrate(80)}catch(e){}}
-  $("#qFeed").innerHTML=`<div class="expl"><b style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"✅ To'g'ri!":"❌ Noto'g'ri."}</b> ${q.e}</div>
-   <button class="btn" id="qNext">${Q.i+1<Q.qs.length?"Keyingi savol ›":"Natijani ko'rish 🏁"}</button>`;
+  const nextBtn=`<button class="btn" id="qNext">${Q.i+1<Q.qs.length?"Keyingi savol ›":"Natijani ko'rish 🏁"}</button>`;
+  if(o.exam){btns[i]&&btns[i].classList.add("picked");$("#qFeed").innerHTML=nextBtn}
+  else{
+    q.opts.forEach((x,j)=>{if(x.ok)btns[j].classList.add("ok");else if(j===i)btns[j].classList.add("bad")});
+    if(!ok&&navigator.vibrate){try{navigator.vibrate(70)}catch(e){}}
+    $("#qFeed").innerHTML=`<div class="expl"><b style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"✅ To'g'ri! +"+(o.timer?15:10)+" ⭐":i<0?"⏰ Vaqt tugadi.":"❌ Noto'g'ri."}</b> ${q.e}</div>`+nextBtn;
+  }
   $("#qNext").onclick=()=>{Q.i++;if(Q.i<Q.qs.length)renderQ();else result()};
   $("#qNext").scrollIntoView({behavior:"smooth",block:"center"});
 }
 function result(){
-  const pct=Math.round(Q.ok/Q.qs.length*100);
+  const pct=Math.round(Q.ok/Q.qs.length*100),o=Q.o;let extra="";
+  store.set("tests",store.get("tests",0)+1);
   if(Q.qs.length>=10&&pct>store.get("best",0))store.set("best",pct);
+  if(Q.qs.length>=10&&pct===100)store.set("perfect",1);
+  if(o.lesson){const L=P.lessons();if(pct>=70){if(!L[o.lesson]){P.addXP(50);extra=`<p><b style="color:var(--ok)">🎓 Dars tugatildi! +50 ⭐</b></p>`}L[o.lesson]=Math.max(L[o.lesson]||0,pct);store.set("lessons",L)}
+    else extra=`<p style="color:var(--bad)"><b>Darsni tugatish uchun 70% kerak.</b> Darsni yana bir bor o'qib, qayta urinib ko'ring.</p>`}
   const msg=pct>=90?"Ofarin! Mukammal bilim! 🌟":pct>=70?"Juda yaxshi! Davom eting 👍":pct>=50?"Yomon emas, takrorlash kerak 📖":"Yana o'qib, qayta urinib ko'ring 💪";
-  $("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">${pct>=70?"🏆":"📚"}</div><div class="big">${pct}%</div><p><b>${Q.ok}</b> / ${Q.qs.length} to'g'ri javob</p><p>${msg}</p></div>
-   <div class="row"><button class="btn" onclick="startQuiz('${Q.cat}',${Q.qs.length})">Qayta ishlash ↻</button><button class="btn sec" onclick="testHome()">Bosh menyu</button></div>`;
+  const review=Q.log.filter(x=>!x.ok).map(x=>`<div class="card"><b>${x.q.q}</b><p style="color:var(--ok)">✔ ${x.q.opts.find(y=>y.ok).t}</p>${x.i>=0?`<p style="color:var(--bad);margin:0">✘ Sizning javobingiz: ${x.q.opts[x.i].t}</p>`:""}<p class="muted">${x.q.e}</p></div>`).join("");
+  const again=Q.qs.map(x=>[x.c,x.q,[x.opts.find(y=>y.ok).t,...x.opts.filter(y=>!y.ok).map(y=>y.t)],x.e]);
+  $("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:52px">${pct>=70?"🏆":"📚"}</div><div class="big">${pct}%</div><p><b>${Q.ok}</b> / ${Q.qs.length} to'g'ri javob</p><p>${msg}</p>${extra}</div>
+   <div class="row"><button class="btn" id="rAgain">Qayta ishlash ↻</button><button class="btn sec" onclick="testHome()">Mashq menyusi</button></div>
+   ${o.lesson?`<button class="btn sec" style="margin-top:10px" onclick="go('dars')">🎓 Darslarga qaytish</button>`:""}
+   ${review?`<div class="sec-t">Xatolar tahlili</div>${review}`:""}`;
+  $("#rAgain").onclick=()=>startQuiz(shuffle(again),o);
+  checkBadges();
 }
-/* Kartalar */
-let F=null;
-function startFlash(cat){F={qs:shuffle(pool(cat)),i:0,back:false};renderFlash()}
-function renderFlash(){
-  const q=F.qs[F.i];
-  $("#testBody").innerHTML=`<div class="qhead"><span>🃏 Yodlash kartalari</span><span>${F.i+1} / ${F.qs.length}</span></div>
-   <div class="pbar"><i style="width:${(F.i+1)/F.qs.length*100}%"></i></div>
-   <div class="card flash ${F.back?"back":""}" id="fc">${F.back?`<div><div style="font-size:20px">${q[2][0]}</div><p style="font-weight:400;font-size:14.5px;opacity:.9">${q[3]}</p></div>`:`<div>${q[1]}<p class="muted" style="font-weight:400;font-size:13px">Javobni ko'rish uchun bosing</p></div>`}</div>
-   <div class="row"><button class="btn sec" id="fPrev" ${F.i?"":"disabled"}>‹ Oldingi</button><button class="btn" id="fNext">${F.i+1<F.qs.length?"Keyingi ›":"Tugatish"}</button></div>
-   <button class="btn sec" style="margin-top:10px" onclick="testHome()">Bosh menyu</button>`;
-  $("#fc").onclick=()=>{F.back=!F.back;renderFlash()};
-  $("#fPrev").onclick=()=>{F.i--;F.back=false;renderFlash()};
-  $("#fNext").onclick=()=>{if(F.i+1<F.qs.length){F.i++;F.back=false;renderFlash()}else testHome()};
+
+/* ---------- Takrorlash kartalari (Leitner tizimi) ---------- */
+const INT=[0,1,2,4,8,16];
+function dueCards(){const b=store.get("box",{}),t=dayNum();const L=P.lessons();
+  const unlocked=new Set();LESSONS.forEach(l=>{if(L[l.id])lessonQs(l).forEach(q=>unlocked.add(q[1]))});
+  return QS.filter(q=>b[q[1]]?b[q[1]].d<=t:unlocked.has(q[1]))}
+let C=null;
+function startCards(){
+  go("mashq");
+  let due=dueCards();
+  if(!due.length){const b=store.get("box",{});due=shuffle(QS.filter(q=>!b[q[1]])).slice(0,15);
+    if(due.length)toast("Yangi kartalar qo'shildi")}
+  if(!due.length){toast("Bugun uchun takrorlash yo'q — ertaga qayting!");testHome();return}
+  C={list:shuffle(due).slice(0,20),i:0,back:false,known:0};renderCard();
 }
-testHome();
+function renderCard(){
+  const q=C.list[C.i],b=store.get("box",{}),bx=(b[q[1]]||{b:0}).b;
+  $("#testBody").innerHTML=`<div class="qhead"><span>🃏 Takrorlash · quti ${bx}/5</span><span>${C.i+1} / ${C.list.length}</span></div>
+   <div class="pbar"><i style="width:${C.i/C.list.length*100}%"></i></div>
+   <div class="card flash ${C.back?"back":""}" id="fc">${C.back?`<div><div style="font-size:21px">${q[2][0]}</div><p style="font-weight:400;font-size:14.5px;color:#d5e8df">${q[3]}</p></div>`:`<div>${q[1]}</div>`}<div class="hint">${C.back?"":"👆 Javobni ko'rish uchun bosing"}</div></div>
+   ${C.back?`<div class="row"><button class="btn sec" id="cNo" style="border-color:var(--bad);color:var(--bad)">✘ Bilmadim</button><button class="btn" id="cYes">✔ Bildim</button></div>`:`<button class="btn" id="cShow">Javobni ko'rish</button>`}
+   <p class="muted" style="text-align:center">«Bildim» desangiz karta keyingi qutiga o'tadi va kamroq takrorlanadi (1, 2, 4, 8, 16 kundan keyin).</p>
+   <button class="btn sec" onclick="testHome()">✕ Yakunlash</button>`;
+  const flip=()=>{C.back=true;renderCard()};
+  $("#fc").onclick=()=>{if(!C.back)flip()};
+  if($("#cShow"))$("#cShow").onclick=flip;
+  if($("#cYes"))$("#cYes").onclick=()=>rate(true);
+  if($("#cNo"))$("#cNo").onclick=()=>rate(false);
+}
+function rate(ok){
+  const q=C.list[C.i],b=store.get("box",{}),t=dayNum();let x=b[q[1]]||{b:0};
+  if(ok){x.b=Math.min(5,x.b+1);x.d=t+INT[x.b];C.known++;P.addXP(5)}else{x.b=1;x.d=t+1;C.list.push(q);P.day()}
+  b[q[1]]=x;store.set("box",b);C.i++;C.back=false;
+  if(C.i<C.list.length)renderCard();
+  else{$("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:52px">🃏</div><h2>Takrorlash tugadi!</h2><p>${C.known} ta karta yodlandi · +${C.known*5} ⭐</p></div><button class="btn" onclick="testHome()">Mashq menyusi</button>`;checkBadges()}
+}
+
+/* ---------- Xronologiya ---------- */
+let K=null;
+function startChrono(){K={r:0,score:0};chronoRound()}
+function chronoRound(){
+  const idx=shuffle(TL.map((_,i)=>i)).slice(0,4);K.items=shuffle(idx);K.pick=[];K.correct=idx.slice().sort((a,b)=>a-b);
+  $("#testBody").innerHTML=`<div class="qhead"><span>⏳ Xronologiya</span><span>${K.r+1} / 5 · ✅ ${K.score}</span></div><div class="pbar"><i style="width:${K.r/5*100}%"></i></div>
+   <div class="card"><div class="qtxt">Voqealarni sodir bo'lgan tartibda bosing (eng birinchisidan boshlab):</div>
+   ${K.items.map(i=>`<button class="opt ord" data-i="${i}"><span class="no"></span><span>${TL[i].t}</span></button>`).join("")}<div id="kFeed"></div></div>
+   <button class="btn sec" onclick="testHome()">✕ To'xtatish</button>`;
+  document.querySelectorAll(".ord").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(K.pick.includes(i)||K.pick.length===4)return;K.pick.push(i);b.classList.add("picked");b.querySelector(".no").textContent=K.pick.length;if(K.pick.length===4)chronoCheck()});
+}
+function chronoCheck(){
+  const ok=K.pick.every((v,i)=>v===K.correct[i]);if(ok){K.score++;P.addXP(15)}else P.day();P.cat("s",ok);
+  document.querySelectorAll(".ord").forEach(b=>{const i=+b.dataset.i;b.classList.add(K.pick.indexOf(i)===K.correct.indexOf(i)?"ok":"bad")});
+  $("#kFeed").innerHTML=`<div class="expl"><b>${ok?"✅ To'g'ri tartib! +15 ⭐":"❌ To'g'ri tartib:"}</b><ol style="margin:6px 0 0;padding-left:20px">${K.correct.map(i=>`<li><b>${TL[i].w}</b> — ${TL[i].t}</li>`).join("")}</ol></div><button class="btn" id="kNext">${K.r<4?"Keyingi ›":"Natija 🏁"}</button>`;
+  $("#kNext").onclick=()=>{K.r++;if(K.r<5)chronoRound();else{if(K.score===5)store.set("chrono5",1);
+    $("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:52px">⏳</div><div class="big">${K.score}/5</div><p>${K.score>=4?"Siz haqiqiy tarixchisiz!":"Siyrat bo'limini yana bir ko'zdan kechiring."}</p></div><div class="row"><button class="btn" onclick="startChrono()">Yana ↻</button><button class="btn sec" onclick="testHome()">Menyu</button></div>`;checkBadges()}};
+  $("#kNext").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------- Bu qaysi sahoba? ---------- */
+function whoQs(){
+  const out=[];
+  SAHABA.forEach((s,i)=>{
+    const keys=s.n.split(" ").filter(w=>w.length>=3&&!["ibn","Abu"].includes(w));
+    const clues=[...s.laqab,...s.hayot,...s.fazl,s.islom,s.vafot].filter(c=>!keys.some(k=>c.includes(k.slice(0,5))));
+    clues.forEach(c=>out.push(["h","Bu qaysi sahoba haqida?\n«"+(c.length>260?c.slice(0,260)+"…":c)+"»",[s.n,...shuffle(SAHABA.filter((_,j)=>j!==i).map(x=>x.n)).slice(0,3)],"To'g'ri javob — "+s.n+" r.a. ("+s.sub+")."]));
+  });
+  return out;
+}
+function startWho(){startQuiz(shuffle(whoQs()).slice(0,10),{title:"⭐ Bu qaysi sahoba?"})}
+
+/* ---------- To'g'ri / Noto'g'ri ---------- */
+function startTF(){
+  const list=shuffle(QS).slice(0,15).map(q=>{const t=Math.random()<.5;const shown=t?q[2][0]:q[2][1+Math.floor(Math.random()*(q[2].length-1))];
+    return [q[0],q[1]+"\n\nJavob: «"+shown+"»",t?["To'g'ri","Noto'g'ri"]:["Noto'g'ri","To'g'ri"],"To'g'ri javob: «"+q[2][0]+"». "+q[3]]});
+  startQuiz(list,{title:"⚖️ To'g'ri / Noto'g'ri"});
+  setTimeout(fixTF,0);
+}
+function fixTF(){document.querySelectorAll(".qtxt").forEach(x=>x.innerHTML=x.innerHTML.replace(/\n/g,"<br>"))}
+const _rq=renderQ;renderQ=function(){_rq();fixTF()};
+
+/* ===================== NATIJALAR ===================== */
+const BADGES=[
+ ["first","🌱","Birinchi test",()=>store.get("tests",0)>=1],
+ ["l3","📗","3 ta dars",()=>Object.keys(P.lessons()).length>=3],
+ ["l6","📘","6 ta dars",()=>Object.keys(P.lessons()).length>=6],
+ ["l12","🎓","Kurs tugadi",()=>Object.keys(P.lessons()).length>=12],
+ ["sah","⭐","Ashara bilimdoni",()=>Object.keys(P.read()).length>=10],
+ ["perf","💯","Mukammal test",()=>store.get("perfect",0)],
+ ["chr","⏳","Tarixchi",()=>store.get("chrono5",0)],
+ ["s3","🔥","3 kun ketma-ket",()=>P.streak()>=3],
+ ["s7","☄️","7 kun ketma-ket",()=>P.streak()>=7],
+ ["c50","🃏","50 karta yodlandi",()=>Object.values(store.get("box",{})).filter(x=>x.b>=3).length>=50],
+ ["x500","🌟","500 XP",()=>P.xp()>=500],
+ ["x2000","👑","2000 XP",()=>P.xp()>=2000]
+];
+function checkBadges(){const got=store.get("badges",{});BADGES.forEach(b=>{if(!got[b[0]]&&b[3]()){got[b[0]]=1;setTimeout(()=>toast("🏅 Yangi nishon: "+b[2]),600)}});store.set("badges",got)}
+function renderStats(){
+  checkBadges();
+  const lv=P.level(),ans=store.get("ans",0),ok=store.get("ok",0),cat=store.get("cat",{}),got=store.get("badges",{}),L=P.lessons(),read=P.read();
+  const box=Object.values(store.get("box",{}));
+  $("#p-natija").innerHTML=`
+  <div class="hero" style="padding:20px 16px"><div style="display:flex;align-items:center;gap:16px;justify-content:center">
+   <div class="ring" style="--p:${lv.pct}"><div>${lv.lv}<small>DARAJA</small></div></div>
+   <div style="text-align:left"><h2 style="margin:0">${lv.name}</h2><p>⭐ ${P.xp()} XP${lv.lv<LEVELS.length?` · keyingi daraja: ${lv.next}`:""}</p><p>🔥 ${P.streak()} kun ketma-ket</p></div></div></div>
+  <div class="grid3" style="margin-top:14px">
+   <div class="stat"><small>Darslar</small><b>${Object.keys(L).length}/${LESSONS.length}</b></div>
+   <div class="stat"><small>Sahobalar</small><b>${Object.keys(read).length}/10</b></div>
+   <div class="stat"><small>Aniqlik</small><b>${ans?Math.round(ok/ans*100):0}%</b></div>
+   <div class="stat"><small>Javoblar</small><b>${ans}</b></div>
+   <div class="stat"><small>Yodlangan</small><b>${box.filter(x=>x.b>=3).length}</b></div>
+   <div class="stat"><small>Eng yaxshi</small><b>${store.get("best",0)}%</b></div>
+  </div>
+  <div class="sec-t">Bo'limlar bo'yicha bilim</div>
+  <div class="card">${Object.entries(CATS).filter(([k])=>k!=="all").map(([k,v])=>{const s=cat[k]||[0,0];const p=s[1]?Math.round(s[0]/s[1]*100):0;
+    return `<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>${v}</span><span style="color:${p>=70?"var(--ok)":p>=50?"var(--gold3)":"var(--mute)"}">${s[1]?p+"%":"—"}</span></div><div class="pbar"><i style="width:${p}%"></i></div>`}).join("")}
+   <p class="muted" style="margin:0">💡 70% dan past bo'limlarni Kutubxonada qayta o'qing va o'sha bo'lim bo'yicha test ishlang.</p></div>
+  <div class="sec-t">Nishonlar</div>
+  <div class="badges">${BADGES.map(b=>`<div class="badge ${got[b[0]]?"on":""}"><i>${b[1]}</i>${b[2]}</div>`).join("")}</div>
+  <div class="sec-t">Darajalar</div>
+  <div class="card">${LEVELS.map((n,i)=>`<div style="display:flex;justify-content:space-between;padding:4px 0;${i+1===lv.lv?"font-weight:800;color:var(--pri)":""}"><span>${i+1}. ${n}</span><span class="muted">${60*i*i} XP</span></div>`).join("")}</div>`;
+}
 
 /* ===================== QIDIRUV ===================== */
 const INDEX=[
-  ...TL.map(t=>({sec:"Siyrat",t:t.t+" ("+t.w+")",d:t.d,go:"siyrat"})),
-  ...PARENTS.map(p=>({sec:"Oila",t:p.n,d:p.r+". "+p.d,go:"oila",f:"ota"})),
-  ...WIVES.map(w=>({sec:"Ayollari",t:w.n,d:w.d,go:"oila",f:"ayol"})),
-  {sec:"Ayollari",t:MORIYA.n,d:MORIYA.d,go:"oila",f:"ayol"},
-  ...CHILDREN.map(c=>({sec:"Farzandlari",t:c.n,d:c.d,go:"oila",f:"farzand"})),
-  ...GRAND.map(g=>({sec:"Nevaralari",t:g[0],d:g[1],go:"oila",f:"nevara"})),
-  ...UNCLES.map(u=>({sec:"Amakilar",t:u.n,d:u.d,go:"oila",f:"amaki"})),
-  ...AUNTS.map(a=>({sec:"Ammalar",t:a.n,d:a.d,go:"oila",f:"amma"})),
-  ...CLOSE.map(c=>({sec:"Yaqinlari",t:c[0],d:c[1],go:"oila",f:"yaqin"})),
-  ...SAHABA.map((s,i)=>({sec:"Ashara mubashshara",t:s.n,d:[s.nasab,s.islom,...s.hayot,s.xalifa||"",s.vafot].join(" "),sah:i})),
-  ...NAMES.map(n=>({sec:"Ismlari",t:n[0],d:n[1],go:"home"})),
-  ...EXTRA.map(n=>({sec:"Ma'lumot",t:n[0],d:n[1],go:"home"}))
+  ...TL.map(t=>({sec:"Siyrat",t:t.t+" ("+t.w+")",d:t.d,go:()=>{tlCur="all";openLib("siyrat")}})),
+  ...PARENTS.map(p=>({sec:"Oila",t:p.n,d:p.r+". "+p.d,go:()=>openLib("oila","ota")})),
+  ...WIVES.map(w=>({sec:"Ayollari",t:w.n,d:w.d,go:()=>openLib("oila","ayol")})),
+  {sec:"Ayollari",t:MORIYA.n,d:MORIYA.d,go:()=>openLib("oila","ayol")},
+  ...CHILDREN.map(c=>({sec:"Farzandlari",t:c.n,d:c.d,go:()=>openLib("oila","farzand")})),
+  ...GRAND.map(g=>({sec:"Nevaralari",t:g[0],d:g[1],go:()=>openLib("oila","nevara")})),
+  ...UNCLES.map(u=>({sec:"Amakilar",t:u.n,d:u.d,go:()=>openLib("oila","amaki")})),
+  ...AUNTS.map(a=>({sec:"Ammalar",t:a.n,d:a.d,go:()=>openLib("oila","amma")})),
+  ...CLOSE.map(c=>({sec:"Yaqinlari",t:c[0],d:c[1],go:()=>openLib("oila","yaqin")})),
+  ...SAHABA.map((s,i)=>({sec:"Ashara mubashshara",t:s.n,d:[s.nasab,s.islom,...s.laqab,...s.hayot,s.xalifa||"",s.vafot].join(" "),go:()=>openSahoba(i)})),
+  ...AXLOQ.map(a=>({sec:"Axloqi",t:a[0],d:a[1],go:()=>openLib("axloq")})),
+  ...HADIS.map(h=>({sec:"Hadis",t:h[0].slice(0,60)+"…",d:h[0]+" "+h[1],go:()=>openLib("hadis")})),
+  ...GAZOT.map(g=>({sec:"G'azotlar",t:g.n+" ("+g.y+")",d:g.r,go:()=>openLib("gazot")})),
+  ...NAMES.map(n=>({sec:"Ismlari",t:n[0],d:n[1],go:()=>openLib("shamoil")})),
+  ...EXTRA.map(n=>({sec:"Ma'lumot",t:n[0],d:n[1],go:()=>openLib("malumot")})),
+  ...LESSONS.map((l,i)=>({sec:"Dars",t:l.t,d:l.d+" "+l.key.join(" "),go:()=>{go("dars");openLesson(i)}}))
 ];
-const norm=s=>s.toLowerCase().replace(/[ʻʼ'`‘’]/g,"").replace(/o‘|o'/g,"o");
+const norm=s=>s.toLowerCase().replace(/[ʻʼ'`‘’]/g,"");
 $("#searchInput").addEventListener("input",e=>{
   const v=norm(e.target.value.trim());
   if(v.length<2){$("#searchRes").innerHTML=`<p class="muted">Kamida 2 ta harf yozing. Masalan: «Badr», «Hamza», «Fotima», «8-hijriy».</p>`;return}
   const res=INDEX.filter(x=>norm(x.t+" "+x.d).includes(v)).slice(0,40);
-  $("#searchRes").innerHTML=res.length?res.map((r,k)=>{
-    const txt=r.d;const idx=norm(txt).indexOf(v);
-    let snip=idx>=0?(idx>60?"…":"")+esc(txt.slice(Math.max(0,idx-60),idx+120))+"…":esc(txt.slice(0,150))+"…";
+  $("#searchRes").innerHTML=res.length?`<p class="muted">${res.length} ta natija</p>`+res.map((r,k)=>{
+    const idx=norm(r.d).indexOf(v);const snip=idx>=0?(idx>60?"…":"")+esc(r.d.slice(Math.max(0,idx-60),idx+120))+"…":esc(r.d.slice(0,150))+"…";
     return `<div class="card" data-k="${k}" style="cursor:pointer"><span class="tag">${r.sec}</span><h3>${esc(r.t)}</h3><p class="muted">${snip}</p></div>`}).join(""):`<p class="muted">Hech narsa topilmadi.</p>`;
-  document.querySelectorAll("#searchRes .card").forEach(c=>c.onclick=()=>{
-    const r=res[+c.dataset.k];
-    if(r.sah!==undefined){go("sahoba");openSahoba(r.sah)}
-    else{if(r.f){famCur=r.f;renderFam()}go(r.go)}
-  });
+  document.querySelectorAll("#searchRes .card").forEach(c=>c.onclick=()=>res[+c.dataset.k].go());
 });
 $("#searchInput").dispatchEvent(new Event("input"));
 
-/* Orqaga tugmasi modalni yopsin */
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+/* ===================== ISHGA TUSHIRISH ===================== */
+renderHome();checkBadges();
+
 </script>
 </body>
 </html>
