@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d4d3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Siyrat">
+<title>Siyrat — Payg'ambarimiz ﷺ hayoti</title>
+<style>
+:root{
+  --bg:#f6f3ea; --card:#ffffff; --ink:#1d2a24; --mute:#5f6d66; --line:#e4ddc9;
+  --pri:#0d4d3a; --pri2:#14684f; --gold:#b8892b; --gold2:#e9d6a6; --ok:#1f8a4c; --bad:#c0392b;
+  --shadow:0 2px 10px rgba(20,40,30,.08);
+}
+body.dark{
+  --bg:#0f1714; --card:#17221d; --ink:#e8eee9; --mute:#9db0a6; --line:#26352e;
+  --pri:#2fa37c; --pri2:#3cbf92; --gold:#e0b354; --gold2:#4a3d1e; --shadow:0 2px 10px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+body.dark header{background:#0b3a2c}
+header h1{font-size:18px;margin:0;flex:1;font-weight:700;letter-spacing:.2px}
+header h1 small{display:block;font-size:11px;font-weight:400;opacity:.8}
+.ibtn{background:rgba(255,255,255,.14);border:0;color:#fff;width:38px;height:38px;border-radius:12px;font-size:18px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:14px}
+.page{display:none;animation:fade .25s}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.bottom button{flex:1;background:none;border:0;padding:8px 2px 9px;color:var(--mute);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav.bottom button span{font-size:21px;line-height:1}
+nav.bottom button.on{color:var(--pri);font-weight:700}
+.hero{background:linear-gradient(135deg,var(--pri),#0a3326);color:#fff;border-radius:20px;padding:22px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(233,214,166,.25),transparent 45%),radial-gradient(circle at 10% 90%,rgba(233,214,166,.15),transparent 40%)}
+.hero .ar{font-family:"Amiri","Traditional Arabic","Noto Naskh Arabic",serif;font-size:40px;color:var(--gold2);position:relative;line-height:1.3}
+.hero h2{margin:6px 0 4px;font-size:22px;position:relative}
+.hero p{margin:0;opacity:.88;font-size:14px;position:relative}
+.sec-t{font-size:18px;margin:22px 4px 10px;color:var(--pri);display:flex;align-items:center;gap:8px}
+.sec-t:after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--card);border-radius:16px;padding:14px 15px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.card p{margin:6px 0}
+.muted{color:var(--mute);font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:15px;color:var(--pri)}
+.stat small{color:var(--mute);font-size:12.5px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--gold2)}
+.ev{position:relative;margin-bottom:12px}
+.ev:before{content:"";position:absolute;left:-19px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--gold);border:2px solid var(--bg)}
+.ev .when{display:inline-block;font-size:12px;font-weight:700;background:var(--gold2);color:#5a4210;padding:2px 9px;border-radius:8px;margin-bottom:5px}
+body.dark .ev .when{color:var(--gold)}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:7px;background:rgba(13,77,58,.1);color:var(--pri);margin:2px 4px 2px 0}
+.chain{display:flex;flex-direction:column;align-items:center;gap:0}
+.node{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-align:center;min-width:220px;box-shadow:var(--shadow);font-size:14.5px}
+.node.main{background:var(--pri);color:#fff;font-weight:700;border:0}
+.node.anc{background:var(--gold2);border-color:var(--gold)}
+body.dark .node.anc{color:var(--gold)}
+.node small{display:block;color:var(--mute);font-size:12px}
+.node.main small{color:#d9efe6}
+.arrow{color:var(--gold);font-size:14px;line-height:1;padding:2px}
+.person{display:flex;gap:12px;align-items:flex-start}
+.av{flex:none;width:46px;height:46px;border-radius:14px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.av.g{background:var(--gold)}
+.av.f{background:#8e5a9c}
+.person .bd{flex:1;min-width:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:14px;margin-top:6px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden}
+summary{padding:13px 15px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"▾";color:var(--gold);transition:.2s}
+details[open] summary:after{transform:rotate(180deg)}
+details .in{padding:0 15px 13px}
+.sah{cursor:pointer;display:flex;gap:12px;align-items:center}
+.sah .num{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold)}
+.sah .done{margin-left:auto;font-size:20px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:0 0 calc(20px + env(safe-area-inset-bottom));animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+.sheet .top{position:sticky;top:0;background:var(--pri);color:#fff;padding:16px;border-radius:22px 22px 0 0;display:flex;gap:10px;align-items:center}
+.sheet .top h2{margin:0;font-size:18px;flex:1}
+.sheet .top small{display:block;font-weight:400;opacity:.85;font-size:12.5px}
+.sheet .body{padding:14px}
+.sheet h4{margin:16px 0 6px;color:var(--pri);font-size:15px}
+.sheet ul{margin:4px 0;padding-left:20px}
+.sheet li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--pri);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-size:15.5px;font-weight:600;cursor:pointer;width:100%}
+.btn.sec{background:var(--card);color:var(--pri);border:1.5px solid var(--pri)}
+.btn.gold{background:var(--gold);color:#fff}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:14px;padding:13px 14px;margin:8px 0;font-size:15.5px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:rgba(31,138,76,.12)}
+.opt.bad{border-color:var(--bad);background:rgba(192,57,43,.1)}
+.pbar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 14px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--gold));width:0;transition:.3s}
+.qhead{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.qtxt{font-size:18px;font-weight:600;margin:6px 0 8px}
+.expl{border-left:4px solid var(--gold);background:var(--card);padding:10px 12px;border-radius:10px;margin:10px 0;font-size:14.5px}
+.big{font-size:44px;font-weight:800;color:var(--pri);text-align:center;margin:6px 0}
+.flash{min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:600;cursor:pointer;perspective:800px}
+.flash.back{background:var(--pri);color:#fff}
+.search{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:16px;outline:none}
+.search:focus{border-color:var(--pri)}
+.hl{background:var(--gold2);border-radius:3px}
+.note{font-size:12.5px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.sel{width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;margin:6px 0 12px}
+.fact{font-size:15px}
+.fact b{color:var(--gold)}
+.salawat{text-align:center;font-family:"Amiri","Traditional Arabic",serif;font-size:22px;color:var(--gold);margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Siyrat ﷺ<small>Payg'ambarimiz hayoti va sahobalar</small></h1>
+  <button class="ibtn" id="searchBtn" aria-label="Qidirish">🔍</button>
+  <button class="ibtn" id="themeBtn" aria-label="Mavzu">🌙</button>
+</header>
+
+<main>
+<!-- ========== BOSH ========== -->
+<section class="page on" id="p-home">
+  <div class="hero">
+    <div class="ar">مُحَمَّدٌ رَسُولُ اللّٰهِ ﷺ</div>
+    <h2>Muhammad sollallohu alayhi vasallam</h2>
+    <p>Allohning so'nggi Payg'ambari — olamlarga rahmat</p>
+  </div>
+
+  <div class="sec-t">Asosiy ma'lumotlar</div>
+  <div class="grid2" id="quickFacts"></div>
+
+  <div class="sec-t">O'rganish natijangiz</div>
+  <div class="card" id="progressCard"></div>
+
+  <div class="sec-t">Bugungi ma'lumot</div>
+  <div class="card fact" id="dailyFact"></div>
+
+  <div class="sec-t">Muborak ismlari</div>
+  <div class="card" id="namesCard"></div>
+
+  <div class="sec-t">Shamoillari (tashqi ko'rinishi)</div>
+  <div class="card" id="shamoilCard"></div>
+
+  <div class="sec-t">Mo'jizalari</div>
+  <div class="card" id="mojizaCard"></div>
+
+  <div class="sec-t">Qiziqarli ma'lumotlar</div>
+  <div id="extraFacts"></div>
+
+  <div class="salawat">اللّٰهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+  <p class="note">Eslatma: Siyrat manbalarida ayrim sanalar va raqamlar bo'yicha turli rivoyatlar bor. Bu yerda ulamolar orasida <b>mashhur</b> bo'lgan qavllar berildi, farqli joylar alohida belgilandi. Ma'lumotlar mumtoz siyrat manbalari (Ibn Hishom «As-Siyratun-nabaviyya», Ibn Kasir «Al-Bidoya van-nihoya», Safiyurrahmon Muborakpuriy «Ar-Rahiqul maxtum»), Buxoriy, Muslim, Termiziy hadislari va Termiziyning «Shamoil»i asosida tayyorlandi.<br><br><b>Tavsiya etiladigan o'zbek tilidagi manbalar:</b> Shayx Muhammad Sodiq Muhammad Yusuf hazratlarining «Rasululloh sollallohu alayhi vasallam» kitobi va «Hadis va hayot» turkumi, shuningdek <b>islom.uz</b> sayti. Ixtilofli sana yoki raqam uchraganda shu kitoblarga va ustozlarga murojaat qiling.</p>
+</section>
+
+<!-- ========== SIYRAT ========== -->
+<section class="page" id="p-siyrat">
+  <div class="chips" id="tlChips"></div>
+  <div class="tl" id="timeline"></div>
+</section>
+
+<!-- ========== OILA ========== -->
+<section class="page" id="p-oila">
+  <div class="chips" id="famChips"></div>
+  <div id="famBody"></div>
+</section>
+
+<!-- ========== SAHOBALAR ========== -->
+<section class="page" id="p-sahoba">
+  <div class="hero" style="padding:16px">
+    <h2 style="margin:0">Ashara mubashshara</h2>
+    <p>Hayotligidayoq jannat bashorati berilgan o'n sahoba</p>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <p class="muted" style="margin:0">Abdurrahmon ibn Avf va Said ibn Zayd roziyallohu anhumodan rivoyat qilingan hadisda (Termiziy, Abu Dovud) Payg'ambarimiz ﷺ: «Abu Bakr jannatda, Umar jannatda, Usmon jannatda, Ali jannatda, Talha jannatda, Zubayr jannatda, Abdurrahmon ibn Avf jannatda, Sa'd ibn Abu Vaqqos jannatda, Said ibn Zayd jannatda, Abu Ubayda ibn Jarroh jannatda», dedilar.</p>
+  </div>
+  <div id="sahobaList"></div>
+</section>
+
+<!-- ========== TEST ========== -->
+<section class="page" id="p-test">
+  <div id="testBody"></div>
+</section>
+
+<!-- ========== QIDIRUV ========== -->
+<section class="page" id="p-search">
+  <input class="search" id="searchInput" placeholder="Ism, voqea yoki yil yozing..." autocomplete="off">
+  <div id="searchRes" style="margin-top:12px"></div>
+</section>
+</main>
+
+<nav class="bottom" id="nav">
+  <button data-p="home" class="on"><span>🕌</span>Bosh</button>
+  <button data-p="siyrat"><span>📜</span>Siyrat</button>
+  <button data-p="oila"><span>🌳</span>Oila</button>
+  <button data-p="sahoba"><span>⭐</span>Sahobalar</button>
+  <button data-p="test"><span>🎯</span>Test</button>
+</nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ===================== MA'LUMOTLAR ===================== */
+const QUICK = [
+  ["Tug'ilgan","Fil yili, 12 Rabiul avval, dushanba (milodiy 571)"],
+  ["Tug'ilgan joyi","Makka, Bani Hoshim mahallasi"],
+  ["Otasi","Abdulloh ibn Abdulmuttalib"],
+  ["Onasi","Omina binti Vahb"],
+  ["Qabilasi","Quraysh, Bani Hoshim urug'i"],
+  ["Kunyasi","Abul Qosim"],
+  ["Payg'ambarlik","40 yoshda (610-yil), Hiro g'orida"],
+  ["Hijrat","53 yoshda, Makkadan Madinaga (622-yil)"],
+  ["Vafoti","11-hijriy, Rabiul avval, dushanba, 63 yoshda"],
+  ["Qabri","Madina, Masjidi Nabaviy (Oisha hujrasi)"]
+];
+
+const NAMES = [
+  ["Muhammad","Ko'p maqtalgan zot. Bu ismni bobolari Abdulmuttalib qo'ygan."],
+  ["Ahmad","Allohga eng ko'p hamd aytuvchi. Iso alayhissalom shu ism bilan bashorat bergan (Saff surasi, 6-oyat)."],
+  ["Al-Mohiy","U orqali Alloh kufrni yo'q qiladigan zot."],
+  ["Al-Hoshir","Odamlar qiyomatda uning ortidan to'planadigan zot."],
+  ["Al-Oqib","Undan keyin boshqa payg'ambar kelmaydigan, so'nggi zot."],
+  ["Al-Amin","Ishonchli — Makkaliklar payg'ambarlikdan oldin ham shunday atashgan."],
+  ["Xotamun-nabiyyin","Payg'ambarlarning so'nggisi (Ahzob surasi, 40-oyat)."]
+];
+
+const SHAMOIL = [
+  "O'rta bo'yli — juda baland ham, past ham emas edilar.",
+  "Yuzlari nurli, oq tanli, qizilga moyil edi; yuzlari to'lin oydek porlardi.",
+  "Sochlari qora, juda jingalak ham, juda tekis ham emas; ko'pincha quloq yumshog'i yoki yelkagacha tushardi.",
+  "Ko'zlari katta va qora, kipriklari uzun edi.",
+  "Ikki yelkalari orasida «nubuvvat muhri» bor edi.",
+  "Soqollari quyuq edi; vafot etganlarida soch-soqollarida 20 tagacha oq tola bor edi.",
+  "Yurganlarida pastlikka tushayotgandek tez va mahkam qadam tashlardilar.",
+  "Ko'p tabassum qilardilar, qahqaha urib kulmasdilar.",
+  "Badanlaridan xushbo'y hid kelib turardi."
+];
+
+const MOJIZA = [
+  ["Qur'oni Karim","Eng buyuk va abadiy mo'jiza — hech kim uning bir surasiga o'xshashini keltira olmaydi."],
+  ["Isro va Me'roj","Bir kechada Makkadan Baytul Maqdisga, u yerdan osmonlarga ko'tarilish."],
+  ["Shaqqul qamar","Makka mushriklari so'raganida oyning ikkiga bo'linishi (Qamar surasi, 1-oyat)."],
+  ["Barmoqlardan suv","Hudaybiya va boshqa safarlarda barmoqlari orasidan suv otilib chiqib, butun qo'shin tahorat qilgan."],
+  ["Taomning ko'payishi","Xandaq kunida Jobir r.a. uyidagi oz taom minglab kishiga yetgan."],
+  ["Xurmo yog'ochining yig'lashi","Minbar qurilgach, avval suyanib xutba qiladigan xurmo tanasi ingrab yig'lagan."],
+  ["G'aybdan xabarlar","Rumning g'alabasi (Rum surasi), Makka fathi va boshqa voqealar oldindan aytilgan."]
+];
+
+const EXTRA = [
+  ["Tuyasi","Qasvo — hijratda va Vidolashuv hajida shu tuyada bo'lganlar. Duldul ismli xachirlari ham bo'lgan (Hunaynda minganlar)."],
+  ["Muazzinlari","Bilol ibn Raboh (birinchi muazzin), Abdulloh ibn Ummi Maktum, Abu Mahzura, Sa'd al-Qaraz."],
+  ["Vahiy kotiblari","Zayd ibn Sobit, Ubay ibn Ka'b, Ali, Usmon, Muoviya ibn Abu Sufyon va boshqalar."],
+  ["Muhri (uzugi)","Kumush uzukda uch qator: «Muhammad / Rasul / Alloh» deb yozilgan, podsholarga maktublarga bosilgan."],
+  ["G'azotlari","O'zlari ishtirok etgan yurishlar (g'azot) — 27 ta, shulardan 9 tasida jang bo'lgan (mashhur qavl). Sahobalarni yuborgan yurishlar (sariya) — 40 dan ortiq."],
+  ["Hajlari","Hijratdan keyin faqat bitta haj qilganlar — Vidolashuv haji (10-hijriy). Umralari — 4 ta."],
+  ["Xizmatkori","Anas ibn Molik r.a. — 10 yil xizmat qilgan va «menga hech qachon «uf» demadilar», degan."],
+  ["Hayotining ikki davri","Makka davri — 13 yil (asosan aqida, tavhid), Madina davri — 10 yil (ahkom, jamiyat, davlat)."]
+];
+
+/* ---------- Timeline ---------- */
+const TL = [
+ // Makka – payg'ambarlikdan oldin
+ {p:"oldin",w:"571 · Fil yili",t:"Fil voqeasi",d:"Yaman hokimi Abraha fillar bilan Ka'bani buzishga keldi. Alloh Abobil qushlarini yuborib, qo'shinni halok qildi (Fil surasi). Shu yil «Fil yili» deb nomlandi."},
+ {p:"oldin",w:"571 · 12 Rabiul avval",t:"Muborak tavallud",d:"Payg'ambarimiz ﷺ Makkada, dushanba kuni tong chog'ida dunyoga keldilar (mashhur qavl; 9 Rabiul avval degan rivoyat ham bor). Bobolari Abdulmuttalib Ka'baga olib borib, «Muhammad» deb ism qo'ydi."},
+ {p:"oldin",w:"Tug'ilishdan oldin",t:"Otasi Abdulloh vafoti",d:"Otalari Abdulloh Shomdan savdodan qaytayotib, Yasribda (Madina) tog'alari Bani Najjor huzurida 25 yoshida vafot etgan. Payg'ambarimiz ﷺ yetim bo'lib tug'ildilar."},
+ {p:"oldin",w:"Go'daklik",t:"Halima Sa'diya qo'lida",d:"Dastlab Abu Lahabning cho'risi Suvayba bir necha kun emizdi. Keyin Bani Sa'd qabilasidan Halima Sa'diya olib ketdi. Uning xonadoniga katta baraka keldi. Sahroda sof arab tilida o'sdilar."},
+ {p:"oldin",w:"4–5 yosh",t:"Sharhi sadr (ko'ksining yorilishi)",d:"Bani Sa'dda o'ynab yurganlarida ikki farishta ko'ksilarini yorib, qalblaridan shaytonning ulushini chiqarib, zamzam bilan yuvdi. Shundan so'ng Halima ularni onasiga qaytardi."},
+ {p:"oldin",w:"6 yosh · 577",t:"Onasi Omina vafoti",d:"Onalari Omina ularni Madinaga, tog'alari va otalari qabrini ziyorat qilishga olib bordi. Qaytishda Abvo degan joyda vafot etdi. Ummu Ayman (Baraka) ularni Makkaga olib keldi."},
+ {p:"oldin",w:"8 yosh · 579",t:"Bobosi Abdulmuttalib vafoti",d:"Bobolari Abdulmuttalib ularni juda yaxshi ko'rardi. U vafot etgach, vasiyatiga ko'ra amakilari Abu Tolib kafil bo'ldi va umrining oxirigacha himoya qildi."},
+ {p:"oldin",w:"12 yosh",t:"Shom safari va Bahiro rohib",d:"Abu Tolib bilan savdo karvonida Shomga borishdi. Busro shahrida Bahiro rohib undagi payg'ambarlik alomatlarini tanib, Abu Tolibga «uni yahudiylardan ehtiyot qil, Makkaga qaytar», dedi."},
+ {p:"oldin",w:"14–15 yosh",t:"Fijor urushi",d:"Quraysh va Qays qabilalari o'rtasidagi urushda amakilariga o'q terib berganlar. Urush harom oylarda bo'lgani uchun «Fijor» deyilgan."},
+ {p:"oldin",w:"~20 yosh",t:"Hilful fuzul",d:"Makka zodagonlari Abdulloh ibn Jud'on uyida mazlumni himoya qilish haqida ahdlashdi. Payg'ambarimiz ﷺ keyinchalik: «Islomda ham shunga chaqirilsam, albatta javob berardim», deganlar."},
+ {p:"oldin",w:"Yoshlik",t:"Cho'ponlik va savdo",d:"Makkaliklarning qo'ylarini haq evaziga boqdilar. «Har bir payg'ambar qo'y boqqan», deganlar. Halolligi uchun «al-Amin» (ishonchli) laqabini oldilar."},
+ {p:"oldin",w:"25 yosh · 595",t:"Xadicha onamizga uylanish",d:"Xadicha binti Xuvaylidning molini olib, uning g'ulomi Maysara bilan Shomga savdoga bordilar, katta foyda keldi. Xadicha ularning odobiga qoyil qolib, nikoh taklif qildi. Abu Tolib xutba o'qidi, mahr 20 tuya bo'ldi. Xadicha 40 yoshda edi (mashhur qavl)."},
+ {p:"oldin",w:"35 yosh · 605",t:"Ka'ba qurilishi va Hajarul asvad",d:"Sel buzgan Ka'bani Quraysh qayta qurdi. Hajarul asvadni kim joyiga qo'yishi ustida janjal chiqdi. Masjidga birinchi kirgan kishi hakam bo'lishiga kelishishdi — u Payg'ambarimiz ﷺ edilar. U zot toshni ridoga qo'yib, har qabila boshlig'iga bir chetidan ushlatdilar va o'z qo'llari bilan joyiga qo'ydilar."},
+ {p:"oldin",w:"37–40 yosh",t:"Hiroda xilvat",d:"Nur tog'idagi Hiro g'origa chiqib, kunlab ibodat va tafakkur qilardilar. Ko'rgan tushlari tong yorug'idek aniq ro'yobga chiqardi (sodiq tushlar)."},
+ // Makka – payg'ambarlik
+ {p:"makka",w:"610 · Ramazon · 40 yosh",t:"Birinchi vahiy",d:"Hiro g'orida Jabroil alayhissalom kelib «Iqro'» (O'qing!) dedi. Alaq surasining dastlabki 5 oyati nozil bo'ldi. Qalblari titrab uyga qaytdilar, Xadicha onamiz ularni tinchlantirib, amakivachchasi Varaqa ibn Navfalga olib bordi. Varaqa: «Bu Musoga kelgan Nomus (Jabroil)dir», dedi."},
+ {p:"makka",w:"Nubuvvat 1–3 yil",t:"Maxfiy da'vat",d:"Dastlab yaqinlarni yashirincha da'vat qildilar. Birinchi iymon keltirganlar: ayollardan Xadicha, kattalardan Abu Bakr, bolalardan Ali, ozod qilinganlardan Zayd ibn Horisa. Abu Bakr orqali Usmon, Zubayr, Abdurrahmon ibn Avf, Sa'd, Talha musulmon bo'ldi. Dorul Arqam (Arqam ibn Abul Arqam uyi) da'vat markazi bo'ldi."},
+ {p:"makka",w:"Nubuvvat 4-yil",t:"Ochiq da'vat",d:"«Yaqin qarindoshlaringizni ogohlantiring» (Shuaro, 214) oyati tushgach, Safo tepaligiga chiqib Qurayshni chaqirdilar. Abu Lahab «Halok bo'l!» dedi va Masad surasi nozil bo'ldi."},
+ {p:"makka",w:"Nubuvvat 4–5 yil",t:"Qiynoqlar",d:"Zaif musulmonlar qattiq qiynaldi. Bilol issiq qumda «Ahad, Ahad» derdi. Yosir oilasi qiynaldi; Sumayya binti Xayyot Abu Jahl tomonidan o'ldirilib, Islomdagi birinchi shahida bo'ldi. Abu Bakr ko'p qullarni sotib olib ozod qildi."},
+ {p:"makka",w:"Nubuvvat 5-yil · 615",t:"Habashaga hijrat",d:"Rajab oyida 11 erkak va 4 ayol (orasida Usmon va Ruqayya) adolatli podsho Najoshiy huzuriga hijrat qildi. Keyinroq ikkinchi hijratda 80 dan ortiq kishi ketdi. Ja'far ibn Abu Tolib Najoshiyga Maryam surasini o'qib berdi va Najoshiy musulmonlarni himoya qildi."},
+ {p:"makka",w:"Nubuvvat 6-yil",t:"Hamza va Umar Islomi",d:"Abu Jahl Payg'ambarimizni haqoratlaganini eshitgan Hamza uni kamon bilan urib, Islomni qabul qildi. Uch kundan so'ng Umar ibn Xattob singlisi Fotima uyida Toha surasini eshitib musulmon bo'ldi. Musulmonlar Ka'ba oldida ochiq namoz o'qiy boshladi."},
+ {p:"makka",w:"Nubuvvat 7–10 yil",t:"Shi'bi Abu Tolib qamali",d:"Quraysh Bani Hoshim va Bani Muttalib bilan oldi-sotdi, nikoh va muomalani taqiqlovchi ahdnoma yozib, Ka'baga ildi. Uch yil davomida Abu Tolib darasida ochlik bilan qamalda qolishdi. Ahdnomani qurt yeb qo'ygani ma'lum bo'lib, qamal bekor qilindi."},
+ {p:"makka",w:"Nubuvvat 10-yil · 619",t:"Qayg'u yili (Ommul huzn)",d:"Bir yilda avval amakilari va himoyachilari Abu Tolib, so'ng 25 yillik sodiq hamrohlari Xadicha onamiz vafot etdi. Shundan bu yil «Qayg'u yili» deyildi."},
+ {p:"makka",w:"Nubuvvat 10-yil",t:"Toif safari",d:"Zayd ibn Horisa bilan Toifga borib, Saqif qabilasini da'vat qildilar. Ular masxara qilib, bolalar va bezorilarga tosh ottirdi, oyoqlari qonga botdi. Shunda ham «Ehtimol, ularning naslidan Allohga ibodat qiladiganlar chiqar», deb duoibad qilmadilar. Nasroniy g'ulom Addos iymon keltirdi."},
+ {p:"makka",w:"Nubuvvat 10–12 yil",t:"Isro va Me'roj",d:"Buroq bilan Masjidul Haromdan Masjidul Aqsoga (Isro), u yerdan yetti osmonga, Sidratul muntahogacha ko'tarildilar (Me'roj). Payg'ambarlarga imom bo'ldilar. Besh vaqt namoz farz qilindi. Ertasi kuni Abu Bakr so'zsiz tasdiqlab, «Siddiq» laqabini oldi. Mashhur qavlga ko'ra 27 Rajab kechasi."},
+ {p:"makka",w:"Nubuvvat 11-yil",t:"Yasriblik olti kishi",d:"Haj mavsumida Aqabada Xazraj qabilasidan 6 kishi Islomni qabul qildi va Madinaga qaytib da'vat qildi."},
+ {p:"makka",w:"Nubuvvat 12-yil",t:"Birinchi Aqaba bay'ati",d:"Madinadan 12 kishi kelib bay'at qildi. Payg'ambarimiz ular bilan Mus'ab ibn Umayrni Qur'on o'rgatish uchun yubordilar — Islomning birinchi elchisi."},
+ {p:"makka",w:"Nubuvvat 13-yil",t:"Ikkinchi Aqaba bay'ati",d:"73 erkak va 2 ayol kelib, Payg'ambarimizni o'z jonlaridek himoya qilishga bay'at qildi. Bu hijrat yo'lini ochdi."},
+ {p:"makka",w:"622 · Safar–Rabiul avval",t:"Hijrat",d:"Quraysh Dorun-nadvada Payg'ambarimizni o'ldirishga qaror qildi. O'sha kechasi Ali r.a. u zotning to'shagida yotdi. Payg'ambarimiz Abu Bakr bilan chiqib, Savr g'orida 3 kecha yashirindilar (Tavba, 40: «Qayg'urma, Alloh biz bilan»). Asmo binti Abu Bakr taom keltirardi. Yo'lda Suroqa ibn Molik quvib yetdi, oti qumga botdi. Ummu Ma'bad chodirida baraka mo'jizasi bo'ldi."},
+ // Madina
+ {p:"madina",w:"1-hijriy · 622",t:"Quba va Madina",d:"Qubada 4 kun turib, Islomdagi birinchi masjid — Quba masjidini qurdilar. Juma kuni Bani Solim yurtida birinchi juma namozini o'qidilar. Madinada tuyalari Qasvo cho'kkan joyda Abu Ayyub Ansoriy uyiga tushdilar. Yasrib «Madinatun-nabiy» deb atala boshladi."},
+ {p:"madina",w:"1-hijriy",t:"Yangi jamiyat",d:"Masjidi Nabaviy qurildi. Azon joriy qilindi (Abdulloh ibn Zayd tushi), Bilol birinchi muazzin bo'ldi. Muhojir va ansorlar o'rtasida birodarlik (muoxot) o'rnatildi. Yahudiylar bilan «Madina sahifasi» (konstitutsiya) tuzildi."},
+ {p:"madina",w:"2-hijriy",t:"Qibla va ro'za",d:"16–17 oy Baytul Maqdisga qarab o'qilgan namozdan so'ng qibla Ka'baga o'zgardi (Baqara, 144). Ramazon ro'zasi, fitr sadaqasi farz qilindi; zakotning nisoblari belgilandi. Fotima Ali r.a.ga nikohlandi."},
+ {p:"madina",w:"2-hijriy · 17 Ramazon",t:"Badr g'azoti",d:"313 ga yaqin musulmon (70 tuya, 2 ot) 1000 ga yaqin mushrikka qarshi chiqdi. Alloh farishtalar bilan yordam berdi (Anfol surasi). 70 mushrik o'ldi (orasida Abu Jahl), 70 tasi asir olindi; 14 musulmon shahid bo'ldi. Bu kun «Yavmul furqon» deyildi. Shu kunlarda qizlari Ruqayya vafot etdi."},
+ {p:"madina",w:"2-hijriy",t:"Bani Qaynuqo'",d:"Ahdni buzgan va musulmon ayolni haqoratlagan Bani Qaynuqo' yahudiylari Madinadan chiqarildi."},
+ {p:"madina",w:"3-hijriy · Shavvol",t:"Uhud g'azoti",d:"700 musulmon 3000 kishilik Quraysh qo'shiniga qarshi chiqdi. Avvalida g'alaba bo'ldi, lekin tepalikdagi 50 kamonchi (amiri Abdulloh ibn Jubayr) buyruqqa qaramay joyini tashlagach, Xolid ibn Valid orqadan hujum qildi. 70 sahoba shahid bo'ldi, orasida amakilari Hamza (Vahshiy nayzasidan). Payg'ambarimizning tishlari sindi, yuzlari yaralandi. Shu yili Hafsa bilan nikoh, Hasan tavalludi bo'ldi."},
+ {p:"madina",w:"4-hijriy",t:"Bi'ru Ma'una va Bani Nazir",d:"Da'vatga yuborilgan 70 qori Bi'ru Ma'unada xiyonat bilan o'ldirildi. Payg'ambarimizni o'ldirmoqchi bo'lgan Bani Nazir yahudiylari Madinadan chiqarildi (Hashr surasi). Ummu Salama bilan nikoh; Husayn tug'ildi."},
+ {p:"madina",w:"5-hijriy",t:"Xandaq (Ahzob) g'azoti",d:"Quraysh va ittifoqchi qabilalar 10 000 kishi bilan Madinani qamal qildi. Salmon Forsiyning maslahati bilan Madina atrofida xandaq qazildi. Qariyb bir oylik qamaldan so'ng Alloh shamol yuborib, ittifoqchilarni tarqatdi (Ahzob surasi). Ahdni buzgan Bani Qurayza jazolandi."},
+ {p:"madina",w:"5–6 hijriy",t:"Bani Mustaliq va Ifk voqeasi",d:"Bani Mustaliq g'azotidan qaytishda munofiqlar Oisha onamizga tuhmat qilishdi. Nur surasidagi oyatlar bilan Alloh uning pokligini e'lon qildi. Juvayriya binti Horis bilan nikoh bo'ldi."},
+ {p:"madina",w:"6-hijriy · Zulqa'da",t:"Hudaybiya sulhi",d:"1400 sahoba bilan umra niyatida chiqdilar. Quraysh to'sdi. Usmon r.a. o'ldirilgan degan xabar tarqalgach, daraxt ostida «Ridvon bay'ati» bo'ldi. So'ng 10 yillik sulh tuzildi. Shartlari og'ir ko'ringan bo'lsa ham, Alloh uni «aniq fath» deb atadi (Fath surasi)."},
+ {p:"madina",w:"6–7 hijriy",t:"Podsholarga maktublar",d:"Rum qaysari Hiraql, Fors shohi Kisro (Xusrav Parviz), Misr hokimi Muqavqis, Habasha podshosi Najoshiy va boshqalarga Islomga da'vat maktublari yuborildi. Kisro maktubni yirtdi, Muqavqis hadyalar (jumladan Moriyani) yubordi."},
+ {p:"madina",w:"7-hijriy · Muharram",t:"Xaybar fathi",d:"Yahudiylarning mustahkam qal'alari fath qilindi. Payg'ambarimiz «Ertaga bayroqni Alloh va Rasulini sevadigan kishiga beraman», deb Ali r.a.ga berdilar. Safiyya bilan nikoh bo'ldi. Ja'far ibn Abu Tolib Habashadan qaytdi."},
+ {p:"madina",w:"7-hijriy · Zulqa'da",t:"Umratul qazo",d:"Hudaybiya sulhiga ko'ra o'tgan yilgi umrani qazo qildilar. Makkada 3 kun turdilar. Qaytishda Sarifda Maymuna binti Horis bilan nikohlandilar."},
+ {p:"madina",w:"8-hijriy · Jumodul avval",t:"Mu'ta jangi",d:"3000 musulmon Rumning ulkan qo'shiniga qarshi chiqdi. Uch amir — Zayd ibn Horisa, Ja'far ibn Abu Tolib va Abdulloh ibn Ravoha ketma-ket shahid bo'ldi. Bayroqni Xolid ibn Valid oldi va qo'shinni qutqardi; Payg'ambarimiz uni «Sayfulloh» (Allohning qilichi) dedilar."},
+ {p:"madina",w:"8-hijriy · 20 Ramazon",t:"Makka fathi",d:"Quraysh sulhni buzgach, 10 000 kishilik qo'shin bilan deyarli qon to'kilmasdan Makka fath qilindi. Ka'badagi 360 but sindirildi: «Haq keldi, botil yo'qoldi» (Isro, 81). Payg'ambarimiz: «Bugun sizlarga malomat yo'q, boringlar, ozodsizlar», deb umumiy afv e'lon qildilar. Bilol Ka'ba ustida azon aytdi."},
+ {p:"madina",w:"8-hijriy · Shavvol",t:"Hunayn va Toif",d:"12 000 kishilik qo'shin soniga mag'rur bo'lib, avval chekindi, so'ng Payg'ambarimiz sobitqadamligi bilan g'alaba qozonildi (Tavba, 25). Keyin Toif qamal qilindi. Shu yili o'g'illari Ibrohim tug'ildi, qizlari Zaynab vafot etdi."},
+ {p:"madina",w:"9-hijriy · Rajab",t:"Tabuk g'azoti",d:"Qattiq issiq va qurg'oqchilikda 30 000 kishilik qo'shin Rumga qarshi Tabukka yurdi — «Jayshul usra» (qiyinchilik qo'shini). Usmon r.a. qo'shinning katta qismini jihozladi, Abu Bakr butun molini keltirdi. Jang bo'lmadi. Uzrsiz qolgan uch sahoba (Ka'b ibn Molik va boshqalar) tavbasi qabul bo'ldi."},
+ {p:"madina",w:"9-hijriy",t:"Elchilar yili",d:"Arabiston bo'ylab qabilalar guruh-guruh kelib Islomni qabul qildi (Nasr surasi). Abu Bakr hajga amir qilib yuborildi; mushriklarning Ka'bani yalang'och tavof qilishi taqiqlandi. Qizlari Ummu Kulsum vafot etdi."},
+ {p:"madina",w:"10-hijriy",t:"Ibrohimning vafoti",d:"18 oylik o'g'illari Ibrohim vafot etdi. Shu kuni quyosh tutildi. Odamlar «Ibrohim uchun tutildi» deyishganda: «Quyosh va oy hech kimning o'limi yoki hayoti uchun tutilmaydi, ular Allohning oyatlaridir», deb xurofotni rad etdilar."},
+ {p:"madina",w:"10-hijriy · Zulhijja",t:"Vidolashuv haji",d:"100 000 dan ortiq kishi bilan haj qildilar. Arafotda mashhur xutbani o'qidilar: jon, mol va nomusning haromligi, ribo va jaholiyat qasoslarining bekor qilinishi, ayollarga yaxshilik, Qur'on va sunnatni mahkam tutish. «Bugun sizlarga diningizni mukammal qildim...» (Moida, 3) oyati nozil bo'ldi."},
+ {p:"madina",w:"11-hijriy · Safar",t:"Oxirgi kunlar",d:"Usoma ibn Zayd boshchiligida Rumga qo'shin tayyorladilar. Kasallik boshlandi, Oisha onamiz hujrasida yotdilar. Abu Bakrni namozga imom qilib tayinladilar. Oxirgi vasiyatlari: «Namoz! Namoz! Va qo'l ostingizdagilar!»"},
+ {p:"madina",w:"11-hijriy · Rabiul avval · 632",t:"Vafotlari",d:"Dushanba kuni chosht vaqtida, 63 yoshda, «Allohummar-rafiqal a'lo» (Ey Alloh, Oliy Do'st bilan) deb vafot etdilar. Umar r.a. bunga ishonmadi; Abu Bakr r.a.: «Kim Muhammadga ibodat qilgan bo'lsa, Muhammad vafot etdi; kim Allohga ibodat qilgan bo'lsa, Alloh tirik, o'lmaydi», deb Oli Imron 144-oyatni o'qidi. Oisha hujrasiga dafn qilindilar. Mashhur qavlga ko'ra 12 Rabiul avval."}
+];
+
+/* ---------- Nasab ---------- */
+const NASAB = [
+  ["Muhammad ﷺ","",1],
+  ["Abdulloh","otasi"],
+  ["Abdulmuttalib","asl ismi Shayba; Zamzamni qayta qazigan"],
+  ["Hoshim","asl ismi Amr; Bani Hoshim shu zotga nisbat"],
+  ["Abdumanof","asl ismi Mug'ira"],
+  ["Qusay","asl ismi Zayd; Makkani Qurayshga qaytargan"],
+  ["Kilob","ota va ona nasabi shu yerda qo'shiladi",2],
+  ["Murra",""],["Ka'b",""],["Luayy",""],["G'olib",""],
+  ["Fihr","laqabi Quraysh — qabila nomi shundan",2],
+  ["Molik",""],["Nazr",""],["Kinona",""],["Xuzayma",""],["Mudrika",""],["Ilyos",""],["Muzar",""],["Nizor",""],["Ma'add",""],
+  ["Adnon","nasab shu yergacha ijmo' bilan sahih",2],
+  ["· · ·","Adnondan Ismoilgacha bo'lgan bo'g'inlarda ixtilof bor"],
+  ["Ismoil alayhissalom","Ibrohim alayhissalomning o'g'li",2]
+];
+
+/* ---------- Ota-ona, bobolar, tarbiyachilar ---------- */
+const PARENTS = [
+  {n:"Abdulloh ibn Abdulmuttalib",r:"Otasi",i:"A",d:"Abdulmuttalibning eng sevimli o'g'li. Abdulmuttalib «o'nta o'g'lim bo'lsa, bittasini qurbon qilaman» deb nazr qilgan, qur'a Abdullohga chiqqan. Uning o'rniga 100 tuya so'yilgan. Shuning uchun Payg'ambarimiz «Men ikki zabihning (Ismoil va Abdullohning) o'g'liman», degan rivoyat mashhur. Omina bilan uylangach, ko'p o'tmay Shomga savdoga ketdi, qaytishda Madinada 25 yoshida vafot etdi."},
+  {n:"Omina binti Vahb",r:"Onasi",i:"O",f:1,d:"Quraysh ichidagi Bani Zuhra urug'idan, otasi Vahb ibn Abdumanof ibn Zuhra ibn Kilob. Qurayshning nasl-nasab va fazilatda eng oliy ayollaridan. Homiladorlikda hech qiyinchilik ko'rmagani, tug'ilganda undan Shom qasrlarini yoritgan nur chiqqanini rivoyat qilgan. Payg'ambarimiz 6 yoshligida Abvo'da vafot etgan."},
+  {n:"Abdulmuttalib (Shayba ibn Hoshim)",r:"Bobosi",i:"A",d:"Makkaning yetakchisi, hojilarni suv va taom bilan ta'minlash (siqoya, rifoda) unga tegishli edi. Tushida ko'rsatilgan joydan Zamzam qudug'ini qayta qazib topgan. Abraha kelganida «Tuyalar meniki, Baytning esa O'z Egasi bor, U himoya qiladi», degan. Nevarasi 8 yoshligida 80 dan ortiq yoshda vafot etdi."},
+  {n:"Abu Tolib (Abdumanof)",r:"Amakisi va kafili",i:"A",d:"8 yoshdan to payg'ambarlikning 10-yiligacha Payg'ambarimizni himoya qilgan, Quraysh bosimiga qaramay ularni topshirmagan. Ali, Ja'far va Aqilning otasi. Shi'b qamalida ham Bani Hoshim bilan birga bo'lgan. Mashhur qavlga ko'ra iymon keltirmay vafot etgan va bu Payg'ambarimizni qattiq qayg'uga solgan."},
+  {n:"Halima Sa'diya",r:"Emizgan onasi",i:"H",f:1,d:"Bani Sa'd ibn Bakr qabilasidan. Yetim bolani hech kim olmayotganida u oldi va xonadoniga baraka yog'ildi: qurigan sut ko'paydi, ozg'in eshak tez yuradigan bo'ldi. Eri Horis, qizi Shaymo — Payg'ambarimizning emikdosh opasi. Shaymo Hunayndan so'ng asir bo'lib kelganda Payg'ambarimiz ridolarini to'shab, izzat qilganlar."},
+  {n:"Suvayba",r:"Birinchi emizgan",i:"S",f:1,d:"Abu Lahabning cho'risi. Halimadan oldin bir necha kun emizgan. U Hamza r.a.ni ham emizgani uchun Hamza Payg'ambarimizning emikdosh akasi hisoblanadi."},
+  {n:"Ummu Ayman (Baraka)",r:"Enagasi",i:"U",f:1,d:"Otasi Abdullohdan meros qolgan habashlik cho'ri. Onasi vafotidan keyin ham ularga g'amxo'rlik qildi. Payg'ambarimiz «U onamdan keyingi onam», deganlar. Ozod qilinib, Zayd ibn Horisaga turmushga chiqdi va Usomani tug'di. Ikki hijratni qilgan, Uhudda yaradorlarga suv bergan."},
+  {n:"Fotima binti Asad",r:"Abu Tolibning ayoli",i:"F",f:1,d:"Ali r.a.ning onasi. Payg'ambarimizni o'z bolasidek tarbiyalagan. Vafot etganida Payg'ambarimiz o'z ko'ylaklarini kafan qilib berib, qabriga tushib yotib ko'rganlar va «U onamdan keyin menga eng yaxshi qaragan inson edi», deganlar."}
+];
+
+/* ---------- Ayollari ---------- */
+const WIVES = [
+  {n:"Xadicha binti Xuvaylid",l:"Tohira, «Ummul mo'minin», Kubro",y:"Payg'ambarlikdan 15 yil oldin (595-y.)",d:"Qurayshning badavlat, oqila savdogar ayoli, Asad urug'idan. Payg'ambarimiz 25, u 40 yoshda edi (mashhur qavl). 25 yil birga yashadilar, u hayotligida boshqa ayolga uylanmadilar. Ibrohimdan boshqa barcha farzandlar undan. Birinchi bo'lib iymon keltirgan, molini Islomga sarflagan. Jabroil unga Allohdan salom va jannatdagi marvarid uy bashoratini keltirgan. Payg'ambarlikning 10-yilida 65 yoshda vafot etib, Makkadagi Hajun (Ma'lo) qabristoniga dafn qilindi.",dd:"Nubuvvat 10-yil"},
+  {n:"Savda binti Zam'a",l:"",y:"Nubuvvat 10-yil, Makkada",d:"Xadicha vafotidan keyin uylangan birinchi ayollari. Birinchi eri Sakron ibn Amr bilan Habashaga hijrat qilgan, eri vafot etib beva qolgan. Juda xushchaqchaq, saxiy edi. Keksayganida navbatini Oisha onamizga bergan.",dd:"Umar xalifaligi oxirlarida (mashhur qavl)"},
+  {n:"Oisha binti Abu Bakr",l:"Siddiqa, Humayro, Ummu Abdulloh",y:"Nikoh Makkada; to'y 1–2 hijriy, Madinada",d:"Ayollari ichida yagona bokira. Eng ilmli ayol sahoba — 2210 ga yaqin hadis rivoyat qilgan, katta sahobalar ham undan fatvo so'rardi. Pokligi Nur surasida e'lon qilingan. Payg'ambarimiz uning hujrasida, uning bag'rida vafot etdilar va o'sha yerga dafn qilindilar.",dd:"57 yoki 58 hijriy, Madina, Baqi'"},
+  {n:"Hafsa binti Umar",l:"",y:"3-hijriy",d:"Umar ibn Xattobning qizi. Birinchi eri Xunays ibn Huzofa Badrda olgan jarohatdan vafot etgan. Ko'p ro'za tutuvchi, tahajjudchi edi. Abu Bakr davrida to'plangan Qur'on sahifalari unda saqlangan, Usmon r.a. mushaflarni shundan ko'chirtirgan.",dd:"41 yoki 45 hijriy, Madina"},
+  {n:"Zaynab binti Xuzayma",l:"Ummul masokin (miskinlar onasi)",y:"3–4 hijriy",d:"Faqir-miskinlarga juda ko'p ehson qilgani uchun jaholiyat davridayoq «miskinlar onasi» deb atalgan. Birinchi eri Uhudda shahid bo'lgan. Nikohdan bir necha oy o'tib vafot etdi; Xadichadan keyin Payg'ambarimiz hayotligida vafot etgan ikkinchi ayol.",dd:"4-hijriy, Baqi'"},
+  {n:"Ummu Salama (Hind binti Abu Umayya)",l:"",y:"4-hijriy",d:"Birinchi eri Abu Salama bilan Habashaga va Madinaga hijrat qilgan. Hijratda eri va bolasidan ajratilib, bir yil yig'lagan. Abu Salama Uhud jarohatidan vafot etgach, Payg'ambarimizga nikohlandi. Hudaybiyada sahobalar qurbonlik so'yishga ikkilanganda, «Siz o'zingiz so'ying» degan dono maslahati bilan mashhur.",dd:"59–62 hijriy; ayollaridan eng oxirgi vafot etgani (mashhur qavl)"},
+  {n:"Zaynab binti Jahsh",l:"",y:"5-hijriy",d:"Payg'ambarimizning ammalari Umaymaning qizi. Avval asrandi o'g'illari Zayd ibn Horisaga turmushga chiqqan, ajrashgach, Alloh uni Payg'ambarimizga nikohlab qo'ydi (Ahzob, 37). Shu bilan asrandi o'g'ilning ayoliga uylanish man emasligi bayon qilindi. «Meni Alloh yetti osmon ustida nikohlab qo'ydi», deb faxrlanardi. Qo'li bilan ishlab sadaqa qilardi — «qo'li eng uzunlari» u edi.",dd:"20-hijriy — Payg'ambarimizdan keyin birinchi vafot etgan ayollari"},
+  {n:"Juvayriya binti Horis",l:"",y:"5 yoki 6 hijriy",d:"Bani Mustaliq qabilasi boshlig'i Horisning qizi, asir bo'lib kelgan. Payg'ambarimiz uni ozod qilib uylanganlarida, sahobalar «Rasulullohning qarindoshlarini qul qilib turmaymiz» deb 100 xonadonni ozod qilishdi. Oisha: «Qavmiga undan barakaliroq ayol ko'rmadim», degan.",dd:"50 yoki 56 hijriy"},
+  {n:"Ummu Habiba (Ramla binti Abu Sufyon)",l:"",y:"6 yoki 7 hijriy, Habashada",d:"Quraysh yetakchisi Abu Sufyonning qizi. Eri bilan Habashaga hijrat qilgan, u yerda eri nasroniy bo'lib vafot etgan. Nikohni Najoshiy Payg'ambarimiz nomidan o'qigan va mahrni o'zi to'lagan. Otasi mushrik bo'lgan paytda uyiga kelganida, Payg'ambarimizning to'shagiga o'tirgizmagan.",dd:"44-hijriy, Madina"},
+  {n:"Safiyya binti Huyay",l:"",y:"7-hijriy, Xaybardan keyin",d:"Bani Nazir boshlig'i Huyay ibn Axtabning qizi, Horun alayhissalom naslidan. Xaybarda asir bo'ldi, Payg'ambarimiz uni ozod qilib, ozodligini mahr qildilar. Uni «yahudiy qizi» deganlarga Payg'ambarimiz: «Otang Horun, amaking Muso, eringiz Muhammad — sen bilan kim faxrlana oladi?» deb aytishni o'rgatganlar.",dd:"50 yoki 52 hijriy, Baqi'"},
+  {n:"Maymuna binti Horis",l:"",y:"7-hijriy, Umratul qazodan keyin",d:"Payg'ambarimiz uylangan oxirgi ayol. Abdulloh ibn Abbos va Xolid ibn Validning xolasi. Nikoh Makka yaqinidagi Sarif degan joyda bo'lgan va u o'sha Sarifda vafot etib, o'sha yerga dafn qilingan. Oisha: «U bizning eng taqvodorimiz va qarindoshlarga eng ko'p yaxshilik qiluvchimiz edi», degan.",dd:"51-hijriy, Sarif"}
+];
+const MORIYA = {n:"Moriya Qibtiya",d:"Misr hokimi Muqavqis 7-hijriyda hadya qilib yuborgan. Payg'ambarimizning cho'rilari (ummu valad) bo'lib, 8-hijriyda o'g'illari Ibrohimni tug'di. 16-hijriyda Umar xalifaligida vafot etib, Baqi'ga dafn qilingan."};
+
+/* ---------- Farzandlari ---------- */
+const CHILDREN = [
+  {n:"Qosim",s:"o'g'il",m:"Xadicha",d:"To'ng'ich farzandlari, payg'ambarlikdan oldin tug'ilgan. Payg'ambarimiz «Abul Qosim» kunyasini shu o'g'il nomidan olganlar. Ikki yoshga yetmay (yoki yurishni o'rgangach) Makkada vafot etgan."},
+  {n:"Zaynab",s:"qiz",m:"Xadicha",d:"Qizlarining kattasi, Payg'ambarimiz 30 yoshligida tug'ilgan. Xolavachchasi Abul Os ibn Rabi'ga turmushga chiqdi. Eri Badrda asir tushganda, onasi Xadichadan qolgan marjonni fidya qilib yubordi — Payg'ambarimiz uni ko'rib yig'ladilar. Abul Os keyinroq musulmon bo'ldi. Farzandlari: Ali va Umoma. 8-hijriyda vafot etdi."},
+  {n:"Ruqayya",s:"qiz",m:"Xadicha",d:"Usmon ibn Affonga turmushga chiqdi, eri bilan Habashaga ikki marta va Madinaga hijrat qildi. O'g'li Abdulloh (ibn Usmon) yosh vafot etgan. 2-hijriyda, Badr g'alabasi xabari kelgan kunlarda vafot etdi; Usmon uni parvarish qilgani uchun Badrda qatnashmagan, lekin Payg'ambarimiz unga Badr ulushini berdilar."},
+  {n:"Ummu Kulsum",s:"qiz",m:"Xadicha",d:"Opasi Ruqayya vafotidan keyin 3-hijriyda Usmon ibn Affonga turmushga chiqdi. Shuning uchun Usmon «Zunnurayn» (ikki nur sohibi) deb ataldi. Farzandi bo'lmadi. 9-hijriyda vafot etdi."},
+  {n:"Fotima az-Zahro",s:"qiz",m:"Xadicha",d:"Eng kenja qizlari, payg'ambarlikdan biroz oldin tug'ilgan (boshqa qavl ham bor). Laqablari Zahro, Batul. «Fotima mening bir parchamdir», deganlar. Jannat ayollarining sayyidasi. 2-hijriyda Ali ibn Abu Tolibga turmushga chiqdi. Farzandlari: Hasan, Husayn, Muhsin (yosh vafot etgan), Zaynab, Ummu Kulsum. Payg'ambarimiz naslini faqat u davom ettirdi. Otasidan 6 oy keyin, 11-hijriyda vafot etdi."},
+  {n:"Abdulloh (Toyyib, Tohir)",s:"o'g'il",m:"Xadicha",d:"Payg'ambarlikdan keyin Makkada tug'ilgan, shuning uchun «Toyyib» va «Tohir» laqablari berilgan (ko'pchilik ulamolar nazdida bu ikkisi bitta o'g'ilning laqabi). Go'daklikda vafot etgan. Shunda As bin Voil Payg'ambarimizni «abtar» (dumi kesik, nasli yo'q) dedi va Kavsar surasi nozil bo'ldi: «Albatta, sizni yomon ko'ruvchining o'zi abtardir»."},
+  {n:"Ibrohim",s:"o'g'il",m:"Moriya Qibtiya",d:"8-hijriyda Madinada tug'ildi. Payg'ambarimiz otasi Ibrohim alayhissalom nomini qo'ydilar. 10-hijriyda 16–18 oylikda vafot etdi. Payg'ambarimiz ko'z yosh to'kib: «Ko'z yosh to'kadi, qalb mahzun bo'ladi, lekin Robbimiz rozi bo'ladigan so'zdan boshqani aytmaymiz. Ey Ibrohim, biz sening ayriliging bilan mahzunmiz», dedilar. Shu kuni quyosh tutildi."}
+];
+const GRAND = [
+  ["Hasan ibn Ali","3-hijriy, Ramazon. «Jannat yigitlarining sayyidi». 41-hijriyda xalifalikni Muoviyaga topshirib, ummatni urushdan saqladi — Payg'ambarimiz «Bu o'g'lim sayyid, Alloh u orqali ikki katta guruhni yarashtiradi», deb bashorat qilgan. 49/50-hijriyda vafot etdi."],
+  ["Husayn ibn Ali","4-hijriy, Sha'bon. «Hasan va Husayn jannat yigitlarining sayyidlari», «Ular dunyodagi ikki rayhonimdir». 61-hijriy, 10 Muharram (Oshuro) kuni Karbaloda shahid bo'ldi."],
+  ["Zaynab binti Ali","Fotimaning qizi. Karbaloda akasi Husayn bilan birga bo'lgan, sabri va notiqligi bilan mashhur."],
+  ["Ummu Kulsum binti Ali","Fotimaning kichik qizi. Keyinchalik Umar ibn Xattobga turmushga chiqqan."],
+  ["Muhsin ibn Ali","Fotimaning o'g'li, go'daklikda vafot etgan."],
+  ["Umoma binti Abul Os","Zaynabning qizi. Payg'ambarimiz uni ko'tarib namoz o'qiganlar. Fotima vafotidan keyin uning vasiyatiga ko'ra Ali r.a. unga uylangan."],
+  ["Ali ibn Abul Os","Zaynabning o'g'li. Makka fathida Payg'ambarimizning tuyalarida orqalarida o'tirgan; balog'atga yaqin yoshda vafot etgan."],
+  ["Abdulloh ibn Usmon","Ruqayyaning o'g'li, 6 yoshida vafot etgan."]
+];
+
+/* ---------- Amakilar va ammalar ---------- */
+const UNCLES = [
+  {n:"Horis",d:"Abdulmuttalibning to'ng'ich o'g'li, bobosiga Zamzamni qazishda yordam bergan. Payg'ambarlikdan oldin vafot etgan. O'g'illari Abu Sufyon ibn Horis va Navfal keyinchalik musulmon bo'lgan.",s:"—"},
+  {n:"Abu Tolib (Abdumanof)",d:"Payg'ambarimizning kafili va himoyachisi. Abdulloh bilan bir onadan (Fotima binti Amr). Nubuvvatning 10-yilida vafot etgan.",s:"Iymon keltirmagan (mashhur qavl)"},
+  {n:"Hamza ibn Abdulmuttalib",d:"«Asadulloh» (Allohning sheri), «Sayyidush-shuhado» (shahidlar sayyidi). Payg'ambarimiz bilan tengdosh va emikdosh. Nubuvvatning 6-yilida musulmon bo'lib, Islomga katta kuch berdi. Badrda qahramonlik ko'rsatdi. Uhudda Vahshiyning nayzasidan shahid bo'ldi; Hind uning jigarini chaynadi. Payg'ambarimiz uning jasadini ko'rib qattiq yig'ladilar.",s:"Musulmon — shahid"},
+  {n:"Abbos ibn Abdulmuttalib",d:"Payg'ambarimizdan 2–3 yosh katta. Ikkinchi Aqaba bay'atida jiyanini himoya qilish uchun qatnashgan. Badrda mushriklar safida asir tushgan. Makka fathidan oldin rasman musulmon bo'lib hijrat qilgan. Hunaynda baland ovozi bilan chekinganlarni qaytargan. Abbosiylar sulolasi uning naslidan. O'g'li — mufassir Abdulloh ibn Abbos. 32-hijriyda vafot etgan.",s:"Musulmon"},
+  {n:"Abu Lahab (Abdul'uzzo)",d:"Yuzi qizilligi uchun «Abu Lahab» (alanga otasi) laqabini olgan. Payg'ambarimizning eng ashaddiy dushmanlaridan. Xotini Ummu Jamil yo'llariga tikan sochgan. Ikki o'g'li (Utba va Utayba) Ruqayya va Ummu Kulsum bilan unashtirilgan edi, otasi ajratib yubordi. Masad surasi u va xotini haqida nozil bo'lgan. Badrdan bir hafta keyin yomon yara kasalidan o'ldi.",s:"Kofir holida o'lgan"},
+  {n:"Zubayr ibn Abdulmuttalib",d:"Abu Tolib va Abdullohning tug'ishgan akasi, shoir. Hilful fuzul tashabbuskorlaridan. Payg'ambarlikdan oldin vafot etgan.",s:"—"},
+  {n:"Muqavvim, Dirar, Qusam, Hajl (G'aydoq), Abdul Ka'ba",d:"Abdulmuttalibning boshqa o'g'illari. Ularning ko'pi Islomdan oldin vafot etgan. Abdulmuttalib o'g'illarining soni manbalarda 10 dan 12 gacha ko'rsatiladi, ayrim ismlar bir kishining laqabi ekanida ixtilof bor.",s:"—"}
+];
+const AUNTS = [
+  {n:"Safiyya binti Abdulmuttalib",d:"Hamzaning tug'ishgan singlisi, Zubayr ibn Avvomning onasi. Musulmon bo'lib hijrat qilgan. Xandaqda qal'aga yaqinlashgan yahudiy josusni o'ldirgan — Islomda dushmanni o'ldirgan birinchi ayol. Uhudda akasi Hamzaga marsiya aytgan. 20-hijriyda vafot etgan.",s:"Musulmon (ijmo')"},
+  {n:"Otika binti Abdulmuttalib",d:"Badrdan oldin Makka vodiysiga Quraysh boshiga balo kelishi haqida tush ko'rgan. Islomini qabul qilgani haqida ixtilof bor.",s:"Ixtilofli"},
+  {n:"Arvo binti Abdulmuttalib",d:"O'g'li Tulayb ibn Umayr erta musulmon bo'lgan, o'g'liga Payg'ambarimizni qo'llab-quvvatlashni buyurgan. Ayrim ulamolar uning ham musulmon bo'lganini aytgan.",s:"Ixtilofli"},
+  {n:"Umayma binti Abdulmuttalib",d:"Ummul mo'minin Zaynab binti Jahsh, Abdulloh ibn Jahsh (Uhud shahidi) va Hamna binti Jahshning onasi.",s:"—"},
+  {n:"Barra binti Abdulmuttalib",d:"Abu Salamaning (Ummu Salamaning birinchi eri) onasi.",s:"—"},
+  {n:"Ummu Hakim al-Bayzo",d:"Abdulloh bilan egizak bo'lgan, deyiladi. Usmon ibn Affonning onasi Arvo binti Kurayzning onasi — ya'ni Usmon r.a.ning buvisi.",s:"—"}
+];
+
+/* ---------- Yaqin insonlar ---------- */
+const CLOSE = [
+  ["Zayd ibn Horisa","Bolaligida qul qilib sotilgan, Xadicha Payg'ambarimizga hadya qilgan. Otasi izlab kelganda Payg'ambarimizni tanlagani uchun u zot ozod qilib, asrandi o'g'il qildilar — «Zayd ibn Muhammad» deb atala boshladi, keyin bu man qilindi (Ahzob, 5). Qur'onda nomi zikr qilingan yagona sahobiy (Ahzob, 37). Mu'tada amir bo'lib shahid bo'ldi."],
+  ["Usoma ibn Zayd","Zayd va Ummu Aymanning o'g'li, «Hibbu Rasulilloh» — Rasulullohning sevimlisi. 18 yoshida katta sahobalar ham ishtirok etgan qo'shinga amir qilingan."],
+  ["Ja'far ibn Abu Tolib","Amakivachchalari. Habasha muhojirlarining yetakchisi, Najoshiy oldidagi nutqi mashhur. Mu'tada ikki qo'li kesilib shahid bo'ldi. Payg'ambarimiz «Alloh unga jannatda ikki qanot berdi» deganlar — «Ja'fari Tayyor» (uchuvchi Ja'far)."],
+  ["Abdulloh ibn Abbos","Amakivachchalari. Payg'ambarimiz «Allohim, uni dinda faqih qil va ta'vilni o'rgat», deb duo qilganlar. «Hibrul umma» — ummatning olimi, mufassirlar imomi."],
+  ["Bilol ibn Raboh","Habashlik qul edi, Islom uchun qattiq qiynalgan, Abu Bakr sotib olib ozod qilgan. Islomning birinchi muazzini. Payg'ambarimiz uning jannatdagi qadam tovushini eshitganlarini aytganlar."],
+  ["Anas ibn Molik","10 yoshidan 10 yil Payg'ambarimizga xizmat qilgan. Payg'ambarimiz uning mol, farzand va umriga baraka so'rab duo qildilar — 100 yoshdan oshib yashadi, 2286 hadis rivoyat qildi."],
+  ["Abu Hurayra","Eng ko'p hadis rivoyat qilgan sahoba (5374 ga yaqin). Suffa ahlidan, doimo Payg'ambarimiz yonida bo'lgan."],
+  ["Muoz ibn Jabal","«Ummatimning halol-haromni eng yaxshi biluvchisi — Muoz». Yamanga qozi qilib yuborilgan."]
+];
+
+/* ---------- Ashara mubashshara ---------- */
+const SAHABA = [
+ {id:"abubakr",n:"Abu Bakr Siddiq",ar:"أبو بكر الصديق",sub:"Birinchi xalifa",
+  nasab:"Abdulloh ibn Usmon (Abu Quhofa) ibn Omir; Quraysh, Bani Taym urug'i. Nasabi Murra ibn Ka'bda Payg'ambarimiz nasabiga qo'shiladi. Onasi — Ummul Xayr Salmo.",
+  born:"Fil yilidan 2–3 yil keyin, Makkada (~573-y.). Payg'ambarimizdan qariyb 2 yosh kichik.",
+  laqab:["Siddiq — Isro va Me'rojni ikkilanmay tasdiqlagani uchun","Atiq — «Alloh uni do'zaxdan ozod qilgan»","Soniyasnayn — g'ordagi «ikkining ikkinchisi» (Tavba, 40)"],
+  islom:"Kattalardan, erkaklardan birinchi bo'lib Islomni qabul qildi. Hech ikkilanmadi. Uning da'vati bilan Usmon, Zubayr, Abdurrahmon ibn Avf, Sa'd ibn Abu Vaqqos va Talha musulmon bo'ldi.",
+  hayot:["Molini Islom yo'liga sarfladi: Bilol, Omir ibn Fuhayra va boshqa ko'plab qiynalayotgan qullarni sotib olib ozod qildi.","Hijratda Payg'ambarimizning yagona hamrohi bo'ldi; Savr g'orida 3 kun birga yashirindi.","Barcha g'azotlarda ishtirok etdi. Tabukka butun molini keltirdi va «Oilamga Alloh va Rasulini qoldirdim», dedi.","9-hijriyda hajga amir qilindi. Payg'ambarimiz kasal bo'lganda namozlarda imom bo'ldi.","Payg'ambarimiz vafot etganda ummatni sobitlikka chaqirdi va Saqifa Bani So'ida yig'inida xalifa etib saylandi."],
+  xalifa:"11–13 hijriy (632–634), 2 yil 3 oyga yaqin. Usoma qo'shinini yubordi; murtadlar, zakot bermaydiganlar va soxta payg'ambarlarga (Musaylama va b.) qarshi kurashdi — Yamoma jangi. Ko'p qorilar shahid bo'lgach, Umarning taklifi bilan Zayd ibn Sobitga Qur'onni bir joyga jamlashni topshirdi. Iroq va Shomga fath yurishlari boshlandi.",
+  fazl:["«Agar Robbimdan boshqa xalil (eng yaqin do'st) tutganimda, Abu Bakrni tutardim» (Buxoriy).","Payg'ambarimiz «Odamlarning menga eng sevimlisi kim?» degan savolga, erkaklardan — «uning otasi» (Abu Bakr), deb javob berganlar.","Qizi Oisha Payg'ambarimizning ayoli bo'lgan."],
+  oila:"Farzandlari: Abdulloh, Abdurrahmon, Muhammad, Oisha, Asmo (Zotun-nitoqayn), Ummu Kulsum (vafotidan keyin tug'ilgan).",
+  vafot:"13-hijriy, Jumodul oxir oyida, 63 yoshda Madinada isitma kasalidan vafot etdi. Payg'ambarimiz yonlariga dafn qilindi. Vafotidan oldin Umarni xalifa qilib tayinladi."},
+ {id:"umar",n:"Umar ibn Xattob",ar:"عمر بن الخطاب",sub:"Ikkinchi xalifa",
+  nasab:"Umar ibn Xattob ibn Nufayl; Quraysh, Bani Adiy urug'i. Nasabi Ka'b ibn Luayyda Payg'ambarimizga qo'shiladi. Onasi — Hantama binti Hishom.",
+  born:"Fil yilidan 13 yil keyin, Makkada (~584-y.).",
+  laqab:["Foruq — haq bilan botilni ajratuvchi","Amirul mo'minin — bu unvon bilan birinchi atalgan xalifa","Kunyasi — Abu Hafs"],
+  islom:"Nubuvvatning 6-yilida, Hamzadan 3 kun keyin. Payg'ambarimizni o'ldirish niyatida chiqqan edi, singlisi Fotima va kuyovi Said ibn Zayd musulmon bo'lganini eshitib, ularning uyiga bordi. Toha surasini o'qib, qalbi yumshadi va Dorul Arqamga borib iymon keltirdi. Payg'ambarimiz «Allohim, Islomni ikki Umarning (Umar ibn Xattob yoki Abu Jahl) seviklisi bilan aziz qil», deb duo qilgan edilar.",
+  hayot:["Uning Islomi bilan musulmonlar Ka'ba oldida ochiq namoz o'qiy boshladi.","Hijratni ochiq qildi — Ka'bani tavof qilib, «Kim onasini farzandsiz qoldirmoqchi bo'lsa, vodiy ortida meni kutsin», dedi.","Barcha g'azotlarda ishtirok etdi. Uning ko'p fikrlariga muvofiq oyatlar tushgan (Maqomi Ibrohimda namoz, hijob, Badr asirlari).","Qizi Hafsa Payg'ambarimizga turmushga chiqdi."],
+  xalifa:"13–23 hijriy (634–644), 10,5 yilga yaqin. Shom (Yarmuk), Iroq (Qodisiya), Fors (Nahovand), Misr va Quddus fath qilindi; Quddus kalitlarini o'zi kelib qabul qildi. Hijriy taqvimni joriy qildi (hijrat yilidan boshlab). Devonlar (davlat registrlari), maosh tizimi, qozilik, politsiya (asas), shaharlar (Kufa, Basra) tashkil qildi. Taroveh namozini bitta imom ortida jamladi. Kechalari xalq ahvolini o'zi aylanib ko'rardi.",
+  fazl:["«Mendan keyin payg'ambar bo'lganida, Umar bo'lardi» (Termiziy).","«Shayton Umarni bir yo'lda ko'rsa, boshqa yo'lga o'tib ketadi» (Buxoriy).","Adolati bilan tarixda tengsiz hukmdorlardan biri."],
+  oila:"Farzandlari: Abdulloh (mashhur faqih sahoba), Hafsa (Ummul mo'minin), Ubaydulloh, Osim va boshqalar.",
+  vafot:"23-hijriy, Zulhijja oyining oxirida, bomdod namozida imomlik qilayotganda majusiy g'ulom Abu Lu'lu' Feruz xanjar bilan urdi. Uch kundan keyin 63 yoshda vafot etdi. Oisha onamizdan izn so'rab, Payg'ambarimiz va Abu Bakr yonlariga dafn qilindi. Vafotidan oldin xalifani tanlash uchun 6 kishilik shuro tayinladi."},
+ {id:"usmon",n:"Usmon ibn Affon",ar:"عثمان بن عفان",sub:"Uchinchi xalifa",
+  nasab:"Usmon ibn Affon ibn Abul Os ibn Umayya; Quraysh, Bani Umayya urug'i. Abdumanofda Payg'ambarimizga qo'shiladi. Onasi Arvo binti Kurayz — onasining onasi Payg'ambarimizning ammalari Ummu Hakim al-Bayzo.",
+  born:"Fil yilidan 6 yil keyin (~576-y.), Toifda (Makka degan qavl ham bor).",
+  laqab:["Zunnurayn — Payg'ambarimizning ikki qizi Ruqayya va Ummu Kulsumga uylangani uchun","Kunyasi — Abu Abdulloh, Abu Amr"],
+  islom:"Abu Bakr Siddiq da'vati bilan erta musulmon bo'ldi. Amakisi Hakam ibn Abul Os uni qiynab, bog'lab qo'ygan, lekin dinidan qaytmagan.",
+  hayot:["Badavlat, saxiy savdogar, juda hayoli va kamtar edi.","Ruqayya bilan Habashaga hijrat qildi — «Lutdan keyin oilasi bilan Alloh yo'lida hijrat qilgan birinchi kishi».","Madinada yahudiy egasidan Ruma qudug'ini sotib olib, musulmonlarga vaqf qildi.","Masjidi Nabaviyni kengaytirishga yer sotib berdi.","Tabuk g'azoti uchun «Jayshul usra»ning katta qismini (yuzlab tuya, ming dinor) jihozladi. Payg'ambarimiz: «Bugundan keyin Usmonga qilgan ishi zarar bermaydi», dedilar.","Hudaybiyada elchi bo'lib Makkaga bordi; uning uchun Ridvon bay'ati bo'ldi va Payg'ambarimiz o'z qo'llarini «Usmonning qo'li» deb bay'at qildilar."],
+  xalifa:"24–35 hijriy (644–656), 12 yilga yaqin. Shimoliy Afrika, Kipr, Armaniston, Xuroson tomonlarga fathlar; birinchi musulmon dengiz floti. Turli o'qishlardan ixtilof chiqmasligi uchun Hafsadagi sahifalardan Qur'on mushafini ko'chirtirib, viloyatlarga yubordi — bugungi mushaflar «Usmon mushafi» rasmiga asoslanadi. Masjidi Nabaviyni kengaytirdi. Xalifaligining oxirida fitna ko'tarildi.",
+  fazl:["«Farishtalar hayo qiladigan kishidan men hayo qilmaymanmi?» (Muslim).","Qur'onni ko'p tilovat qilar, ba'zan bir rakatda xatm qilardi."],
+  oila:"Ruqayyadan o'g'li Abdulloh. Boshqa ayollaridan Amr, Abon, Said va boshqa farzandlari bo'lgan.",
+  vafot:"35-hijriy, 18 Zulhijja, juma kuni, isyonchilar uyini qamal qilib, ro'zador holda Qur'on o'qib o'tirganida qatl qildi. Qoni «Alloh sizlarga ulardan kifoya qiladi» (Baqara, 137) oyatiga tomgan. Sahobalarning himoya qilish taklifini musulmonlar qoni to'kilmasin deb rad etgan. 82 yoshlarda edi. Baqi'ga dafn qilindi."},
+ {id:"ali",n:"Ali ibn Abu Tolib",ar:"علي بن أبي طالب",sub:"To'rtinchi xalifa",
+  nasab:"Ali ibn Abu Tolib ibn Abdulmuttalib; Quraysh, Bani Hoshim. Payg'ambarimizning amakivachchalari va kuyovlari. Onasi — Fotima binti Asad.",
+  born:"Payg'ambarlikdan 10 yil oldin (~600-y.), Makkada. Ka'ba ichida tug'ilgani haqida rivoyat bor.",
+  laqab:["Abul Hasan — o'g'li Hasan nomidan","Abu Turob — Payg'ambarimiz uni tuproqda yotganida shunday chaqirganlar va u bu kunyani eng yaxshi ko'rardi","Asadulloh — Allohning sheri","Haydar"],
+  islom:"Bolalardan birinchi musulmon, 10 yoshlarda. Makkadagi ocharchilik yili Payg'ambarimiz uni o'z uylariga olib tarbiyalaganlar, shuning uchun hech qachon butga sig'inmagan.",
+  hayot:["Hijrat kechasi Payg'ambarimizning to'shagida yotib, jonini fido qildi va omonatlarni egalariga qaytarib, keyin hijrat qildi.","2-hijriyda Fotima az-Zahroga uylandi.","Badrda bir necha mushrik pahlavonni yengdi. Uhud, Xandaqda (Amr ibn Abduvudni o'ldirdi) qahramonlik ko'rsatdi.","Xaybarda Payg'ambarimiz bayroqni unga berdilar, u Qamus qal'asini fath qildi.","Tabukka ketayotib Payg'ambarimiz uni Madinada qoldirib: «Men uchun Muso oldidagi Horun kabi bo'lishga rozi emasmisan? Faqat mendan keyin payg'ambar yo'q», dedilar.","Payg'ambarimizni o'zi g'usl qildirdi. Qozilikda eng bilimdon sahobalardan edi."],
+  xalifa:"35–40 hijriy (656–661), 4 yil 9 oyga yaqin. Poytaxtni Kufaga ko'chirdi. Fitna davrida Jamal (36-h.) va Siffin (37-h.) voqealari bo'ldi; keyin Xavorijlar bilan Nahravon jangi. Adolati, zuhdi, ilmi va notiqligi bilan mashhur. Arab tili grammatikasi (nahv) asosini Abul Asvad Du'aliyga o'rgatgani rivoyat qilinadi.",
+  fazl:["«Men ilm shahriman, Ali uning eshigi» (ma'nosi mashhur rivoyat).","«Men kimning mavlosi bo'lsam, Ali ham uning mavlosi» (G'adiri Xum, Termiziy).","«Seni faqat mo'min yaxshi ko'radi, faqat munofiq yomon ko'radi» (Muslim)."],
+  oila:"Fotimadan: Hasan, Husayn, Muhsin, Zaynab, Ummu Kulsum. Boshqa ayollaridan Muhammad ibn Hanafiyya, Abbos va boshqalar.",
+  vafot:"40-hijriy, Ramazon oyida (17–19 Ramazon) Kufa masjidiga bomdod namoziga ketayotganida xorijiy Abdurrahmon ibn Muljam zaharli qilich bilan urdi. 2 kundan keyin, 63 yoshda vafot etdi. Kufada dafn qilindi (qabrining aniq joyi haqida ixtilof bor; mashhur — Najaf)."},
+ {id:"talha",n:"Talha ibn Ubaydulloh",ar:"طلحة بن عبيد الله",sub:"Uhud qahramoni",
+  nasab:"Talha ibn Ubaydulloh ibn Usmon; Quraysh, Bani Taym — Abu Bakr bilan bir urug'dan. Onasi — Sa'ba binti Hazramiy.",
+  born:"Hijratdan qariyb 28 yil oldin (~594-y.), Makkada.",
+  laqab:["Talhatul xayr — Uhudda, «Talhatul fayyoz» — Zul-Usayrada, «Talhatul jud» — Hunaynda (saxovati uchun) deb atalgan","«Tirik shahid» — «Yer yuzida yurgan shahidni ko'rmoqchi bo'lgan Talhaga qarasin»"],
+  islom:"Abu Bakr da'vati bilan Islomni ilk qabul qilgan 8 kishidan biri. Busroda bir rohibdan «Haramda payg'ambar chiqdi» degan xabarni eshitib kelgan edi. Islomi uchun Navfal ibn Xuvaylid uni Abu Bakr bilan birga bog'lab qo'ygan — shuning uchun ikkisini «Qarinayn» (bog'langan ikki kishi) deyishgan.",
+  hayot:["Badr kunida Payg'ambarimizning topshirig'i bilan Quraysh karvonini kuzatishga ketgan edi, Badr ulushi unga berildi.","Uhudda Payg'ambarimiz atrofida oz kishi qolganida o'z tanasini qalqon qildi. U zotga otilgan o'qni qo'li bilan to'sdi, barmoqlari shol bo'ldi. Tanasida 70 dan ortiq jarohat bo'lgan. Abu Bakr «Uhud kuni — butunlay Talhaning kuni edi», derdi.","Payg'ambarimiz «Talha (jannatni) vojib qildi», dedilar.","Juda saxiy edi — bir kunda 700 000 dirham tarqatgan rivoyati bor.","Umar tayinlagan 6 kishilik shuroda bo'lgan."],
+  fazl:["Ahzob surasining 23-oyati («Mo'minlardan Allohga bergan ahdiga sodiq bo'lgan erkaklar bor...») u kabi sahobalar haqida ekani rivoyat qilinadi."],
+  oila:"Farzandlari: Muhammad (Sajjod — ko'p sajda qiluvchi), Imron, Yahyo, Ummu Kulsum va boshqalar.",
+  vafot:"36-hijriy, Jamal voqeasida Basra yonida o'q tegib shahid bo'ldi, 64 yoshlarda. Basrada dafn qilindi. Ali r.a. uning jasadi yonida qattiq qayg'urgan."},
+ {id:"zubayr",n:"Zubayr ibn Avvom",ar:"الزبير بن العوام",sub:"Rasulullohning havoriysi",
+  nasab:"Zubayr ibn Avvom ibn Xuvaylid; Quraysh, Bani Asad urug'i. Onasi — Payg'ambarimizning ammalari Safiyya binti Abdulmuttalib. Xadicha onamiz uning ammasi. Ya'ni u Payg'ambarimizning ammavachchasi.",
+  born:"Hijratdan ~28 yil oldin (~594-y.), Makkada.",
+  laqab:["Havoriy — «Har bir payg'ambarning havoriysi bor, mening havoriyim — Zubayr» (Buxoriy)","Kunyasi — Abu Abdulloh"],
+  islom:"Abu Bakr da'vati bilan 8–16 yoshlar oralig'ida (turli rivoyatlar) musulmon bo'ldi. Amakisi uni bo'yraga o'rab tutun bilan qiynagan, lekin u «hech qachon kufrga qaytmayman», degan.",
+  hayot:["Payg'ambarimiz o'ldirildi degan mish-mishni eshitib, qilich yalang'ochlab ko'chaga chiqqan — Islomda Alloh yo'lida qilich ko'targan birinchi kishi.","Habashaga va Madinaga hijrat qildi.","Badrda sariq salla o'ragan, farishtalar ham sariq salla bilan tushgani rivoyat qilinadi. Barcha g'azotlarda qatnashdi.","Xandaqda dushman xabarini olib kelishga ko'ngilli bo'lgani uchun «havoriy» laqabini oldi. Payg'ambarimiz unga «Ota-onam senga fido bo'lsin», dedilar.","Yarmuk va Misr fathida qatnashdi.","Umarning 6 kishilik shurosida bo'lgan."],
+  fazl:["Badanida jarohat izi bo'lmagan joy qolmagan edi.","Ming qulga ega bo'lgan, ularning daromadini sadaqa qilgan."],
+  oila:"Ayoli Asmo binti Abu Bakr (Zotun-nitoqayn). Farzandlari: Abdulloh ibn Zubayr (hijratdan keyin muhojirlarda tug'ilgan birinchi bola), Urva ibn Zubayr (mashhur tobe'in faqih), Mus'ab va boshqalar.",
+  vafot:"36-hijriy, Jamal voqeasida Ali r.a. unga Payg'ambarimizning bir so'zini eslatgach, jangdan chiqib ketdi. Vodiy-as-Sibo'da namoz o'qiyotganida Amr ibn Jurmuz uni xiyonat bilan o'ldirdi. 64–67 yoshlarda edi. Ali r.a. «Safiyya o'g'lining qotiliga do'zax xushxabarini beringlar», dedi."},
+ {id:"abdurrahmon",n:"Abdurrahmon ibn Avf",ar:"عبد الرحمن بن عوف",sub:"Saxiy savdogar",
+  nasab:"Abdurrahmon ibn Avf ibn Abdu Avf; Quraysh, Bani Zuhra urug'i (Payg'ambarimiz onalarining urug'i). Onasi — Shifo binti Avf.",
+  born:"Fil yilidan 10 yil keyin (~580-y.), Makkada.",
+  laqab:["Jaholiyatdagi ismi Abdu Amr (yoki Abdul Ka'ba) edi, Payg'ambarimiz «Abdurrahmon» deb o'zgartirdilar","Kunyasi — Abu Muhammad"],
+  islom:"Abu Bakr da'vati bilan, Dorul Arqamga kirishdan oldin, ilk 8 musulmondan biri bo'lib qabul qildi.",
+  hayot:["Ikki marta Habashaga va Madinaga hijrat qildi.","Madinada ansoriy Sa'd ibn Robi' bilan birodar qilindi. Sa'd molining yarmini va ikki ayolidan birini taklif qildi. Abdurrahmon: «Alloh molingga va oilangga baraka bersin. Menga bozorni ko'rsat», dedi va savdo orqali katta boylik orttirdi.","Badr, Uhud va barcha g'azotlarda qatnashdi; Uhudda 20 dan ortiq jarohat oldi, oyog'i oqsoq bo'lib qoldi, tishlari sindi.","Tabuk safarida Payg'ambarimiz bomdodga kechikkanlarida u imomlik qildi va Payg'ambarimiz uning ortida bir rakat o'qidilar.","Bir marta 700 tuyalik butun karvonini yuki bilan Alloh yo'lida sadaqa qildi. Ummahotul mo'mininga bog' vasiyat qilgan.","Umar vafotidan keyin shuroda o'zi nomzodlikdan voz kechib, odamlar fikrini so'rab Usmonni xalifa qilib saylashni tashkil qildi."],
+  fazl:["Payg'ambarimiz «Abdurrahmon — osmon ahlining ham, yer ahlining ham ishonchlisi», deganlar.","Boy bo'lsa ham, xizmatkorlari orasida ajralib turmasdi."],
+  oila:"Ko'p farzandli edi: Muhammad, Ibrohim, Humayd, Abu Salama (mashhur faqih tobe'in) va boshqalar.",
+  vafot:"32-hijriy, Madinada 72–75 yoshlarda vafot etdi. Janozasini Usmon r.a. (yoki Zubayr) o'qidi, Baqi'ga dafn qilindi. Ali r.a.: «Bor, ey Ibn Avf, dunyoning tiniqligini topding, loyqasini qoldirding», dedi."},
+ {id:"sad",n:"Sa'd ibn Abu Vaqqos",ar:"سعد بن أبي وقاص",sub:"Islomning birinchi kamonchisi",
+  nasab:"Sa'd ibn Molik (Abu Vaqqos) ibn Uhayb; Quraysh, Bani Zuhra — Payg'ambarimiz onalari Omina urug'idan. Shuning uchun u zot «Bu mening tog'am, kim menga tog'asini ko'rsata oladi!» deganlar.",
+  born:"Hijratdan ~23 yil oldin (~600-y.), Makkada.",
+  laqab:["Kunyasi — Abu Ishoq","«Duosi mustajob» — Payg'ambarimiz «Allohim, Sa'd duo qilsa, ijobat qil», deb duo qilganlar","Fotihi Iroq — Iroq va Fors fotihi"],
+  islom:"17 yoshida Abu Bakr da'vati bilan, birinchi 7 kishidan biri bo'lib. Onasi Hamna u dinidan qaytmaguncha ovqat yemaslikka qasam ichdi. Sa'd: «Onajon, yuzta joning bo'lib, birin-ketin chiqsa ham, dinimni tark etmayman», dedi. Shu haqda Ankabut, 8 va Luqmon, 15 oyatlari tushgani rivoyat qilinadi.",
+  hayot:["Islomda Alloh yo'lida birinchi bo'lib o'q otgan va birinchi bo'lib qon to'kkan kishi.","Uhudda Payg'ambarimiz unga o'q uzatib, «Ot, ota-onam senga fido bo'lsin!» dedilar. Ali r.a.: «Payg'ambarimiz ota-onasini Sa'ddan boshqa hech kimga fido demaganlar», degan (boshqa rivoyatda Zubayr ham).","Barcha g'azotlarda qatnashdi.","Umar davrida 15-hijriyda Qodisiya jangida bosh qo'mondon bo'lib, Fors imperiyasini yengdi, poytaxt Madoyinni fath qildi va Kufa shahriga asos soldi. Kufa hokimi bo'ldi.","Umarning shurosida bo'lgan. Ali va Muoviya o'rtasidagi fitnalarda hech tomonga qo'shilmay, Aqiqda uzlatga chekindi."],
+  fazl:["Payg'ambarimiz u uchun «Allohim, uning o'qini to'g'ri, duosini ijobat qil», deb duo qilganlar.","Kufaliklardan biri unga tuhmat qilganda, uning duosi ijobat bo'lgani mashhur."],
+  oila:"Farzandlari ko'p: Umar, Muhammad, Omir, Mus'ab, Oisha va boshqalar.",
+  vafot:"55-hijriy (yoki 54–58), Madina yaqinidagi Aqiqda 80 dan oshgan yoshda vafot etdi. Badr kunidagi jubbasiga kafanlashni vasiyat qildi. Baqi'ga dafn qilindi. Ashara mubashsharadan eng oxirgi vafot etgani — u."},
+ {id:"said",n:"Said ibn Zayd",ar:"سعيد بن زيد",sub:"Hanif o'g'li",
+  nasab:"Said ibn Zayd ibn Amr ibn Nufayl; Quraysh, Bani Adiy — Umar ibn Xattobning amakivachchasi. Ayoli Fotima binti Xattob — Umarning singlisi. Umar ham Saidning singlisi Otikaga uylangan.",
+  born:"Hijratdan ~22 yil oldin (~600-y.), Makkada.",
+  laqab:["Kunyasi — Abul A'var"],
+  islom:"Ayoli Fotima bilan birga juda erta, Dorul Arqamdan oldin musulmon bo'ldi. Umar ularning uyiga kirib, Toha surasini eshitgan va Islomni qabul qilgan. Ya'ni Umarning Islomiga sabab bo'lgan uy — Saidning uyi.",
+  hayot:["Otasi Zayd ibn Amr — jaholiyatda butlarga sig'inmagan, butlarga so'yilgan go'shtni yemagan, Ibrohim dinini izlagan hanif edi. Payg'ambarlikdan oldin vafot etgan. Payg'ambarimiz u haqda «qiyomatda yolg'iz bir ummat bo'lib tiriladi», deganlar.","Badr oldidan Talha bilan birga Quraysh karvonini kuzatishga yuborilgani uchun Badrda qatnasha olmadi, lekin ulushi va savobi berildi.","Uhud va undan keyingi barcha g'azotlarda qatnashdi.","Yarmuk jangida, Damashq fathida qatnashdi; Damashqqa hokim etib tayinlangan.","Duosi mustajob edi: Arvo ismli ayol yerini tortib olganini da'vo qilganda, «Allohim, agar yolg'onchi bo'lsa, ko'zini ko'r qil va o'z yerida o'ldir», dedi — ayol ko'r bo'lib, o'z yeridagi quduqqa tushib o'ldi (Muslim)."],
+  fazl:["Ashara mubashshara hadisini rivoyat qilganlardan biri — o'zi ham shu o'ntalikda.","Hiro tog'i titraganda Payg'ambarimiz «Tinch tur, ustingda payg'ambar, siddiq va shahidlar bor», deganlar — o'sha yerda u ham bor edi."],
+  oila:"Farzandlari: Abdurrahmon, Zayd va boshqalar.",
+  vafot:"51-hijriy (50–52), Aqiqda 70 dan ortiq yoshda vafot etdi, Madinaga olib kelinib dafn qilindi. G'uslini Sa'd ibn Abu Vaqqos bergan."},
+ {id:"abuubayda",n:"Abu Ubayda ibn Jarroh",ar:"أبو عبيدة بن الجراح",sub:"Ummatning amini",
+  nasab:"Omir ibn Abdulloh ibn Jarroh; Quraysh, Bani Horis ibn Fihr. Nasabi Fihrda Payg'ambarimizga qo'shiladi.",
+  born:"Hijratdan ~40 yil oldin (~583-y.), Makkada.",
+  laqab:["Aminul umma — «Har bir ummatning amini bor, bu ummatning amini — Abu Ubayda ibn Jarroh» (Buxoriy)","Ismi Omir, lekin kunyasi bilan mashhur"],
+  islom:"Abu Bakr da'vati bilan, Usmon ibn Maz'un va boshqalar bilan birga, Dorul Arqamdan oldin musulmon bo'ldi.",
+  hayot:["Habashaga ikkinchi hijratda va Madinaga hijrat qildi.","Badrda mushrik otasi Abdulloh unga qayta-qayta hujum qildi, u qochib yurdi, oxiri majbur bo'lib uni o'ldirdi. Mujodala surasining 22-oyati shu haqda ekani rivoyat qilinadi.","Uhudda Payg'ambarimiz yuzlariga botib qolgan dubulg'a halqalarini tishlari bilan sug'urib oldi, ikki old tishi tushdi — «tishsiz bo'lsa ham eng chiroyli kishi» deyilardi.","Najron ahliga «haqiqiy amin»ni yuboring deyilganida, Payg'ambarimiz uni yubordilar.","Saqifada Abu Bakr uni Umar bilan xalifalikka nomzod qilib ko'rsatgan, lekin u Abu Bakrga bay'at qildi.","Umar davrida Shomdagi barcha qo'shinlarning bosh qo'mondoni bo'ldi: Damashq, Hims, Yarmuk, Quddus fathlarida rahbarlik qildi.","Umar Shomga kelganida uning uyida faqat qilich, qalqon va egar ko'rib yig'lagan: «Dunyo hammamizni o'zgartirdi, seni emas, ey Abu Ubayda»."],
+  fazl:["Umar: «Agar Abu Ubayda tirik bo'lganida, uni xalifa qilib tayinlardim», degan.","Zuhd, kamtarlik va amonatdorlik timsoli."],
+  oila:"Farzandlari yosh vafot etgan, nasli davom etmagan.",
+  vafot:"18-hijriy, Shomdagi Amvos vabosi paytida. Umar uni olib ketish uchun xat yozdi, lekin u askarlarini tashlab ketmadi. 58 yoshda shahid (vabodan o'lgan — shahid hukmida) bo'ldi. Urdun vodiysida (G'or al-Urdun) dafn qilingan."}
+];
+
+/* ---------- Savollar (to'g'ri javob doim birinchi; aralashtiriladi) ---------- */
+const QS = [
+ // SIYRAT
+ ["s","Payg'ambarimiz ﷺ qaysi yili tug'ilganlar?",["Fil yili (milodiy 571)","610-yil","622-yil","595-yil"],"Abraha fillar bilan Ka'baga hujum qilgan yili tug'ilganlar, shuning uchun «Fil yili» deyiladi."],
+ ["s","Payg'ambarimiz ﷺ qaysi oyda tug'ilganlar?",["Rabiul avval","Ramazon","Rajab","Muharram"],"Mashhur qavlga ko'ra 12 Rabiul avvalda."],
+ ["s","Payg'ambarimiz ﷺ haftaning qaysi kunida tug'ilganlar?",["Dushanba","Juma","Payshanba","Shanba"],"Muslim rivoyatida dushanba ro'zasi haqida so'ralganda: «U kuni tug'ilganman va u kuni menga vahiy tushgan», deganlar."],
+ ["s","Otalari Abdulloh qachon vafot etgan?",["Payg'ambarimiz tug'ilishlaridan oldin","Ular 6 yoshligida","Ular 8 yoshligida","Ular 12 yoshligida"],"Abdulloh Shomdan qaytishda Madinada 25 yoshida vafot etgan, Payg'ambarimiz yetim tug'ilganlar."],
+ ["s","Onalari Omina qachon va qayerda vafot etgan?",["6 yoshligida, Abvo'da","8 yoshligida, Makkada","4 yoshligida, Toifda","12 yoshligida, Madinada"],"Madinadan qaytishda Abvo degan joyda vafot etgan."],
+ ["s","Payg'ambarimizni sahroda emizib tarbiyalagan enaga kim?",["Halima Sa'diya","Ummu Ayman","Fotima binti Asad","Savda binti Zam'a"],"Bani Sa'd qabilasidan Halima Sa'diya."],
+ ["s","Bobolari Abdulmuttalib vafotidan keyin kim kafil bo'ldi?",["Abu Tolib","Hamza","Abbos","Abu Lahab"],"8 yoshdan boshlab amakilari Abu Tolib kafil bo'lgan."],
+ ["s","12 yoshda Shom safarida payg'ambarlik alomatlarini tanigan rohib kim?",["Bahiro","Varaqa ibn Navfal","Addos","Najoshiy"],"Busroda Bahiro rohib tanib, Abu Tolibga ehtiyot bo'lishni aytgan."],
+ ["s","Xadicha onamizga uylanganlarida Payg'ambarimiz necha yoshda edilar?",["25","30","40","20"],"25 yoshda. Xadicha esa mashhur qavlga ko'ra 40 yoshda edi."],
+ ["s","Ka'ba qayta qurilganda Hajarul asvad muammosi qanday hal qilindi?",["Tosh ridoga qo'yilib, barcha qabila boshliqlari ko'tardi","Qur'a tashlandi","Eng keksa kishi qo'ydi","Tosh qo'yilmay qoldi"],"35 yoshlarida Payg'ambarimiz shu donishmandona yechimni topib, toshni o'z qo'llari bilan joyiga qo'ydilar."],
+ ["s","Birinchi vahiy qayerda nozil bo'ldi?",["Hiro g'orida","Savr g'orida","Ka'ba ichida","Safo tepaligida"],"Nur tog'idagi Hiro g'orida, Ramazon oyida."],
+ ["s","Birinchi nozil bo'lgan oyatlar qaysi?",["Alaq surasi 1–5 oyatlar","Fotiha surasi","Muddassir surasi","Ixlos surasi"],"«Iqro' bismi Robbikallaziy xalaq...»"],
+ ["s","Payg'ambarimizga necha yoshda payg'ambarlik berildi?",["40","25","35","53"],"40 yoshda, milodiy 610-yilda."],
+ ["s","Birinchi vahiydan keyin Xadicha onamiz Payg'ambarimizni kimning huzuriga olib bordi?",["Varaqa ibn Navfal","Abu Bakr","Bahiro","Abu Tolib"],"Amakivachchasi, Tavrot va Injilni bilgan Varaqa ibn Navfal: «Bu Musoga kelgan Nomusdir», dedi."],
+ ["s","Islomdagi birinchi shahida kim?",["Sumayya binti Xayyot","Xadicha","Ummu Ayman","Safiyya"],"Ammor ibn Yosirning onasi, Abu Jahl tomonidan o'ldirilgan."],
+ ["s","Habashaga birinchi hijrat qaysi yili bo'lgan?",["Nubuvvatning 5-yilida","Nubuvvatning 1-yilida","Nubuvvatning 10-yilida","Hijratdan keyin"],"Nubuvvatning 5-yili, Rajab oyida."],
+ ["s","Habasha podshohi kim edi?",["Najoshiy (As'hama)","Hiraql","Kisro","Muqavqis"],"Adolatli podsho Najoshiy musulmonlarni himoya qilgan va keyin o'zi ham musulmon bo'lgan."],
+ ["s","Shi'bi Abu Tolib qamali qancha davom etdi?",["3 yil","1 yil","6 oy","5 yil"],"Nubuvvatning 7-yilidan 10-yiligacha, uch yil."],
+ ["s","«Qayg'u yili» (Ommul huzn) deyilishiga sabab nima?",["Abu Tolib va Xadicha onamizning vafoti","Uhud mag'lubiyati","Toifdagi qiynoqlar","Qamal boshlangani"],"Nubuvvatning 10-yilida ikki eng katta tayanch vafot etdi."],
+ ["s","Toif safarida Payg'ambarimiz bilan kim birga bo'lgan?",["Zayd ibn Horisa","Abu Bakr","Ali","Bilol"],"Zayd ibn Horisa Payg'ambarimizni toshlardan himoya qilib, boshidan yaralangan."],
+ ["s","Isro va Me'roj kechasi nima farz qilindi?",["Besh vaqt namoz","Ramazon ro'zasi","Zakot","Haj"],"Avval 50 vaqt, keyin Muso a.s. maslahati bilan qayta-qayta so'rab, 5 vaqtga tushirildi, savobi esa 50 ligicha qoldi."],
+ ["s","Ikkinchi Aqaba bay'atida nechta kishi qatnashgan?",["73 erkak va 2 ayol","12 kishi","6 kishi","313 kishi"],"Bu bay'at hijratga yo'l ochdi."],
+ ["s","Madinaga Qur'on o'rgatish uchun yuborilgan birinchi elchi kim?",["Mus'ab ibn Umayr","Bilol ibn Raboh","Ali ibn Abu Tolib","Muoz ibn Jabal"],"Birinchi Aqaba bay'atidan keyin yuborilgan."],
+ ["s","Hijratda Payg'ambarimiz qaysi g'orda yashirindilar?",["Savr g'ori, 3 kecha","Hiro g'ori, 3 kecha","Savr g'ori, 10 kecha","Uhud g'ori, 1 kecha"],"Makka janubidagi Savr tog'ida Abu Bakr bilan 3 kecha."],
+ ["s","Hijrat kechasi Payg'ambarimizning to'shagida kim yotdi?",["Ali ibn Abu Tolib","Abu Bakr","Zayd ibn Horisa","Umar"],"Ali r.a. jonini fido qilib yotdi va keyin omonatlarni egalariga qaytardi."],
+ ["s","Islomdagi birinchi qurilgan masjid qaysi?",["Quba masjidi","Masjidi Nabaviy","Masjidul Aqso","Masjidi Qiblatayn"],"Hijrat paytida Qubada qurilgan (Tavba, 108 — «taqvo ustiga qurilgan masjid»)."],
+ ["s","Madinaga kelganlarida Payg'ambarimiz kimning uyiga tushdilar?",["Abu Ayyub Ansoriy","Sa'd ibn Muoz","Abdulloh ibn Ubay","Ubay ibn Ka'b"],"Tuyalari Qasvo shu uy yoniga cho'kdi."],
+ ["s","Qibla qaysi yili Baytul Maqdisdan Ka'baga o'zgardi?",["2-hijriy","1-hijriy","5-hijriy","8-hijriy"],"Hijratdan 16–17 oy o'tib, 2-hijriyda (Baqara, 144)."],
+ ["s","Badr g'azoti qachon bo'lgan?",["2-hijriy, 17 Ramazon","3-hijriy, Shavvol","5-hijriy, Shavvol","8-hijriy, Ramazon"],"«Yavmul furqon» — haq va botil ajralgan kun."],
+ ["s","Badrda musulmonlar soni taxminan qancha edi?",["313","700","1400","3000"],"313–317 kishi, 1000 ga yaqin mushrikka qarshi."],
+ ["s","Uhud jangida shahid bo'lgan Payg'ambarimizning amakilari kim?",["Hamza","Abbos","Abu Tolib","Horis"],"Vahshiyning nayzasidan shahid bo'lgan, «Sayyidush-shuhado»."],
+ ["s","Uhudda musulmonlar zarba yeyishiga asosiy sabab nima bo'ldi?",["Kamonchilar tepalikdagi joyini tashlab ketdi","Qo'shin juda kam edi","Yomg'ir yog'di","Ittifoqchilar xiyonat qildi"],"50 kamonchining ko'pi g'animat yig'ish uchun tushib ketgach, Xolid ibn Valid orqadan hujum qildi."],
+ ["s","Xandaq qazish maslahatini kim bergan?",["Salmon Forsiy","Abu Bakr","Umar","Hubob ibn Munzir"],"Forsliklar urush usuli edi."],
+ ["s","Hudaybiya sulhi qaysi yili tuzilgan?",["6-hijriy","4-hijriy","7-hijriy","8-hijriy"],"Alloh uni Fath surasida «aniq fath» deb atadi."],
+ ["s","Hudaybiyada daraxt ostida qilingan bay'at nima deb ataladi?",["Ridvon bay'ati","Aqaba bay'ati","Shajara bay'ati emas, Hiro bay'ati","Vido bay'ati"],"Usmon o'ldirildi degan xabardan keyin bo'lgan (Fath, 18)."],
+ ["s","Xaybar fathida bayroq kimga berildi?",["Ali ibn Abu Tolib","Umar","Abu Bakr","Xolid ibn Valid"],"«Ertaga bayroqni Alloh va Rasulini sevadigan, Alloh va Rasuli ham uni sevadigan kishiga beraman»."],
+ ["s","Mu'ta jangida ketma-ket shahid bo'lgan uch amir kimlar?",["Zayd ibn Horisa, Ja'far ibn Abu Tolib, Abdulloh ibn Ravoha","Hamza, Mus'ab, Abdulloh ibn Jahsh","Ali, Zubayr, Talha","Xolid, Amr, Abu Ubayda"],"Keyin bayroqni Xolid ibn Valid oldi."],
+ ["s","Xolid ibn Validga qanday laqab berilgan?",["Sayfulloh (Allohning qilichi)","Asadulloh","Foruq","Aminul umma"],"Mu'tada qo'shinni qutqargani uchun Payg'ambarimiz shu laqabni berganlar."],
+ ["s","Makka fathi qaysi yili bo'lgan?",["8-hijriy","6-hijriy","9-hijriy","10-hijriy"],"8-hijriy, 20 Ramazon."],
+ ["s","Makka fathida qo'shin soni qancha edi?",["10 000","3 000","1 400","30 000"],"10 ming kishilik qo'shin deyarli qon to'kmay Makkaga kirdi."],
+ ["s","Makka fathida Ka'ba ichida va atrofida nechta but bor edi?",["360","100","40","1000"],"Payg'ambarimiz ularni «Haq keldi, botil yo'qoldi» deb sindirdilar."],
+ ["s","Tabuk g'azoti qaysi yili bo'lgan?",["9-hijriy","8-hijriy","7-hijriy","10-hijriy"],"«Jayshul usra» — qiyinchilik qo'shini, 30 ming kishi."],
+ ["s","Vidolashuv haji qaysi yili bo'lgan?",["10-hijriy","9-hijriy","8-hijriy","11-hijriy"],"Hijratdan keyingi yagona haj."],
+ ["s","«Bugun sizlarga diningizni mukammal qildim» oyati qachon nozil bo'lgan?",["Vidolashuv hajida, Arafa kuni","Makka fathida","Badr kunida","Hijrat kuni"],"Moida surasi, 3-oyat."],
+ ["s","Payg'ambarimiz necha yoshda vafot etganlar?",["63","60","65","70"],"11-hijriyda, 63 yoshda."],
+ ["s","Payg'ambarimiz qayerga dafn qilinganlar?",["Oisha onamiz hujrasiga","Baqi' qabristoniga","Uhud yoniga","Quba masjidiga"],"Hozir Masjidi Nabaviy ichida, «Ravzai mutahhara»."],
+ ["s","Payg'ambarimiz kasal bo'lganlarida namozlarga kimni imom qildilar?",["Abu Bakr","Umar","Ali","Usmon"],"Bu uning xalifaligiga ishora deb tushunilgan."],
+ ["s","Payg'ambarimiz Makkada va Madinada qancha yil yashadilar (payg'ambarlikdan keyin)?",["Makkada 13, Madinada 10 yil","Makkada 10, Madinada 13 yil","Makkada 15, Madinada 8 yil","Ikkalasida 11,5 yildan"],"Jami 23 yil payg'ambarlik qilganlar."],
+ // OILA
+ ["o","Payg'ambarimizning nechta o'g'illari bo'lgan?",["3 ta","2 ta","4 ta","1 ta"],"Qosim, Abdulloh (Toyyib, Tohir) va Ibrohim. Hammasi go'daklikda vafot etgan."],
+ ["o","Payg'ambarimizning nechta qizlari bo'lgan?",["4 ta","3 ta","2 ta","5 ta"],"Zaynab, Ruqayya, Ummu Kulsum, Fotima."],
+ ["o","Ibrohimning onasi kim?",["Moriya Qibtiya","Xadicha","Oisha","Safiyya"],"Muqavqis hadya qilgan Moriya."],
+ ["o","«Abul Qosim» kunyasi kimning nomidan olingan?",["To'ng'ich o'g'illari Qosimdan","Bobolari Qusaydan","Ibrohimdan","Qosim ismli sahobadan"],"Arablar odatda to'ng'ich farzand nomi bilan kunya olishgan."],
+ ["o","Payg'ambarimizning eng katta qizlari kim?",["Zaynab","Fotima","Ruqayya","Ummu Kulsum"],"Zaynab Payg'ambarimiz 30 yoshligida tug'ilgan."],
+ ["o","Usmon ibn Affon nega «Zunnurayn» deyiladi?",["Payg'ambarimizning ikki qizi Ruqayya va Ummu Kulsumga uylangani uchun","Ikki marta hijrat qilgani uchun","Ikki mushaf yozgani uchun","Ikki qibla tomon namoz o'qigani uchun"],"«Ikki nur sohibi»."],
+ ["o","Payg'ambarimiz nasli kim orqali davom etgan?",["Fotima az-Zahro","Zaynab","Ruqayya","Ibrohim"],"Hasan va Husayn orqali."],
+ ["o","Fotima onamiz Payg'ambarimizdan keyin qancha vaqt yashadi?",["Taxminan 6 oy","3 yil","1 hafta","10 yil"],"Ahli baytdan birinchi bo'lib Payg'ambarimizga qo'shildi."],
+ ["o","Hasan va Husayn haqida Payg'ambarimiz nima deganlar?",["«Jannat yigitlarining sayyidlari»","«Ummatning aminlari»","«Allohning qilichlari»","«Islomning ikki qanoti»"],"Termiziy rivoyati."],
+ ["o","Abdulloh (Toyyib) vafot etganda mushrik uni «abtar» deganida qaysi sura nozil bo'ldi?",["Kavsar","Ixlos","Masad","Kofirun"],"«Albatta, sizni yomon ko'ruvchining o'zi abtardir»."],
+ ["o","Payg'ambarimiz uylangan oxirgi ayol kim?",["Maymuna binti Horis","Safiyya","Ummu Habiba","Juvayriya"],"7-hijriy, Umratul qazodan keyin Sarifda."],
+ ["o","«Ummul masokin» (miskinlar onasi) kim?",["Zaynab binti Xuzayma","Zaynab binti Jahsh","Savda","Hafsa"],"Saxovati uchun shunday atalgan."],
+ ["o","Xadicha vafotidan keyin uylangan birinchi ayollari kim?",["Savda binti Zam'a","Oisha","Hafsa","Ummu Salama"],"Nubuvvatning 10-yilida Makkada."],
+ ["o","Nikohi Qur'onda zikr qilingan (Ahzob, 37) Ummul mo'minin kim?",["Zaynab binti Jahsh","Oisha","Safiyya","Ummu Habiba"],"«Uni senga nikohlab qo'ydik»."],
+ ["o","Ummu Habibaning otasi kim?",["Abu Sufyon","Abu Bakr","Umar","Huyay ibn Axtab"],"Uning ismi Ramla binti Abu Sufyon."],
+ ["o","Horun alayhissalom naslidan bo'lgan Ummul mo'minin kim?",["Safiyya binti Huyay","Juvayriya","Maymuna","Ummu Salama"],"Bani Nazir boshlig'i Huyayning qizi."],
+ ["o","Qaysi Ummul mo'mininning nikohi tufayli qavmidan 100 xonadon ozod qilindi?",["Juvayriya binti Horis","Safiyya","Zaynab binti Xuzayma","Maymuna"],"Bani Mustaliq asirlari ozod qilindi."],
+ ["o","Abu Bakr davrida jamlangan Qur'on sahifalari qaysi onamizda saqlangan?",["Hafsa binti Umar","Oisha","Ummu Salama","Savda"],"Usmon mushaflarni shundan ko'chirtirgan."],
+ ["o","Payg'ambarimizning nechta ayollari bo'lgan (Ummahotul mo'minin)?",["11 ta","9 ta","4 ta","13 ta"],"11 ta; vafot etganlarida 9 tasi hayot edi (Xadicha va Zaynab binti Xuzayma oldinroq vafot etgan)."],
+ ["o","Qur'onda nomi zikr qilingan yagona sahobiy kim?",["Zayd ibn Horisa","Abu Bakr","Ali","Bilol"],"Ahzob surasi, 37-oyat."],
+ ["o","«Onamdan keyingi onam» deb Payg'ambarimiz kimni aytganlar?",["Ummu Ayman","Halima Sa'diya","Xadicha","Safiyya binti Abdulmuttalib"],"Otasidan meros qolgan enaga, Usomaning onasi."],
+ ["o","Payg'ambarimizning amakilaridan qaysilari Islomni qabul qilgan?",["Hamza va Abbos","Abu Tolib va Abu Lahab","Horis va Zubayr","Hamza va Abu Tolib"],"Mashhur qavlga ko'ra faqat shu ikkisi."],
+ ["o","Masad surasi kim haqida nozil bo'lgan?",["Abu Lahab va xotini","Abu Jahl","Valid ibn Mug'ira","Umayya ibn Xalaf"],"«Abu Lahabning ikki qo'li qurisin...»"],
+ ["o","Abu Lahabning asl ismi nima?",["Abdul'uzzo","Abdumanof","Amr","Shayba"],"Yuzi qizilligi uchun «Abu Lahab» deyilgan."],
+ ["o","Ammalardan Islomni qabul qilgani ijmo' bilan sobit bo'lgani kim?",["Safiyya binti Abdulmuttalib","Otika","Arvo","Umayma"],"Zubayr ibn Avvomning onasi."],
+ ["o","Abbosiylar sulolasi kimning naslidan?",["Abbos ibn Abdulmuttalib","Abu Tolib","Hamza","Abu Bakr"],"Payg'ambarimizning amakilari Abbos."],
+ ["o","Fotima va Ali nikohi qaysi yili bo'lgan?",["2-hijriy","5-hijriy","Makkada, hijratdan oldin","8-hijriy"],"Badr g'azoti atrofida."],
+ // NASAB
+ ["n","Payg'ambarimiz qaysi qabila va urug'dan?",["Quraysh, Bani Hoshim","Quraysh, Bani Umayya","Xazraj, Bani Najjor","Saqif"],"Hoshim ibn Abdumanofga nisbatan."],
+ ["n","Bobolari Abdulmuttalibning asl ismi nima?",["Shayba","Amr","Zayd","Mug'ira"],"Amakisi Muttalib uni Makkaga olib kelganda odamlar «Muttalibning quli» (Abdulmuttalib) deyishgan."],
+ ["n","Hoshimning asl ismi nima?",["Amr","Shayba","Zayd","Abdumanof"],"Hojilarga non to'g'rab (hashm) sho'rva bergani uchun «Hoshim» deyilgan."],
+ ["n","Payg'ambarimiz ota va ona nasabi qaysi bobolarda qo'shiladi?",["Kilob","Hoshim","Adnon","Fihr"],"Omina binti Vahb ibn Abdumanof ibn Zuhra ibn Kilob."],
+ ["n","Quraysh qabilasi kimning laqabidan nom olgan?",["Fihr ibn Molik","Qusay","Kinona","Adnon"],"Fihrning laqabi Quraysh bo'lgan (ba'zi qavlda Nazr ibn Kinona)."],
+ ["n","Payg'ambarimiz nasabi qaysi payg'ambar naslidan?",["Ismoil alayhissalom","Is'hoq alayhissalom","Muso alayhissalom","Yusuf alayhissalom"],"Adnon orqali Ismoil ibn Ibrohim alayhimassalomga boradi."],
+ ["n","Nasab ijmo' bilan sahih bo'lgan oxirgi bobo kim?",["Adnon","Ismoil","Qusay","Ma'add"],"Adnondan yuqorisi haqida ixtilof bor."],
+ ["n","Zamzam qudug'ini qayta qazib topgan kim?",["Abdulmuttalib","Hoshim","Qusay","Abu Tolib"],"Tushida ko'rsatilgan joydan qazib topgan."],
+ ["n","Abdullohning o'rniga nechta tuya qurbon qilindi?",["100","10","50","70"],"Abdulmuttalib nazri sabab qur'a tashlangan, tuyalar 100 ga yetganda qur'a tuyaga chiqdi."],
+ ["n","Payg'ambarimiz onalari Omina qaysi urug'dan?",["Bani Zuhra","Bani Hoshim","Bani Taym","Bani Asad"],"Sa'd ibn Abu Vaqqos va Abdurrahmon ibn Avf ham shu urug'dan."],
+ ["n","Makkani Qurayshga qaytarib, Dorun-nadvani qurgan bobo kim?",["Qusay","Kilob","Hoshim","Fihr"],"Qusay ibn Kilob Xuzo'a qabilasidan Makka boshqaruvini oldi."],
+ // SAHOBA
+ ["h","«Ashara mubashshara» nima degani?",["Jannat bashorati berilgan o'n sahoba","Badrda qatnashgan o'n kishi","O'nta xalifa","Birinchi o'n musulmon"],"Bir majlisda nomma-nom jannat bashorati berilgan o'n sahoba."],
+ ["h","«Siddiq» laqabi kimga berilgan?",["Abu Bakr","Umar","Ali","Talha"],"Isro va Me'rojni ikkilanmay tasdiqlagani uchun."],
+ ["h","«Foruq» laqabi kimga tegishli?",["Umar ibn Xattob","Abu Bakr","Usmon","Sa'd ibn Abu Vaqqos"],"Haq va botilni ajratuvchi."],
+ ["h","Hijriy taqvimni kim joriy qilgan?",["Umar ibn Xattob","Abu Bakr","Usmon","Ali"],"Hijrat yilini taqvim boshi qilib belgilagan."],
+ ["h","Abu Bakrning xalifaligi qancha davom etgan?",["Taxminan 2 yil 3 oy","10 yil","12 yil","5 yil"],"11–13 hijriy."],
+ ["h","Umarning xalifaligi qancha davom etgan?",["Taxminan 10,5 yil","2 yil","12 yil","5 yil"],"13–23 hijriy."],
+ ["h","Usmonning xalifaligi qancha davom etgan?",["Taxminan 12 yil","10 yil","5 yil","2 yil"],"24–35 hijriy."],
+ ["h","Qur'on nusxalarini bir xil mushafga keltirib, viloyatlarga tarqatgan xalifa kim?",["Usmon ibn Affon","Abu Bakr","Umar","Ali"],"Abu Bakr jamlagan, Usmon esa bir mushaf asosida nusxalab tarqatgan."],
+ ["h","Madinada Ruma qudug'ini sotib olib musulmonlarga vaqf qilgan sahoba kim?",["Usmon ibn Affon","Abdurrahmon ibn Avf","Abu Bakr","Talha"],"Payg'ambarimiz buning evaziga jannatdan buloq bashorat qilganlar."],
+ ["h","Tabuk g'azotida qo'shinning katta qismini jihozlagan sahoba kim?",["Usmon ibn Affon","Umar","Ali","Zubayr"],"«Bugundan keyin Usmonga qilgan ishi zarar bermaydi»."],
+ ["h","Bolalardan birinchi bo'lib Islomni qabul qilgan sahoba kim?",["Ali ibn Abu Tolib","Zubayr ibn Avvom","Abdulloh ibn Abbos","Usoma ibn Zayd"],"Taxminan 10 yoshda."],
+ ["h","«Abu Turob» kunyasi kimga tegishli?",["Ali ibn Abu Tolib","Abu Hurayra","Abu Ubayda","Abu Bakr"],"Payg'ambarimiz uni tuproqqa belanib yotganida shunday chaqirganlar."],
+ ["h","Ali ibn Abu Tolib qaysi shaharda shahid bo'lgan?",["Kufa","Madina","Basra","Damashq"],"40-hijriy, Ramazon oyida."],
+ ["h","Umar ibn Xattobni kim va qachon yaraladi?",["Abu Lu'lu' Feruz, bomdod namozida","Ibn Muljam, xufton namozida","Isyonchilar, uyida","Vahshiy, jangda"],"23-hijriy, Zulhijja oyida."],
+ ["h","Usmon ibn Affon qanday shahid bo'lgan?",["Uyida qamalda, Qur'on o'qib o'tirganida","Jang maydonida","Namozda xanjar bilan","Vabodan"],"35-hijriy, 18 Zulhijja."],
+ ["h","Uhudda Payg'ambarimizni tanasi bilan himoya qilib, qo'li shol bo'lgan sahoba kim?",["Talha ibn Ubaydulloh","Zubayr","Sa'd","Abu Ubayda"],"Tanasida 70 dan ortiq jarohat bo'lgan."],
+ ["h","«Har bir payg'ambarning havoriysi bor, mening havoriyim — ...». Kim?",["Zubayr ibn Avvom","Ali","Abu Bakr","Talha"],"Buxoriy va Muslim rivoyati."],
+ ["h","Zubayr ibn Avvomning onasi kim?",["Safiyya binti Abdulmuttalib","Asmo binti Abu Bakr","Xadicha","Umayma"],"Payg'ambarimizning ammalari."],
+ ["h","Islomda Alloh yo'lida birinchi qilich ko'targan kishi kim?",["Zubayr ibn Avvom","Hamza","Ali","Umar"],"Payg'ambarimiz o'ldirildi degan mish-mishdan keyin."],
+ ["h","«Menga bozorni ko'rsat», deb savdo bilan boyigan muhojir kim?",["Abdurrahmon ibn Avf","Usmon","Talha","Zubayr"],"Sa'd ibn Robi'ning molidan voz kechgan."],
+ ["h","Payg'ambarimiz Tabuk safarida qaysi sahoba ortida namoz o'qiganlar?",["Abdurrahmon ibn Avf","Abu Bakr","Umar","Bilol"],"Bomdodga kechikkanlarida u imomlik qilgan edi."],
+ ["h","Islomda birinchi bo'lib o'q otgan sahoba kim?",["Sa'd ibn Abu Vaqqos","Zubayr","Hamza","Ali"],"Ilk sariyalardan birida."],
+ ["h","«Ot, ota-onam senga fido bo'lsin!» deb Uhudda kimga aytilgan?",["Sa'd ibn Abu Vaqqos","Talha","Abu Dujona","Ali"],"Payg'ambarimiz unga o'q uzatib turganlar."],
+ ["h","Qodisiya jangida musulmonlar bosh qo'mondoni kim bo'lgan?",["Sa'd ibn Abu Vaqqos","Xolid ibn Valid","Abu Ubayda","Amr ibn Os"],"15-hijriy, Fors ustidan g'alaba."],
+ ["h","Kufa shahriga kim asos solgan?",["Sa'd ibn Abu Vaqqos","Ali","Umar","Abu Ubayda"],"Umar xalifaligida."],
+ ["h","Ashara mubashsharadan eng oxirgi vafot etgan kim?",["Sa'd ibn Abu Vaqqos","Said ibn Zayd","Ali","Abdurrahmon ibn Avf"],"55-hijriy atrofida, Aqiqda."],
+ ["h","Ashara mubashsharadan birinchi vafot etgan kim?",["Abu Bakr","Abu Ubayda","Umar","Usmon"],"13-hijriy. Abu Ubayda esa 18-hijriyda."],
+ ["h","«Bu ummatning amini» kim?",["Abu Ubayda ibn Jarroh","Abu Bakr","Abdurrahmon ibn Avf","Usmon"],"Buxoriy rivoyati."],
+ ["h","Uhudda Payg'ambarimiz yuzlaridan dubulg'a halqalarini tishlari bilan sug'urgan sahoba kim?",["Abu Ubayda ibn Jarroh","Talha","Ali","Sa'd"],"Ikki old tishi tushib ketgan."],
+ ["h","Abu Ubayda qanday vafot etgan?",["18-hijriyda Amvos vabosida","Yarmuk jangida","Qatl qilinib","Madinada keksalikda"],"Askarlarini tashlab ketmagan."],
+ ["h","Umarning Islomni qabul qilishiga sabab bo'lgan uy kimniki edi?",["Said ibn Zayd va Fotima binti Xattob","Abu Bakr","Arqam ibn Abul Arqam","Hamza"],"Singlisi va kuyovi Toha surasini o'qiyotgan edi."],
+ ["h","Said ibn Zaydning otasi Zayd ibn Amr kim edi?",["Jaholiyatda butga sig'inmagan hanif","Mushriklar yetakchisi","Yahudiy olimi","Nasroniy rohib"],"Ibrohim dinini izlagan, payg'ambarlikdan oldin vafot etgan."],
+ ["h","Said ibn Zayd Badrda nega qatnashmagan?",["Karvonni kuzatish topshirig'ida bo'lgan","Kasal edi","Habashada edi","Hali musulmon emas edi"],"Talha bilan birga; ikkalasiga ham Badr ulushi berilgan."],
+ ["h","Talha va Zubayr qaysi voqea paytida vafot etgan?",["Jamal voqeasi (36-hijriy)","Siffin jangi","Yarmuk jangi","Qodisiya jangi"],"Ikkalasi ham 36-hijriyda."],
+ ["h","Payg'ambarimiz va Abu Bakr yonlariga dafn qilingan sahoba kim?",["Umar ibn Xattob","Usmon","Ali","Abu Ubayda"],"Oisha onamiz izni bilan."],
+ ["h","Ashara mubashsharadan qaysilari Bani Zuhra urug'idan?",["Abdurrahmon ibn Avf va Sa'd ibn Abu Vaqqos","Abu Bakr va Talha","Umar va Said ibn Zayd","Zubayr va Abu Ubayda"],"Payg'ambarimiz onalarining urug'i."],
+ ["h","Ashara mubashsharadan qaysilari Bani Taym urug'idan?",["Abu Bakr va Talha","Umar va Said","Usmon va Ali","Sa'd va Abdurrahmon"],"Ikkisi bir urug'dan."],
+ ["h","Umar vafotidan oldin xalifani tanlash uchun nechta kishilik shuro tayinlagan?",["6","10","4","12"],"Usmon, Ali, Talha, Zubayr, Abdurrahmon ibn Avf, Sa'd ibn Abu Vaqqos."],
+ // UMUMIY
+ ["u","«Al-Oqib» ismining ma'nosi nima?",["Undan keyin payg'ambar kelmaydigan zot","Ko'p maqtalgan","Kufrni yo'q qiluvchi","Odamlarni to'plovchi"],"Buxoriy rivoyatidagi besh ismdan biri."],
+ ["u","Payg'ambarimizning tuyalari nomi nima edi?",["Qasvo","Duldul","Buroq","Sakb"],"Hijratda va Vidolashuv hajida shu tuyada bo'lganlar."],
+ ["u","Islomning birinchi muazzini kim?",["Bilol ibn Raboh","Ibn Ummi Maktum","Abu Mahzura","Abdulloh ibn Zayd"],"Azon kalimalarini tushida Abdulloh ibn Zayd ko'rgan, ovozi baland bo'lgani uchun Bilol aytgan."],
+ ["u","Payg'ambarimizga 10 yil xizmat qilgan sahoba kim?",["Anas ibn Molik","Abu Hurayra","Bilol","Usoma"],"«Menga hech qachon «uf» demadilar»."],
+ ["u","Eng ko'p hadis rivoyat qilgan sahoba kim?",["Abu Hurayra","Oisha","Anas ibn Molik","Abdulloh ibn Umar"],"5374 ga yaqin hadis."],
+ ["u","Payg'ambarimiz hijratdan keyin nechta haj qilganlar?",["1 ta","4 ta","2 ta","10 ta"],"Faqat Vidolashuv haji."],
+ ["u","Oy ikkiga bo'linish mo'jizasi qaysi surada zikr qilingan?",["Qamar","Shams","Najm","Isro"],"«Soat yaqinlashdi va oy yorildi»."],
+ ["u","«Ja'fari Tayyor» (uchuvchi Ja'far) deb kim ataladi?",["Ja'far ibn Abu Tolib","Ja'far Sodiq","Ja'far ibn Abbos","Ja'far ibn Zubayr"],"Mu'tada ikki qo'li kesilgan, Alloh jannatda ikki qanot bergan."],
+ ["u","«Ummatimning halol-haromni eng yaxshi biluvchisi» kim?",["Muoz ibn Jabal","Ubay ibn Ka'b","Zayd ibn Sobit","Abu Ubayda"],"Termiziy rivoyati."],
+ ["u","Payg'ambarimizning uzuklaridagi yozuv qanday edi?",["Muhammad Rasululloh","La iloha illalloh","Bismillah","Allohu Akbar"],"Uch qatorda: Muhammad / Rasul / Alloh."]
+];
+
+const CATS = {all:"Barchasi",s:"Siyrat (hayoti)",o:"Oila va yaqinlar",n:"Nasab",h:"Ashara mubashshara",u:"Umumiy"};
+
+/* ===================== YORDAMCHI ===================== */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){try{const v=localStorage.getItem("siyrat_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem("siyrat_"+k,JSON.stringify(v))}catch(e){}}
+};
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc = s => String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const initial = n => n.replace(/^(Abu |Ummu |Ibn )/,"").charAt(0);
+
+/* ===================== NAVIGATSIYA ===================== */
+function go(p){
+  document.querySelectorAll(".page").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  window.scrollTo(0,0);
+  if(p==="home") renderProgress();
+  if(p==="search") setTimeout(()=>$("#searchInput").focus(),100);
+}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.p)});
+$("#searchBtn").onclick=()=>go("search");
+
+/* Tema */
+function applyTheme(d){document.body.classList.toggle("dark",d);$("#themeBtn").textContent=d?"☀️":"🌙";
+  document.querySelector('meta[name=theme-color]').content=d?"#0b3a2c":"#0d4d3a"}
+let dark=store.get("dark",window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+applyTheme(dark);
+$("#themeBtn").onclick=()=>{dark=!dark;store.set("dark",dark);applyTheme(dark)};
+
+/* ===================== BOSH SAHIFA ===================== */
+$("#quickFacts").innerHTML=QUICK.map(q=>`<div class="stat"><small>${q[0]}</small><b>${q[1]}</b></div>`).join("");
+$("#namesCard").innerHTML=NAMES.map(n=>`<p><b style="color:var(--gold)">${n[0]}</b> — ${n[1]}</p>`).join("")+`<p class="muted">Kunyalari: Abul Qosim. Qur'onda «Muhammad» ismi 4 marta, «Ahmad» 1 marta zikr qilingan.</p>`;
+$("#shamoilCard").innerHTML="<ul style='margin:0;padding-left:20px'>"+SHAMOIL.map(s=>`<li>${s}</li>`).join("")+"</ul><p class='muted'>Termiziyning «Shamoili Muhammadiya» asari asosida.</p>";
+$("#mojizaCard").innerHTML=MOJIZA.map(m=>`<p><b>${m[0]}.</b> ${m[1]}</p>`).join("");
+$("#extraFacts").innerHTML=EXTRA.map(f=>`<details><summary>${f[0]}</summary><div class="in">${f[1]}</div></details>`).join("");
+
+function dailyFact(){
+  const pool=[...TL.map(t=>[t.t,t.d]),...CLOSE,...GRAND];
+  const day=Math.floor(Date.now()/864e5);
+  const f=pool[day%pool.length];
+  $("#dailyFact").innerHTML=`<b>${f[0]}</b><p>${f[1]}</p><button class="btn sec" id="nextFact" style="margin-top:6px">Boshqa ma'lumot ↻</button>`;
+  $("#nextFact").onclick=()=>{const r=pool[Math.floor(Math.random()*pool.length)];$("#dailyFact").querySelector("b").textContent=r[0];$("#dailyFact").querySelector("p").textContent=r[1]};
+}
+dailyFact();
+
+function renderProgress(){
+  const read=store.get("read",{});const nRead=SAHABA.filter(s=>read[s.id]).length;
+  const best=store.get("best",0), total=store.get("totalAns",0), corr=store.get("totalOk",0);
+  const pct=total?Math.round(corr/total*100):0;
+  $("#progressCard").innerHTML=`
+    <div class="grid2">
+      <div><small class="muted">O'rganilgan sahobalar</small><div style="font-size:22px;font-weight:800;color:var(--pri)">${nRead} / 10</div></div>
+      <div><small class="muted">Testdagi aniqlik</small><div style="font-size:22px;font-weight:800;color:var(--gold)">${pct}%</div></div>
+    </div>
+    <div class="pbar"><i style="width:${nRead*10}%"></i></div>
+    <p class="muted" style="margin:0">Jami javoblar: ${total} · To'g'ri: ${corr} · Eng yaxshi natija: ${best}%</p>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="go('test')">🎯 Test</button><button class="btn sec" onclick="go('sahoba')">⭐ Sahobalar</button></div>`;
+}
+renderProgress();
+
+/* ===================== SIYRAT ===================== */
+const TLF=[["all","Hammasi"],["oldin","Payg'ambarlikdan oldin"],["makka","Makka davri"],["madina","Madina davri"]];
+let tlCur="all";
+function renderTL(){
+  $("#tlChips").innerHTML=TLF.map(f=>`<button class="chip ${f[0]===tlCur?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("");
+  const list=TL.filter(t=>tlCur==="all"||t.p===tlCur);
+  let last="";
+  $("#timeline").innerHTML=list.map(t=>{
+    let h="";
+    if(tlCur==="all"&&t.p!==last){last=t.p;h=`<div class="sec-t" style="margin-left:-22px">${{oldin:"🌙 Payg'ambarlikdan oldin",makka:"🕋 Makka davri (13 yil)",madina:"🕌 Madina davri (10 yil)"}[t.p]}</div>`}
+    return h+`<div class="ev card"><span class="when">${t.w}</span><h3>${t.t}</h3><p>${t.d}</p></div>`;
+  }).join("");
+}
+$("#tlChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tlCur=b.dataset.f;renderTL()}});
+renderTL();
+
+/* ===================== OILA ===================== */
+const FAM=[["nasab","Nasab"],["ota","Ota-ona, bobo"],["ayol","Ayollari"],["farzand","Farzandlari"],["nevara","Nevaralari"],["amaki","Amakilar"],["amma","Ammalar"],["yaqin","Yaqinlari"]];
+let famCur="nasab";
+function personCard(n,sub,desc,cls,extra){
+  return `<div class="card"><div class="person"><div class="av ${cls||""}">${initial(n)}</div><div class="bd"><h3>${n}</h3>${sub?`<div class="muted">${sub}</div>`:""}<p>${desc}</p>${extra||""}</div></div></div>`;
+}
+function renderFam(){
+  $("#famChips").innerHTML=FAM.map(f=>`<button class="chip ${f[0]===famCur?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("");
+  let h="";
+  if(famCur==="nasab"){
+    h=`<div class="card"><p style="margin:0">Payg'ambarimiz ﷺ — Muhammad ibn Abdulloh ibn Abdulmuttalib ibn Hoshim ibn Abdumanof ibn Qusay ibn Kilob ibn Murra ibn Ka'b ibn Luayy ibn G'olib ibn Fihr ibn Molik ibn Nazr ibn Kinona ibn Xuzayma ibn Mudrika ibn Ilyos ibn Muzar ibn Nizor ibn Ma'add ibn Adnon.</p></div><div class="chain">`+
+      NASAB.map((x,i)=>(i?`<div class="arrow">▲</div>`:"")+`<div class="node ${x[2]===1?"main":x[2]===2?"anc":""}">${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</div>`).join("")+
+      `</div><div class="card" style="margin-top:14px"><h3>Ona tomonidan nasab</h3><p>Omina binti Vahb ibn Abdumanof ibn Zuhra ibn <b>Kilob</b>. Ya'ni ota va ona nasabi Kilob ibn Murrada birlashadi.</p><p class="muted">Payg'ambarimiz: «Alloh Ismoil farzandlaridan Kinonani, Kinonadan Qurayshni, Qurayshdan Bani Hoshimni, Bani Hoshimdan meni tanladi», deganlar (Muslim).</p></div>`;
+  }
+  if(famCur==="ota") h=PARENTS.map(p=>personCard(p.n,p.r,p.d,p.f?"f":"")).join("");
+  if(famCur==="ayol"){
+    h=`<div class="card"><p style="margin:0">Payg'ambarimizning ayollari «Ummahotul mo'minin» — mo'minlarning onalari (Ahzob, 6). Ular 11 nafar. Xadichadan boshqa nikohlarining ko'pi beva ayollarni himoya qilish, qabilalarni yaqinlashtirish va ayollarga oid ahkomlarni ummatga yetkazish hikmatiga ega edi.</p></div>`+
+      WIVES.map((w,i)=>personCard((i+1)+". "+w.n,w.l,w.d,"f",`<dl class="kv"><dt>Nikoh:</dt><dd>${w.y}</dd><dt>Vafoti:</dt><dd>${w.dd}</dd></dl>`)).join("")+
+      personCard(MORIYA.n,"Ibrohimning onasi",MORIYA.d,"g");
+  }
+  if(famCur==="farzand"){
+    h=`<div class="card"><p style="margin:0"><b>7 nafar farzand:</b> 3 o'g'il (Qosim, Abdulloh, Ibrohim) va 4 qiz (Zaynab, Ruqayya, Ummu Kulsum, Fotima). Ibrohimdan boshqasi Xadicha onamizdan. Fotimadan boshqa hammasi Payg'ambarimiz hayotligida vafot etgan.</p></div>`+
+      CHILDREN.map(c=>personCard(c.n,(c.s==="qiz"?"👧 Qizlari":"👦 O'g'illari")+" · onasi: "+c.m,c.d,c.s==="qiz"?"f":"")).join("");
+  }
+  if(famCur==="nevara") h=GRAND.map(g=>personCard(g[0],"",g[1],"g")).join("");
+  if(famCur==="amaki"){
+    h=`<div class="card"><p style="margin:0">Abdulmuttalibning o'g'illari — Payg'ambarimizning amakilari. Ulardan faqat <b>Hamza</b> va <b>Abbos</b> Islomni qabul qilgan. Payg'ambarimiz: «Amakisi — otasi kabidir», deganlar.</p></div>`+
+      UNCLES.map(u=>personCard(u.n,u.s,u.d,u.s.startsWith("Musulmon")?"":"g")).join("");
+  }
+  if(famCur==="amma") h=`<div class="card"><p style="margin:0">Abdulmuttalibning qizlari — Payg'ambarimizning ammalari, 6 nafar.</p></div>`+AUNTS.map(a=>personCard(a.n,a.s,a.d,"f")).join("");
+  if(famCur==="yaqin") h=CLOSE.map(c=>personCard(c[0],"",c[1])).join("");
+  $("#famBody").innerHTML=h;
+}
+$("#famChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){famCur=b.dataset.f;renderFam();window.scrollTo(0,0)}});
+renderFam();
+
+/* ===================== SAHOBALAR ===================== */
+function renderSahoba(){
+  const read=store.get("read",{});
+  $("#sahobaList").innerHTML=SAHABA.map((s,i)=>`<div class="card sah" data-i="${i}"><div class="num">${i+1}</div><div><h3 style="margin:0">${s.n} <span style="font-weight:400">r.a.</span></h3><div class="muted">${s.sub}</div></div><span class="done">${read[s.id]?"✅":"›"}</span></div>`).join("");
+}
+$("#sahobaList").addEventListener("click",e=>{const c=e.target.closest(".sah");if(c)openSahoba(+c.dataset.i)});
+function openSahoba(i){
+  const s=SAHABA[i];const read=store.get("read",{});
+  const list=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+  $("#sheet").innerHTML=`<div class="top"><h2>${s.n}<small>${s.ar} · ${s.sub}</small></h2><button class="ibtn" onclick="closeModal()">✕</button></div>
+  <div class="body">
+   <h4>🌳 Nasabi</h4><p>${s.nasab}</p>
+   <h4>📅 Tug'ilgani</h4><p>${s.born}</p>
+   <h4>🏷️ Laqab va kunyalari</h4>${list(s.laqab)}
+   <h4>☪️ Islomga kirishi</h4><p>${s.islom}</p>
+   <h4>📜 Hayoti va xizmatlari</h4>${list(s.hayot)}
+   ${s.xalifa?`<h4>👑 Xalifaligi</h4><p>${s.xalifa}</p>`:""}
+   <h4>⭐ Fazilatlari</h4>${list(s.fazl)}
+   <h4>👨‍👩‍👧 Oilasi</h4><p>${s.oila}</p>
+   <h4>🕊️ Vafoti</h4><p>${s.vafot}</p>
+   <div class="row" style="margin-top:16px">
+     <button class="btn ${read[s.id]?"sec":""}" id="markRead">${read[s.id]?"✓ O'rganildi":"O'rgandim ✓"}</button>
+     <button class="btn gold" id="sahTest">Test 🎯</button>
+   </div>
+   <div class="row" style="margin-top:10px">
+     <button class="btn sec" ${i===0?"disabled":""} onclick="openSahoba(${i-1})">‹ Oldingi</button>
+     <button class="btn sec" ${i===9?"disabled":""} onclick="openSahoba(${i+1})">Keyingi ›</button>
+   </div>
+  </div>`;
+  $("#modal").classList.add("on");$("#sheet").scrollTop=0;
+  $("#markRead").onclick=()=>{const r=store.get("read",{});r[s.id]=!r[s.id];store.set("read",r);renderSahoba();openSahoba(i)};
+  $("#sahTest").onclick=()=>{closeModal();go("test");startQuiz("h",10)};
+}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+renderSahoba();
+
+/* ===================== TEST ===================== */
+let Q=null;
+function testHome(){
+  const best=store.get("best",0);const wrong=store.get("wrong",[]);
+  const counts=Object.keys(CATS).map(k=>k==="all"?QS.length:QS.filter(q=>q[0]===k).length);
+  $("#testBody").innerHTML=`
+   <div class="hero" style="padding:18px"><div style="font-size:34px">🎯</div><h2 style="margin:4px 0">Savol-javob</h2><p>${QS.length} ta savol · eng yaxshi natija: ${best}%</p></div>
+   <div class="card" style="margin-top:12px">
+     <label class="muted">Bo'lim</label>
+     <select class="sel" id="qCat">${Object.entries(CATS).map(([k,v],i)=>`<option value="${k}">${v} (${counts[i]})</option>`).join("")}</select>
+     <label class="muted">Savollar soni</label>
+     <select class="sel" id="qNum"><option>10</option><option selected>20</option><option>30</option><option value="999">Hammasi</option></select>
+     <button class="btn" id="qStart">Testni boshlash ▶</button>
+   </div>
+   <div class="row">
+     <button class="btn sec" id="qFlash">🃏 Yodlash kartalari</button>
+     <button class="btn sec" id="qWrong" ${wrong.length?"":"disabled"}>🔁 Xatolar (${wrong.length})</button>
+   </div>
+   <p class="note">Maslahat: avval «Siyrat», «Oila» va «Sahobalar» bo'limlarini o'qib chiqing, so'ng test ishlang. Xato javob bergan savollaringiz saqlanib qoladi va ularni alohida takrorlashingiz mumkin.</p>`;
+  $("#qStart").onclick=()=>startQuiz($("#qCat").value,+$("#qNum").value);
+  $("#qFlash").onclick=()=>startFlash($("#qCat").value);
+  $("#qWrong").onclick=()=>startQuiz("wrong",999);
+}
+function pool(cat){
+  if(cat==="wrong"){const w=store.get("wrong",[]);return QS.filter(q=>w.includes(q[1]))}
+  return cat==="all"?QS:QS.filter(q=>q[0]===cat);
+}
+function startQuiz(cat,n){
+  const qs=shuffle(pool(cat)).slice(0,n).map(q=>{const opts=shuffle(q[2].map((t,i)=>({t,ok:i===0})));return {c:q[0],q:q[1],opts,e:q[3]}});
+  if(!qs.length){testHome();return}
+  Q={qs,i:0,ok:0,ans:false,cat};renderQ();
+}
+function renderQ(){
+  const q=Q.qs[Q.i];
+  $("#testBody").innerHTML=`
+   <div class="qhead"><span>${CATS[q.c]||""}</span><span>${Q.i+1} / ${Q.qs.length} · ✅ ${Q.ok}</span></div>
+   <div class="pbar"><i style="width:${(Q.i)/Q.qs.length*100}%"></i></div>
+   <div class="card"><div class="qtxt">${q.q}</div>
+   ${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(65+i)}) ${o.t}</button>`).join("")}
+   <div id="qFeed"></div></div>
+   <button class="btn sec" onclick="testHome()">Testni to'xtatish</button>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  Q.ans=false;
+}
+function answer(i){
+  if(Q.ans)return;Q.ans=true;
+  const q=Q.qs[Q.i];const btns=document.querySelectorAll(".opt");
+  const ok=q.opts[i].ok;
+  q.opts.forEach((o,j)=>{if(o.ok)btns[j].classList.add("ok");else if(j===i)btns[j].classList.add("bad")});
+  if(ok)Q.ok++;
+  store.set("totalAns",store.get("totalAns",0)+1);
+  if(ok)store.set("totalOk",store.get("totalOk",0)+1);
+  let w=store.get("wrong",[]);
+  if(!ok&&!w.includes(q.q))w.push(q.q);
+  if(ok&&Q.cat==="wrong")w=w.filter(x=>x!==q.q);
+  store.set("wrong",w);
+  if(navigator.vibrate&&!ok){try{navigator.vibrate(80)}catch(e){}}
+  $("#qFeed").innerHTML=`<div class="expl"><b style="color:${ok?"var(--ok)":"var(--bad)"}">${ok?"✅ To'g'ri!":"❌ Noto'g'ri."}</b> ${q.e}</div>
+   <button class="btn" id="qNext">${Q.i+1<Q.qs.length?"Keyingi savol ›":"Natijani ko'rish 🏁"}</button>`;
+  $("#qNext").onclick=()=>{Q.i++;if(Q.i<Q.qs.length)renderQ();else result()};
+  $("#qNext").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function result(){
+  const pct=Math.round(Q.ok/Q.qs.length*100);
+  if(Q.qs.length>=10&&pct>store.get("best",0))store.set("best",pct);
+  const msg=pct>=90?"Ofarin! Mukammal bilim! 🌟":pct>=70?"Juda yaxshi! Davom eting 👍":pct>=50?"Yomon emas, takrorlash kerak 📖":"Yana o'qib, qayta urinib ko'ring 💪";
+  $("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">${pct>=70?"🏆":"📚"}</div><div class="big">${pct}%</div><p><b>${Q.ok}</b> / ${Q.qs.length} to'g'ri javob</p><p>${msg}</p></div>
+   <div class="row"><button class="btn" onclick="startQuiz('${Q.cat}',${Q.qs.length})">Qayta ishlash ↻</button><button class="btn sec" onclick="testHome()">Bosh menyu</button></div>`;
+}
+/* Kartalar */
+let F=null;
+function startFlash(cat){F={qs:shuffle(pool(cat)),i:0,back:false};renderFlash()}
+function renderFlash(){
+  const q=F.qs[F.i];
+  $("#testBody").innerHTML=`<div class="qhead"><span>🃏 Yodlash kartalari</span><span>${F.i+1} / ${F.qs.length}</span></div>
+   <div class="pbar"><i style="width:${(F.i+1)/F.qs.length*100}%"></i></div>
+   <div class="card flash ${F.back?"back":""}" id="fc">${F.back?`<div><div style="font-size:20px">${q[2][0]}</div><p style="font-weight:400;font-size:14.5px;opacity:.9">${q[3]}</p></div>`:`<div>${q[1]}<p class="muted" style="font-weight:400;font-size:13px">Javobni ko'rish uchun bosing</p></div>`}</div>
+   <div class="row"><button class="btn sec" id="fPrev" ${F.i?"":"disabled"}>‹ Oldingi</button><button class="btn" id="fNext">${F.i+1<F.qs.length?"Keyingi ›":"Tugatish"}</button></div>
+   <button class="btn sec" style="margin-top:10px" onclick="testHome()">Bosh menyu</button>`;
+  $("#fc").onclick=()=>{F.back=!F.back;renderFlash()};
+  $("#fPrev").onclick=()=>{F.i--;F.back=false;renderFlash()};
+  $("#fNext").onclick=()=>{if(F.i+1<F.qs.length){F.i++;F.back=false;renderFlash()}else testHome()};
+}
+testHome();
+
+/* ===================== QIDIRUV ===================== */
+const INDEX=[
+  ...TL.map(t=>({sec:"Siyrat",t:t.t+" ("+t.w+")",d:t.d,go:"siyrat"})),
+  ...PARENTS.map(p=>({sec:"Oila",t:p.n,d:p.r+". "+p.d,go:"oila",f:"ota"})),
+  ...WIVES.map(w=>({sec:"Ayollari",t:w.n,d:w.d,go:"oila",f:"ayol"})),
+  {sec:"Ayollari",t:MORIYA.n,d:MORIYA.d,go:"oila",f:"ayol"},
+  ...CHILDREN.map(c=>({sec:"Farzandlari",t:c.n,d:c.d,go:"oila",f:"farzand"})),
+  ...GRAND.map(g=>({sec:"Nevaralari",t:g[0],d:g[1],go:"oila",f:"nevara"})),
+  ...UNCLES.map(u=>({sec:"Amakilar",t:u.n,d:u.d,go:"oila",f:"amaki"})),
+  ...AUNTS.map(a=>({sec:"Ammalar",t:a.n,d:a.d,go:"oila",f:"amma"})),
+  ...CLOSE.map(c=>({sec:"Yaqinlari",t:c[0],d:c[1],go:"oila",f:"yaqin"})),
+  ...SAHABA.map((s,i)=>({sec:"Ashara mubashshara",t:s.n,d:[s.nasab,s.islom,...s.hayot,s.xalifa||"",s.vafot].join(" "),sah:i})),
+  ...NAMES.map(n=>({sec:"Ismlari",t:n[0],d:n[1],go:"home"})),
+  ...EXTRA.map(n=>({sec:"Ma'lumot",t:n[0],d:n[1],go:"home"}))
+];
+const norm=s=>s.toLowerCase().replace(/[ʻʼ'`‘’]/g,"").replace(/o‘|o'/g,"o");
+$("#searchInput").addEventListener("input",e=>{
+  const v=norm(e.target.value.trim());
+  if(v.length<2){$("#searchRes").innerHTML=`<p class="muted">Kamida 2 ta harf yozing. Masalan: «Badr», «Hamza», «Fotima», «8-hijriy».</p>`;return}
+  const res=INDEX.filter(x=>norm(x.t+" "+x.d).includes(v)).slice(0,40);
+  $("#searchRes").innerHTML=res.length?res.map((r,k)=>{
+    const txt=r.d;const idx=norm(txt).indexOf(v);
+    let snip=idx>=0?(idx>60?"…":"")+esc(txt.slice(Math.max(0,idx-60),idx+120))+"…":esc(txt.slice(0,150))+"…";
+    return `<div class="card" data-k="${k}" style="cursor:pointer"><span class="tag">${r.sec}</span><h3>${esc(r.t)}</h3><p class="muted">${snip}</p></div>`}).join(""):`<p class="muted">Hech narsa topilmadi.</p>`;
+  document.querySelectorAll("#searchRes .card").forEach(c=>c.onclick=()=>{
+    const r=res[+c.dataset.k];
+    if(r.sah!==undefined){go("sahoba");openSahoba(r.sah)}
+    else{if(r.f){famCur=r.f;renderFam()}go(r.go)}
+  });
+});
+$("#searchInput").dispatchEvent(new Event("input"));
+
+/* Orqaga tugmasi modalni yopsin */
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+</script>
+</body>
+</html>
