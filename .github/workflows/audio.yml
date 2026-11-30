@@ -1,0 +1,63 @@
+name: Audio darslar (tabiiy o'zbekcha ovoz)
+
+on:
+  push:
+    paths:
+      - "audio/text/**"
+      - "audio/voice.txt"
+      - ".github/workflows/audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: edge-tts o'rnatish
+        run: pip install -U edge-tts
+
+      - name: MP3 fayllarni yaratish
+        run: |
+          VOICE=$(cat audio/voice.txt 2>/dev/null || echo "uz-UZ-SardorNeural")
+          echo "Ovoz: $VOICE"
+          mkdir -p audio/mp3
+          for f in audio/text/*.txt; do
+            id=$(basename "$f" .txt)
+            out="audio/mp3/$id.mp3"
+            sum=$( (cat "$f"; echo "$VOICE") | sha1sum | cut -c1-12)
+            if [ -f "$out" ] && [ "$(cat audio/mp3/$id.sha 2>/dev/null)" = "$sum" ]; then
+              echo "o'zgarmagan: $id"; continue
+            fi
+            echo "yaratilmoqda: $id"
+            ok=0
+            for try in 1 2 3; do
+              if edge-tts --voice "$VOICE" --rate=-5% --file "$f" --write-media "$out"; then ok=1; break; fi
+              sleep 10
+            done
+            if [ $ok = 1 ]; then echo "$sum" > "audio/mp3/$id.sha"; else echo "XATO: $id"; rm -f "$out"; fi
+            sleep 2
+          done
+          ls -la audio/mp3 | head -80
+
+      - name: Repozitoriyga saqlash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add audio/mp3
+          if git diff --cached --quiet; then echo "Yangi audio yo'q"; exit 0; fi
+          git commit -m "Audio darslar yangilandi (tabiiy o'zbekcha ovoz)"
+          git pull --rebase origin main
+          git push
