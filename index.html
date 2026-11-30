@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Siyrat">
 <title>Siyrat ﷺ — Payg'ambarimiz hayoti va sahobalar</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b3d2e'/%3E%3Cpath d='M50 14l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z' fill='%23d4a94a'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b3d2e'/%3E%3Cpath d='M50 14l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z' fill='%23d4a94a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -189,6 +190,60 @@ table.t tr:nth-child(even) td{background:var(--bg2)}
 .streak div b{display:flex;width:30px;height:30px;margin:0 auto 3px;border-radius:50%;background:var(--bg2);align-items:center;justify-content:center;font-size:14px}
 .streak div.on b{background:linear-gradient(135deg,#f0a43a,#d9661f);color:#fff}
 .fact b{color:var(--gold3)}
+.saboq{margin-top:8px;padding:9px 12px;border-radius:12px;background:rgba(31,138,102,.09);border-left:3px solid var(--pri3);font-size:.9em}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--pri2);flex:none;margin-top:1px}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.vbar{position:relative;height:22px;border-radius:11px;overflow:hidden;background:var(--bg2);margin:10px 0 8px}
+.vbar div{position:absolute;top:0;bottom:0}
+.vleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mute);margin:6px 0}
+.vleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.vt{position:relative}
+.vr{display:flex;gap:12px;align-items:stretch}
+.vy{flex:none;width:62px;text-align:right;padding:8px 0}
+.vy b{display:block;color:var(--pri);font-size:15px}.vy small{color:var(--mute);font-size:11.5px}
+.vd{flex:1;border-left:3px solid #b08d57;padding:9px 0 9px 14px;position:relative;font-size:.94em}
+.vd:before{content:"";position:absolute;left:-7.5px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid #b08d57}
+.vr.mk .vd{border-color:#2f8a68}.vr.mk .vd:before{border-color:#2f8a68}
+.vr.md .vd{border-color:var(--pri)}.vr.md .vd:before{border-color:var(--pri);background:var(--gold)}
+.vt.sm .vy{width:78px}
+.map{width:100%;height:auto;display:block;border-radius:12px}
+.map .land{fill:#ead9b0}body.dark .map .land{fill:#3a3322}
+.map .sea{fill:#9cc7d8;--seac:#9cc7d8}body.dark .map .sea{fill:#1d3a46}
+.map .sealab{font-size:9px;fill:#3d6f83;font-style:italic}body.dark .map .sealab{fill:#7fb1c4}
+.map .reglab{font-size:10px;fill:#a88b4f;letter-spacing:2px;font-weight:700;text-anchor:middle}
+.map .gulfl{fill:none;stroke:#9cc7d8;stroke-width:4;stroke-linecap:round}body.dark .map .gulfl{stroke:#1d3a46}
+.map .hroute{fill:none;stroke:#c0392b;stroke-width:2.5;stroke-dasharray:5 3}
+.mpt{cursor:pointer}.mpt circle{fill:var(--gold);stroke:#fff;stroke-width:2}.mpt text{font-size:10px;font-weight:700;fill:#2a2a2a}
+body.dark .mpt text{fill:#eee}.mpt.on circle{fill:#c0392b;r:8}
+.treewrap{overflow-x:auto;padding:6px 2px 14px;margin:0 -14px;padding-left:14px}
+.tree,.tree ul{list-style:none;margin:0;padding-left:20px;position:relative}
+.tree{padding-left:0}
+.tree li{position:relative;padding:5px 0 5px 18px;white-space:nowrap}
+.tree li:before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--gold)}
+.tree li:after{content:"";position:absolute;left:0;top:22px;width:16px;border-top:2px solid var(--gold)}
+.tree li:last-child:before{bottom:auto;height:22px}
+.tree>li{padding-left:0}.tree>li:before,.tree>li:after{display:none}
+.tn{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-weight:700;font-size:14px;box-shadow:var(--shadow);white-space:normal;max-width:260px;vertical-align:top}
+.tn small{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
+.tn.main{background:linear-gradient(135deg,var(--pri2),#0b3d2e);color:#fff;border:0}.tn.main small{color:#d9efe6}
+.tn.anc{background:var(--gold2);border-color:var(--gold);color:var(--gold3)}
+.tn.f{border-color:#9a6aa8;background:rgba(154,106,168,.1)}
+.tn.g{border-color:var(--gold)}
+.tn.bad{opacity:.65;border-style:dashed}
+.wives{display:flex;flex-wrap:wrap;gap:8px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mt{display:block;width:100%;min-height:58px;margin:0 0 9px;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:.15s}
+.mt.sel{border-color:var(--gold);background:var(--gold2);transform:scale(1.03)}
+.mt.ok{border-color:var(--ok);background:rgba(31,138,76,.12);color:var(--ok);opacity:.6}
+.mt.bad{border-color:var(--bad);background:rgba(192,57,43,.12);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fgscore{display:flex;gap:8px;margin-bottom:12px}
+.fgscore div{flex:1;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 4px;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.fgscore div b{display:block;font-size:24px;color:var(--pri)}
+.fgscore div.on{border-color:var(--gold);background:var(--gold2);color:var(--ink)}
+.grid3 .tile b{font-size:12.5px}
+.grid3 .tile small{font-size:10.5px;display:block;line-height:1.25;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1117,6 +1172,270 @@ LESSONS.push(
   q:[["b",0,99]]}
 );
 
+/* ===================== PAYG'AMBARLAR QISSALARI ===================== */
+const ANBIYO = [
+ {n:"Odam",l:"Abul bashar — insoniyat otasi",q:"Uning zurriyoti",d:"Alloh uni tuproqdan yaratib, ruh pufladi va barcha narsalarning ismlarini o'rgatdi. Farishtalar sajda qildi, Iblis kibr bilan bosh tortdi. Jannatdan man qilingan daraxt mevasini yegach, yerga tushirildi. Odam va Havvo «Robbimiz, o'zimizga zulm qildik...» deb tavba qildilar va Alloh tavbalarini qabul qildi (A'rof, 23; Baqara, 37). Birinchi inson va birinchi payg'ambar.",s:"Gunohdan keyin kibr emas, tavba qilish — Odam alayhissalom yo'li; kibr — Iblis yo'li."},
+ {n:"Idris",l:"Siddiq nabiy",q:"Odam farzandlari",d:"Qur'onda ikki joyda zikr qilingan: «Kitobda Idrisni ham zikr qiling. U juda rostgo'y payg'ambar edi. Uni yuksak makonga ko'tardik» (Maryam, 56–57). Rivoyatlarga ko'ra qalam bilan birinchi yozgan kishi. Me'roj kechasi Payg'ambarimiz uni to'rtinchi osmonda ko'rganlar (Buxoriy, Muslim).",s:"Rostgo'ylik payg'ambarlarning eng asosiy sifatidir."},
+ {n:"Nuh",l:"Ulul-azm payg'ambarlardan",q:"Nuh qavmi",d:"Qavmini 950 yil tavhidga chaqirdi (Ankabut, 14), lekin ozchilik iymon keltirdi. Alloh buyrug'i bilan katta kema yasadi, qavmi masxara qildi. To'fon kelib, kemaga mingan mo'minlar va har jonivordan bir juftdan boshqa hamma g'arq bo'ldi; o'g'li ham iymon keltirmay halok bo'ldi. Kema Judiy tog'iga to'xtadi (Hud, 44).",s:"Da'vatda charchamaslik; najot nasl-nasabda emas, iymondadir."},
+ {n:"Hud",l:"Od qavmiga yuborilgan",q:"Od — Ahqofda (Arabiston janubi)",d:"Od qavmi juda kuchli, baland binolar quruvchi edi (Iram — Fajr, 7). Ular kibrlanib «bizdan kuchliroq kim bor?» deyishdi. Yetti kecha va sakkiz kun to'xtovsiz esgan qattiq sovuq shamol bilan halok qilindilar (Hoqqa, 6–7). Hud va mo'minlar qutqarildi.",s:"Kuch va boylik bilan mag'rurlanish halokatga olib boradi."},
+ {n:"Solih",l:"Samud qavmiga yuborilgan",q:"Samud — Hijr (Madoyin Solih)",d:"Samud qavmi tog'larni o'yib uylar qurardi. Ular mo'jiza so'rashdi va Alloh toshdan tuya chiqardi. Tuyaga tegmaslik buyurildi, lekin ular uni so'yishdi. Uch kundan so'ng dahshatli sayha (qichqiriq) bilan halok bo'ldilar. Payg'ambarimiz Tabukka ketayotib, ularning yurtidan yig'lagan va qo'rqqan holda tez o'tishni buyurganlar (Buxoriy).",s:"Mo'jiza so'rab, so'ng uni inkor qilish — eng og'ir jinoyat."},
+ {n:"Ibrohim",l:"Xalilulloh — Allohning do'sti, payg'ambarlar otasi",q:"Bobil (Iroq)",d:"Otasi Ozar butparast edi. Yoshligida qavmining butlarini sindirib, kattasini qoldirdi. Uni olovga tashlashganda Alloh: «Ey olov, Ibrohimga salqin va salomat bo'l», dedi (Anbiyo, 69). Ayoli Hojar va go'dak Ismoilni Makka vodiysiga qoldirdi. Tushida o'g'lini so'yishni ko'rib, itoat qildi — Alloh fidya uchun qo'chqor yubordi. Ismoil bilan Ka'bani qurdi va odamlarni hajga chaqirdi. Ulul-azm payg'ambarlardan.",s:"Tavhid uchun hamma narsadan kechish va Allohga to'liq taslim bo'lish."},
+ {n:"Lut",l:"Ibrohim alayhissalomning jiyani",q:"Sadum (O'lik dengiz atrofi)",d:"Sadum qavmi o'zidan oldin hech kim qilmagan buzuqlik — erkaklarning erkaklarga yaqinlik qilishini odat qilgan edi. Lut ularni qaytardi, ular esa uni haydamoqchi bo'ldi. Farishtalar kelib, Lut oilasini kechasi olib chiqishni buyurdi. Shaharlar ostin-ustun qilinib, ustiga sopol toshlar yog'dirildi. Lutning ayoli ham qavm bilan halok bo'ldi (Hud, 81–83).",s:"Fahsh ishlarni odat qilgan jamiyat halokatga yuz tutadi."},
+ {n:"Ismoil",l:"Zabihulloh, arablarning otasi",q:"Makka, Jurhum qabilasi",d:"Ibrohim va Hojarning o'g'li. Go'dakligida Makka vodiysida suvsiz qolganda, onasi Safo va Marva orasida yetti marta yugurdi — sa'y shundan. Uning oyog'i ostidan Zamzam otilib chiqdi. Otasining tushini eshitganda: «Otajon, buyurilgan ishni qiling, in sha Alloh, meni sabrlilardan topasiz», dedi (Soffot, 102). Otasi bilan Ka'bani qurdi. Va'dasiga sodiq payg'ambar (Maryam, 54). Payg'ambarimiz uning naslidan.",s:"Ota-onaga va Allohga itoat; va'daga vafo."},
+ {n:"Is'hoq",l:"Ibrohim va Soraning o'g'li",q:"Shom (Kan'on)",d:"Farishtalar keksa Ibrohim va Soraga uning tug'ilishi va undan keyin Ya'qub bo'lishi haqida bashorat berdi (Hud, 71). Bani Isroil payg'ambarlari uning naslidan.",s:"Allohning qudrati uchun hech narsa imkonsiz emas."},
+ {n:"Ya'qub",l:"Isroil",q:"Kan'on",d:"Is'hoqning o'g'li, laqabi Isroil — Bani Isroil uning 12 o'g'lidan tarqalgan. Sevimli o'g'li Yusufdan ayrilib, qayg'udan ko'zlari oqardi, lekin «Sabrun jamil» (chiroyli sabr) dedi va Allohdan umidini uzmadi. Oxiri Yusufning ko'ylagi yuziga tashlanganda ko'zlari ochildi (Yusuf, 93–96).",s:"Musibatda «chiroyli sabr» — shikoyatni faqat Allohga qilish."},
+ {n:"Yusuf",l:"Siddiq, eng go'zal qissa sohibi",q:"Kan'on va Misr",d:"Akalari hasad qilib, uni quduqqa tashladi. Karvon topib, Misrga qul qilib sotdi. Aziz xonadonida o'sib, uning xotinining fitnasiga qarshi pok qoldi va zindonga tashlandi. Zindonda podshoning tushini ta'birlab, Misr xazinasiga mas'ul bo'ldi. Ocharchilikda kelgan akalarini kechirib: «Bugun sizlarga malomat yo'q», dedi (Yusuf, 92). Payg'ambarimiz Makka fathida Qurayshga xuddi shu so'zni aytganlar. Yusuf surasini Alloh «eng go'zal qissa» deb atagan.",s:"Iffat, sabr va qudrat paytida kechira bilish."},
+ {n:"Ayyub",l:"Sabr timsoli",q:"Shom (Havron)",d:"Boy, ko'p farzandli edi. Alloh uni mol-mulki, farzandlari va sog'lig'idan ayirib sinadi. Yillar davomida shikoyat qilmay sabr qildi va faqat: «Menga zarar yetdi, Sen esa rahm qiluvchilarning eng rahmlisisan», dedi (Anbiyo, 83). Alloh oyog'ini yerga urishni buyurdi, chiqqan buloq suvida yuvinib shifo topdi va ne'matlari ikki barobar qaytarildi.",s:"Musibat — sinov; sabr qilgan oxirida yutadi."},
+ {n:"Shuayb",l:"«Payg'ambarlarning xatibi»",q:"Madyan",d:"Madyan qavmi o'lchov va tarozida aldab, yo'l to'sib talonchilik qilardi. Shuayb ularni tavhidga, halol savdoga chaqirdi va go'zal nutqi bilan nasihat qildi. Ular masxara qilishdi va qattiq zilzila hamda sayha bilan halok bo'ldilar (A'rof, 85–93). Ko'p mufassirlar Muso alayhissalom uylangan Madyanlik keksa solih kishi Shuayb bo'lgan deyishadi (bunda ixtilof bor).",s:"Savdoda halollik — iymonning bir qismi."},
+ {n:"Muso",l:"Kalimulloh — Alloh bilan so'zlashgan",q:"Misr va Bani Isroil",d:"Fir'avn Bani Isroilning o'g'il bolalarini o'ldirayotgan paytda tug'ildi; onasi uni savatda Nil daryosiga qo'ydi va u Fir'avn saroyida o'sdi. Madyanga qochib, 10 yil yashadi. Tur tog'ida Alloh u bilan gaplashdi va payg'ambarlik berdi. Asosi ilonga aylanishi, qo'lining oppoq porlashi kabi mo'jizalar bilan Fir'avnga bordi. Sehrgarlar iymon keltirdi. Alloh dengizni yorib, Bani Isroilni qutqardi, Fir'avn g'arq bo'ldi. Unga Tavrot berildi. Qur'onda eng ko'p zikr qilingan payg'ambar; ulul-azmlardan.",s:"Zolim qanchalik kuchli bo'lmasin, oxiri haqning g'alabasi."},
+ {n:"Horun",l:"Musoning akasi va vaziri",q:"Bani Isroil",d:"Muso alayhissalom duosi bilan unga yordamchi payg'ambar qilindi: «Mening ahlimdan bir vazir qil — akam Horunni» (Toha, 29–30). Notiq edi. Muso Tur tog'iga ketganda qavmga boshchilik qildi; Somiriy buzoqqa sig'inishga chaqirganda ularni qaytardi.",s:"Haq yo'lda bir-biriga yelkadosh bo'lish."},
+ {n:"Zulkifl",l:"Sabrlilar va yaxshilar qatorida",q:"—",d:"Qur'onda ikki joyda zikr qilingan: «Ismoil, Idris va Zulkiflni ham (eslang). Barchalari sabr qiluvchilardan edi» (Anbiyo, 85); «...hammalari yaxshilardandir» (Sod, 48). Uning qissasi haqida Qur'onda tafsilot yo'q.",s:"Alloh nazdida maqtov — sabr va solihlik bilan."},
+ {n:"Dovud",l:"Podsho va payg'ambar",q:"Bani Isroil",d:"Yosh yigitligida zolim Jolutni toshotar bilan o'ldirdi (Baqara, 251). Alloh unga podshohlik, hikmat va Zabur kitobini berdi. Tog'lar va qushlar u bilan birga tasbeh aytardi; temir qo'lida yumshab, undan sovut yasardi (Saba', 10–11). Payg'ambarimiz: «Allohga eng sevimli ro'za — Dovud ro'zasi: bir kun tutib, bir kun tutmasdi; eng sevimli namoz — Dovud namozi», deganlar (Buxoriy, Muslim). Faqat o'z qo'li mehnatidan yerdi (Buxoriy).",s:"Podsho bo'lsa ham o'z mehnati bilan yeyish va ibodatda mo'tadillik."},
+ {n:"Sulaymon",l:"Dovudning o'g'li, ulug' podsho",q:"Bani Isroil (Quddus)",d:"Alloh unga hech kimga berilmagan mulk berdi: shamol uning amri bilan esardi, jinlar unga xizmat qilardi, qushlar va hayvonlar tilini bilardi. Chumoli o'z qavmini ogohlantirganini eshitib, kulib shukr qildi (Naml, 18–19). Hudhud qushi orqali Saba' malikasi Bilqis va uning quyoshga sig'inadigan qavmidan xabar topdi; malika oxiri iymon keltirdi. Baytul Maqdis masjidini qayta qurdi.",s:"Ne'mat qanchalik katta bo'lsa, shukr ham shuncha ko'p bo'lishi kerak."},
+ {n:"Ilyos",l:"Ba'l butiga qarshi da'vatchi",q:"Bani Isroil (Ba'labak)",d:"Qavmi Ba'l nomli butga sig'inardi. «Allohdan qo'rqmaysizlarmi? Ba'lga duo qilib, eng go'zal yaratuvchini tark etasizlarmi?» deb da'vat qildi (Soffot, 123–132). Qavmi uni inkor qildi.",s:"Tavhidga da'vat har zamonda davom etadi."},
+ {n:"Alyasa'",l:"Ilyosning shogirdi va vorisi",q:"Bani Isroil",d:"Qur'onda ikki joyda boshqa payg'ambarlar qatorida zikr qilingan (An'om, 86; Sod, 48). Ilyos alayhissalomdan keyin Bani Isroilni hidoyatga chaqirgan.",s:"Ilm va da'vat ustozdan shogirdga meros bo'lib o'tadi."},
+ {n:"Yunus",l:"Zun-nun — baliq sohibi",q:"Naynavo (Mavsil, Iroq)",d:"Qavmi iymon keltirmagach, Allohning izni kelmasdan g'azablanib ketib qoldi. Kemaga mindi, qur'a unga chiqib dengizga tashlandi va uni katta baliq yutdi. Zulmatlar ichida: «La ilaha illa anta, subhanaka inniy kuntu minaz-zolimin» (Sendan o'zga iloh yo'q, Sen poksan, men zolimlardan bo'ldim) deb duo qildi (Anbiyo, 87). Alloh uni qutqardi. Qavmi esa azob alomatlarini ko'rib tavba qildi va azob ulardan qaytarildi — bunday bo'lgan yagona qavm (Yunus, 98).",s:"Qiyinchilikda Allohga qaytish va o'z xatosini tan olish — najot kaliti."},
+ {n:"Zakariyo",l:"Maryamning kafili",q:"Bani Isroil (Quddus)",d:"Maryamni tarbiyasiga oldi. Har kirganida uning oldida mavsumsiz mevalar ko'rardi. Shunda keksa bo'lsa ham, ayoli tug'mas bo'lsa ham, solih farzand so'rab yashirincha duo qildi (Maryam, 3–6). Alloh unga Yahyo bilan bashorat berdi; alomati — uch kun odamlarga ishora bilan gapirishi bo'ldi.",s:"Duoda umidsizlanmaslik — Alloh uchun sabablar shart emas."},
+ {n:"Yahyo",l:"Zakariyoning o'g'li",q:"Bani Isroil",d:"Ismini Alloh qo'ydi, undan oldin hech kim bu ismni olmagan (Maryam, 7). Bolaligidayoq unga hikmat berildi. Ota-onasiga mehribon, pok, taqvodor edi (Maryam, 12–15). Iso alayhissalomni tasdiqlovchi bo'lgan. Zolim podsho buyrug'i bilan shahid qilingani rivoyat qilinadi.",s:"Yoshlikda taqvo va ota-onaga yaxshilik."},
+ {n:"Iso",l:"Ruhulloh, Maryamning o'g'li",q:"Bani Isroil",d:"Alloh uni otasiz, Maryamdan yaratdi (Oli Imron, 59). Beshikda gapirib: «Men Allohning bandasiman, menga Kitob berdi va payg'ambar qildi», dedi (Maryam, 30). Alloh izni bilan ko'rni, pesni davoladi, o'likni tiriltirdi, loydan qush yasab pufladi. Unga Injil berildi. «Mendan keyin keladigan, ismi Ahmad bo'lgan payg'ambar» bashoratini berdi (Saff, 6). Dushmanlari uni o'ldirmadi ham, osmadi ham, balki Alloh uni O'ziga ko'tardi (Niso, 157–158). Qiyomat oldidan qaytib tushadi (Buxoriy, Muslim). Ulul-azm payg'ambarlardan.",s:"Payg'ambarlarni ortiqcha ulug'lab, ilohiylashtirish ham, kamsitish ham noto'g'ri."},
+ {n:"Muhammad ﷺ",l:"Xotamun-nabiyyin — payg'ambarlarning so'nggisi",q:"Butun insoniyat va jinlarga",d:"Allohning so'nggi Payg'ambari, olamlarga rahmat. Unga Qur'on nozil qilindi. Undan keyin payg'ambar yo'q (Ahzob, 40). Hayoti ushbu ilovaning barcha bo'limlarida batafsil.",s:"Unga ergashish — Allohning muhabbatiga erishish yo'li (Oli Imron, 31)."}
+];
+
+/* ===================== SIYRATDAN SABOQLAR ===================== */
+const SABOQ = {
+ "Fil voqeasi":"Alloh O'z uyini himoya qiladi. Kuch va qo'shin Alloh irodasi oldida hech narsa emas.",
+ "Muborak tavallud":"Olamlarga rahmat bo'lgan zotning tug'ilishi — insoniyat uchun eng katta ne'mat.",
+ "Otasi Abdulloh vafoti":"Yetimlik zaiflik emas. Alloh O'zi tarbiyalagan zotni hech kimga muhtoj qilmaydi (Zuho, 6).",
+ "Halima Sa'diya qo'lida":"Kim Allohning sevgan bandasiga yaxshilik qilsa, uning xonadoniga baraka kiradi.",
+ "Onasi Omina vafoti":"Musibatlar kichik yoshdan sabr va kuchli iroda tarbiyalaydi.",
+ "Shom safari va Bahiro rohib":"Payg'ambarlik alomatlari avvalgi kitob ahliga ham ma'lum edi.",
+ "Hilful fuzul":"Zulmga qarshi ezgu ittifoq — qaysi davrda bo'lmasin, Islom uni qo'llaydi.",
+ "Cho'ponlik va savdo":"Halol mehnat — payg'ambarlar sunnati. Ishonchlilik obro'ning asosi.",
+ "Xadicha onamizga uylanish":"Oilada tanlov mezoni — boylik emas, axloq va omonatdorlik.",
+ "Ka'ba qurilishi va Hajarul asvad":"Hikmat va adolat bilan nizoni tinch hal qilish mumkin.",
+ "Birinchi vahiy":"Islomning birinchi buyrug'i — «O'qi!». Ilm — dinning poydevori. Qiyin paytda yaqin inson tasallisi katta kuch.",
+ "Maxfiy da'vat":"Da'vatda hikmat: sharoitni hisobga olib, bosqichma-bosqich harakat qilish.",
+ "Ochiq da'vat":"Haqni aytish yaqin qarindoshdan boshlanadi, garchi u qarshi chiqsa ham.",
+ "Qiynoqlar":"Iymon sinovsiz bo'lmaydi. Zaif ko'ringanlar — Bilol, Sumayya — iymonda eng kuchlilar edi.",
+ "Habashaga hijrat":"Dinni saqlash uchun joy o'zgartirish mumkin. Adolatli hukmdor — kim bo'lishidan qat'i nazar — hurmatga loyiq.",
+ "Hamza va Umar Islomi":"Qalblar Allohning qo'lida — eng ashaddiy dushman ham eng sodiq do'stga aylanishi mumkin.",
+ "Shi'bi Abu Tolib qamali":"Iqtisodiy bosim ham haqni to'xtata olmaydi. Birdamlik — qiyinchilikdan chiqish yo'li.",
+ "Qayg'u yili (Ommul huzn)":"Eng yaqin tayanchlardan ayrilish ham Allohga tavakkulni kuchaytiradi.",
+ "Toif safari":"Ozor berganlarga ham duoibad qilmaslik — rahmat payg'ambarining axloqi. Har qiyinchilikdan keyin yengillik bor: Toifdan keyin Me'roj keldi.",
+ "Isro va Me'roj":"Namoz — Me'roj sovg'asi, mo'minning Robbi bilan uchrashuvi. Abu Bakr kabi so'zsiz tasdiqlash — kuchli iymon belgisi.",
+ "Birinchi Aqaba bay'ati":"Ilm o'rgatuvchi muallim yuborish — jamiyat qurishning birinchi qadami.",
+ "Hijrat":"Rejalashtirish va tavakkul birga bo'ladi: Payg'ambarimiz har bir sababni qildilar, natijani Allohga topshirdilar. «Qayg'urma, Alloh biz bilan».",
+ "Quba va Madina":"Yangi jamiyat qurishda birinchi ish — masjid qurish.",
+ "Yangi jamiyat":"Masjid, birodarlik va adolatli qonun — sog'lom jamiyatning uch ustuni.",
+ "Badr g'azoti":"G'alaba sondan emas, Allohning yordamidan. Maslahat qilish (Hubob ibn Munzir fikri) — sunnat.",
+ "Uhud g'azoti":"Rahbar buyrug'iga xilof qilish va dunyo molini ko'zlash mag'lubiyatga olib keladi. Mag'lubiyat ham — tarbiya.",
+ "Xandaq (Ahzob) g'azoti":"Yangi fikrni (Salmonning xandaq maslahati) qabul qilish. Rahbar ham askarlari bilan birga mehnat qiladi.",
+ "Hudaybiya sulhi":"Ko'rinishda yon berish — aslida katta fath bo'lishi mumkin. Uzoqni ko'zlab sabr qilish.",
+ "Xaybar fathi":"G'alaba Allohga va Rasuliga muhabbat bilan keladi.",
+ "Mu'ta jangi":"Oz kuch bilan qo'shinni saqlab qolish ham g'alaba. Rahbar o'z o'rnini tayyorlab qo'yishi kerak.",
+ "Makka fathi":"Kuch qo'lda bo'lganda kechirish — eng buyuk axloq. Kibr emas, tavoze: Payg'ambarimiz boshlarini egib kirdilar.",
+ "Hunayn va Toif":"Ko'plikka mag'rurlanish zarar keltiradi. G'alaba faqat Allohdan.",
+ "Tabuk g'azoti":"Qiyin paytda sadaqa va jihod — iymon o'lchovi. Rostgo'ylik oxiri najot beradi (Ka'b ibn Molik).",
+ "Ibrohimning vafoti":"Ko'z yosh to'kish — rahmat, lekin faqat Alloh rozi bo'ladigan so'zni aytish. Xurofotni rad etish.",
+ "Vidolashuv haji":"Inson huquqlari, ayollar haqi, adolat va Qur'on-sunnatni mahkam tutish — butun ummatga vasiyat.",
+ "Oxirgi kunlar":"Oxirgi vasiyat — namoz va qo'l ostidagilarga yaxshilik.",
+ "Vafotlari":"Payg'ambarimiz ham inson edilar, vafot etdilar. Ibodat faqat Allohga, U tirik va o'lmaydi."
+};
+
+/* ===================== SUNNATLAR ===================== */
+const SUNNAT = [
+ {c:"🍽️ Ovqatlanish",i:[
+  ["Boshida «Bismillah» deyish, o'ng qo'l bilan va o'z oldidan yeyish","Buxoriy, Muslim"],
+  ["Unutilsa: «Bismillahi avvalahu va oxirahu» deyish","Abu Dovud, Termiziy"],
+  ["Taomni hech qachon aybsitmaslik — yoqsa yeyish, yoqmasa tark qilish","Buxoriy, Muslim"],
+  ["Tushib ketgan luqmani tozalab yeyish, barmoqlarni yalash","Muslim"],
+  ["Qorinni to'ldirmaslik: uchdan biri taom, uchdan biri suv, uchdan biri nafas uchun","Termiziy"],
+  ["O'tirib ichish va uch nafasda ichish, idishga nafas chiqarmaslik","Muslim; Buxoriy, Muslim"],
+  ["Ovqatdan keyin Allohga hamd aytish","Muslim, Abu Dovud"]]},
+ {c:"🌙 Uxlash",i:[
+  ["Tahorat bilan, o'ng yonboshga yotish","Buxoriy, Muslim"],
+  ["Yotishdan oldin to'shakni qoqish","Buxoriy, Muslim"],
+  ["Oyatul Kursini o'qish — tong otguncha Alloh tomonidan qo'riqchi bo'ladi","Buxoriy"],
+  ["Ixlos, Falaq va Nos suralarini o'qib, kaftlarga puflab, badanga surtish (3 marta)","Buxoriy"],
+  ["33 Subhanalloh, 33 Alhamdulillah, 34 Allohu akbar","Buxoriy, Muslim"],
+  ["Xuftondan keyin keraksiz suhbatni qilmay, erta uxlash","Buxoriy, Muslim"]]},
+ {c:"💧 Tahorat va poklik",i:[
+  ["Misvok ishlatish — «Ummatimga og'ir bo'lmasa, har namozda misvokni buyurardim»","Buxoriy, Muslim"],
+  ["Tahoratni «Bismillah» bilan, o'ngdan boshlash","Abu Dovud; Buxoriy, Muslim"],
+  ["Tahoratdan keyin shahodat aytish — jannatning sakkiz eshigi ochiladi","Muslim"],
+  ["Hojatxonaga chap oyoq bilan kirib, o'ng oyoq bilan chiqish va duolarini aytish","Buxoriy, Muslim; Abu Dovud"],
+  ["Juma kuni g'usl qilish","Buxoriy, Muslim"],
+  ["Fitrat sunnatlari: tirnoq olish, mo'ylovni qisqartirish, xatna va boshqalar","Buxoriy, Muslim"]]},
+ {c:"🤝 Salom va muomala",i:[
+  ["Salomni yoyish — «O'zaro muhabbat qiladigan narsani aytaymi? Salomni yoyinglar»","Muslim"],
+  ["Kichik kattaga, yuruvchi o'tirganga, oz ko'pga salom beradi","Buxoriy"],
+  ["Ko'rishganda qo'l berish (musofaha) — ajralishdan oldin gunohlari kechiriladi","Abu Dovud, Termiziy"],
+  ["Tabassum bilan qarshi olish — u ham sadaqa","Termiziy"],
+  ["Bemorni ko'rgani borish","Buxoriy, Muslim"],
+  ["Mehmonni hurmat qilish va qo'shniga ozor bermaslik","Buxoriy, Muslim"],
+  ["Uch kishi bo'lsa, ikki kishi uchinchisidan alohida pichirlashmasligi","Buxoriy, Muslim"]]},
+ {c:"👕 Kiyinish",i:[
+  ["Kiyim va poyabzalni o'ngdan kiyib, chapdan yechish","Buxoriy, Muslim"],
+  ["Oq kiyimni afzal ko'rish — «kiyimlaringizning yaxshisi oq»","Abu Dovud, Termiziy"],
+  ["Yangi kiyim kiyganda Allohga hamd aytish","Abu Dovud, Termiziy"],
+  ["Erkaklar uchun ipak va oltin taqmaslik","Abu Dovud, Nasoiy"]]},
+ {c:"🕌 Masjid va namoz",i:[
+  ["Masjidga o'ng oyoq bilan kirib, duo o'qish","Muslim; Hokim"],
+  ["Kirganda ikki rakat tahiyyatul masjid o'qish","Buxoriy, Muslim"],
+  ["Bomdodning ikki rakat sunnati — «dunyo va undagi narsalardan yaxshiroq»","Muslim"],
+  ["Kunlik 12 rakat ravotib sunnat — jannatda uy quriladi","Muslim"],
+  ["Farzdan keyin 33–33–33 tasbeh va «La ilaha illallohu vahdahu...» bilan 100 ga to'ldirish","Muslim"],
+  ["Har farz namozdan keyin Oyatul Kursi o'qish","Nasoiy"]]},
+ {c:"📿 Juma kuni",i:[
+  ["G'usl qilish, xushbo'ylanish, yaxshi kiyim kiyish","Buxoriy"],
+  ["Masjidga erta borish","Buxoriy, Muslim"],
+  ["Kahf surasini o'qish","Hokim, Bayhaqiy"],
+  ["Payg'ambarimizga ko'p salovat aytish","Abu Dovud"],
+  ["Duo ijobat bo'ladigan soatni izlash","Buxoriy, Muslim"]]},
+ {c:"🧳 Safar va boshqalar",i:[
+  ["Safarga chiqishda safar duosini o'qish","Muslim"],
+  ["Uch kishi safarga chiqsa, birini amir qilish","Abu Dovud"],
+  ["Safardan qaytgach masjidda ikki rakat namoz o'qish","Buxoriy, Muslim"],
+  ["Aksa urganda «Alhamdulillah», eshitgan «Yarhamukalloh» deydi","Buxoriy"],
+  ["Esnaganda og'izni qo'l bilan yopish","Muslim"]]}
+];
+const DAILY_SUNNAT = ["Bomdod sunnatini o'qidim","Misvok ishlatdim","Ovqatni Bismillah bilan, o'ng qo'l bilan yedim","Salomni birinchi bo'lib berdim","Tabassum bilan muomala qildim","Farzlardan keyin tasbeh aytdim","Oyatul Kursini o'qidim","Tonggi va kechki zikrlarni aytdim","Payg'ambarimizga salovat aytdim","Tahorat bilan, o'ng yonboshda uxladim","Ota-onamga yaxshilik qildim","Kimgadir sadaqa yoki yordam berdim"];
+
+/* ===================== DUOLAR ===================== */
+const DUOLAR = [
+ {t:"Ovqatdan oldin",ar:"بِسْمِ اللّٰهِ",tr:"Bismillah",m:"Allohning nomi bilan (boshlayman).",s:"Buxoriy, Muslim"},
+ {t:"Ovqatdan keyin",ar:"اَلْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنِي هٰذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",tr:"Alhamdu lillahillaziy at'amaniy hazo va rozaqoniyhi min g'oyri havlin minniy va la quvvah",m:"Menga bu taomni yedirgan va mendan hech qanday kuch-quvvatsiz rizq qilib bergan Allohga hamd bo'lsin. (Uni aytganning o'tgan gunohlari kechiriladi.)",s:"Abu Dovud, Termiziy"},
+ {t:"Uxlashdan oldin",ar:"بِاسْمِكَ اللّٰهُمَّ أَمُوتُ وَأَحْيَا",tr:"Bismika Allohumma amutu va ahyo",m:"Allohim, Sening isming bilan o'laman va tirilaman.",s:"Buxoriy"},
+ {t:"Uyg'onganda",ar:"اَلْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",tr:"Alhamdu lillahillaziy ahyana ba'da ma amatana va ilayhin-nushur",m:"Bizni o'ldirganidan keyin tiriltirgan Allohga hamd bo'lsin, qaytish ham Uninggadir.",s:"Buxoriy"},
+ {t:"Hojatxonaga kirishda",ar:"اَللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",tr:"Allohumma inniy a'uzu bika minal xubusi val xabois",m:"Allohim, erkak va urg'ochi shaytonlardan Senga panoh so'rayman.",s:"Buxoriy, Muslim"},
+ {t:"Hojatxonadan chiqqanda",ar:"غُفْرَانَكَ",tr:"G'ufronaka",m:"(Allohim,) Sendan mag'firat so'rayman.",s:"Abu Dovud, Termiziy"},
+ {t:"Tahoratdan keyin",ar:"أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",tr:"Ashhadu an la ilaha illallohu vahdahu la shariyka lah, va ashhadu anna Muhammadan abduhu va rosuluh",m:"Guvohlik beramanki, yagona, sherigi yo'q Allohdan o'zga iloh yo'q va guvohlik beramanki, Muhammad Uning bandasi va Rasulidir.",s:"Muslim"},
+ {t:"Uydan chiqishda",ar:"بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",tr:"Bismillahi tavakkaltu alalloh, va la havla va la quvvata illa billah",m:"Allohning nomi bilan, Allohga tavakkul qildim. Kuch-quvvat faqat Alloh bilandir.",s:"Abu Dovud, Termiziy"},
+ {t:"Masjidga kirishda",ar:"اَللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",tr:"Allohummaftah liy abvaba rohmatik",m:"Allohim, menga rahmatingning eshiklarini och.",s:"Muslim"},
+ {t:"Masjiddan chiqishda",ar:"اَللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",tr:"Allohumma inniy as'aluka min fazlik",m:"Allohim, Sendan fazlingni so'rayman.",s:"Muslim"},
+ {t:"Kiyim kiyganda",ar:"اَلْحَمْدُ لِلّٰهِ الَّذِي كَسَانِي هٰذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",tr:"Alhamdu lillahillaziy kasaniy hazo va rozaqoniyhi min g'oyri havlin minniy va la quvvah",m:"Menga buni kiydirgan va mendan kuch-quvvatsiz rizq qilib bergan Allohga hamd bo'lsin.",s:"Abu Dovud, Termiziy"},
+ {t:"Safar duosi (ulovga minganda)",ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ",tr:"Subhanallaziy saxxoro lana hazo va ma kunna lahu muqriniyn, va inna ila Robbina lamunqalibun",m:"Buni bizga bo'ysundirgan Zot pokdir, biz bunga qodir emas edik. Albatta, biz Robbimizga qaytuvchimiz (Zuxruf, 13–14).",s:"Muslim"},
+ {t:"Aksa urganda",ar:"اَلْحَمْدُ لِلّٰهِ — يَرْحَمُكَ اللّٰهُ — يَهْدِيكُمُ اللّٰهُ وَيُصْلِحُ بَالَكُمْ",tr:"Alhamdulillah — Yarhamukalloh — Yahdiykumullohu va yuslihu balakum",m:"Aksa urgan: «Allohga hamd». Eshitgan: «Alloh senga rahm qilsin». U javoban: «Alloh sizni hidoyat qilsin va holingizni isloh qilsin».",s:"Buxoriy"},
+ {t:"Tong va kechda",ar:"اَللّٰهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",tr:"Allohumma bika asbahna va bika amsayna va bika nahya va bika namutu va ilaykan-nushur",m:"Allohim, Sen bilan tongga kirdik, Sen bilan kechga kirdik, Sen bilan yashaymiz, Sen bilan o'lamiz va qaytish Sengadir. (Kechqurun «ilaykal masiyr» deyiladi.)",s:"Abu Dovud, Termiziy"},
+ {t:"Sayyidul istig'for (eng ulug' istig'for)",ar:"اَللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",tr:"Allohumma anta Robbiy, la ilaha illa ant, xolaqtaniy va ana abduk, va ana ala ahdika va va'dika mastato't, a'uzu bika min sharri ma sona't, abu'u laka bini'matika alayya, va abu'u bizanbiy, fag'firliy, fainnahu la yag'firuz-zunuba illa ant",m:"Allohim, Sen Robbimsan, Sendan o'zga iloh yo'q. Meni yaratding, men Sening bandangman. Qodir bo'lganimcha Senga bergan ahdim va va'dam ustidaman. Qilgan ishlarimning yomonligidan Senga panoh so'rayman. Menga bergan ne'matingni tan olaman, gunohimni ham tan olaman. Meni kechir, gunohlarni faqat Sen kechirasan. (Kunduzi ishonch bilan aytib, kechgacha vafot etgan jannatga kiradi.)",s:"Buxoriy"},
+ {t:"Qiyinchilikda (Yunus a.s. duosi)",ar:"لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",tr:"La ilaha illa anta subhanaka inniy kuntu minaz-zolimiyn",m:"Sendan o'zga iloh yo'q, Sen poksan, albatta, men zolimlardan bo'ldim (Anbiyo, 87). Musulmon bu bilan duo qilsa, Alloh ijobat qiladi.",s:"Termiziy"},
+ {t:"Dunyo va oxirat yaxshiligi",ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",tr:"Robbana atina fid-dunya hasanatan va fil axiroti hasanatan va qina azaban-nar",m:"Robbimiz, bizga dunyoda ham yaxshilik, oxiratda ham yaxshilik ber va bizni do'zax azobidan saqla (Baqara, 201). Payg'ambarimiz eng ko'p qiladigan duo.",s:"Buxoriy, Muslim"},
+ {t:"Ota-ona uchun",ar:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",tr:"Robbirhamhuma kama robbayaniy sog'iyro",m:"Robbim, ular meni kichikligimda tarbiyalaganlaridek, Sen ham ularga rahm qil (Isro, 24).",s:"Qur'on"},
+ {t:"Ilm so'rash",ar:"رَبِّ زِدْنِي عِلْمًا",tr:"Robbi zidniy ilma",m:"Robbim, ilmimni ziyoda qil (Toha, 114).",s:"Qur'on"},
+ {t:"Majlis kafforati (suhbat oxirida)",ar:"سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",tr:"Subhanakallohumma va bihamdik, ashhadu an la ilaha illa ant, astag'firuka va atubu ilayk",m:"Allohim, Seni hamding bilan poklayman. Sendan o'zga iloh yo'qligiga guvohlik beraman. Sendan mag'firat so'rayman va Senga tavba qilaman. (Majlisdagi xatolarga kafforat bo'ladi.)",s:"Termiziy"},
+ {t:"Bemorni ko'rganda",ar:"لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللّٰهُ",tr:"La ba's, tohurun in sha Alloh",m:"Zarari yo'q, in sha Alloh, (gunohlardan) poklanish.",s:"Buxoriy"},
+ {t:"Kun davomida zikr",ar:"سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ",tr:"Subhanallohi va bihamdih",m:"Allohni hamdi bilan poklayman. Kuniga 100 marta aytganning gunohlari dengiz ko'pigicha bo'lsa ham kechiriladi.",s:"Buxoriy, Muslim"},
+ {t:"Salovati Ibrohimiya",ar:"اَللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اَللّٰهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",tr:"Allohumma solli ala Muhammadin va ala ali Muhammad, kama sollayta ala Ibrohiyma va ala ali Ibrohiym, innaka hamiydun majiyd. Allohumma barik ala Muhammadin va ala ali Muhammad, kama barakta ala Ibrohiyma va ala ali Ibrohiym, innaka hamiydun majiyd",m:"Allohim, Ibrohim va Ibrohim oilasiga salovat yo'llaganingdek, Muhammad va Muhammad oilasiga ham salovat yo'lla. Albatta, Sen maqtovga loyiq, ulug'sen. Allohim, Ibrohim va oilasiga baraka berganingdek, Muhammad va oilasiga ham baraka ber.",s:"Buxoriy, Muslim"}
+];
+
+/* ===================== TOBE'INLAR VA ULAMOLAR ===================== */
+const ULAMO = [
+ {n:"Uvays Qaraniy",y:"vaf. 37-h.",j:"Yaman",g:"Tobe'inlar",d:"Payg'ambarimiz zamonida yashab, onasiga xizmat qilgani uchun u zotni ko'ra olmagan. Payg'ambarimiz Umar r.a.ga: «Yamandan Uvays ismli kishi keladi... onasiga juda yaxshilik qiladi. Agar Allohga qasam ichsa, Alloh uni rost qiladi. Imkoning bo'lsa, undan senga mag'firat so'rashini so'ra», deganlar (Muslim). Siffin jangida Ali r.a. tomonida shahid bo'lgani rivoyat qilinadi."},
+ {n:"Said ibn Musayyib",y:"15–94-h.",j:"Madina",g:"Tobe'inlar",d:"Tobe'inlarning sayyidi, Madinaning yetti faqihining eng kattasi. Abu Hurayraning kuyovi, uning hadislarini eng yaxshi biluvchi. 40 yil takbiri ulani o'tkazib yubormagani aytiladi."},
+ {n:"Hasan Basriy",y:"21–110-h.",j:"Basra",g:"Tobe'inlar",d:"Ummu Salama onamizning xizmatkori Xayraning o'g'li, Umar xalifaligida Madinada tug'ilgan. Zuhd, va'z va ilmda o'z zamonasining imomi. Yuzdan ortiq sahobani ko'rgan."},
+ {n:"Umar ibn Abdulaziz",y:"61–101-h.",j:"Damashq",g:"Tobe'inlar",d:"Umaviy xalifa, onasi tarafidan Umar ibn Xattobning chevarasi. Ikki yarim yillik xalifaligida adolatni shunchalik tikladiki, zakot oladigan faqir topilmay qolgani rivoyat qilinadi. Ulamolar uni «beshinchi roshid xalifa» deydi. Hadislarni rasmiy ravishda yozib to'plashni buyurgan."},
+ {n:"Imom Abu Hanifa",y:"80–150-h.",j:"Kufa",g:"To'rt mazhab imomlari",d:"Nu'mon ibn Sobit — «Imomi A'zam». Anas ibn Molik kabi sahobalarni ko'rgani uchun tobe'inlardan sanaladi. Ustozi Hammod orqali Abdulloh ibn Mas'udning ilmini oldi. Hanafiy mazhabining asoschisi — O'zbekiston musulmonlari shu mazhabga amal qiladi. Qozilik lavozimini rad etgani uchun zindonda vafot etdi."},
+ {n:"Imom Molik",y:"93–179-h.",j:"Madina",g:"To'rt mazhab imomlari",d:"Madina imomi, molikiy mazhabi asoschisi. «Al-Muvatto» — eng qadimgi hadis va fiqh kitoblaridan. Hadisga hurmatdan Madinada otga minmasdi."},
+ {n:"Imom Shofi'iy",y:"150–204-h.",j:"G'azza — Misr",g:"To'rt mazhab imomlari",d:"Muhammad ibn Idris, Qurayshdan. Imom Molikning shogirdi. Fiqh usuli ilmiga asos solgan «Ar-Risola»ning muallifi. Shofi'iy mazhabi asoschisi."},
+ {n:"Imom Ahmad ibn Hanbal",y:"164–241-h.",j:"Bag'dod",g:"To'rt mazhab imomlari",d:"Imom Shofi'iyning shogirdi, hanbaliy mazhabi asoschisi. 27 mingdan ortiq hadisni o'z ichiga olgan «Al-Musnad» muallifi. Qur'onni maxluq deb aytishga majburlangan qiynoqlarga (mihna) sabr qilgan."},
+ {n:"Imom Doramiy",y:"181–255-h.",j:"Samarqand",g:"Movarounnahr va Xuroson ulamolari",d:"Abdulloh ibn Abdurrahmon. «Sunani Doramiy» (Musnadi Doramiy) muallifi. Samarqand qoziligiga tayinlanib, bir kun hukm chiqargach iste'fo bergan. Imom Muslim va Termiziy undan hadis rivoyat qilgan."},
+ {n:"Imom Buxoriy",y:"194–256-h.",j:"Buxoro — Xartang",g:"Movarounnahr va Xuroson ulamolari",d:"Muhammad ibn Ismoil — «Amirul mo'minin fil hadis». 600 ming hadisdan saralab, 16 yil davomida «Al-Jome' as-sahih»ni yozdi — Qur'ondan keyingi eng sahih kitob. Har bir hadisni yozishdan oldin g'usl qilib, ikki rakat namoz o'qigan. Samarqand yaqinidagi Xartang qishlog'ida vafot etib, o'sha yerda dafn qilingan."},
+ {n:"Imom Muslim",y:"206–261-h.",j:"Nishopur",g:"Movarounnahr va Xuroson ulamolari",d:"Muslim ibn Hajjoj. «Sahihi Muslim» — Buxoriydan keyingi eng sahih kitob. Imom Buxoriyning shogirdi va uni juda hurmat qilgan."},
+ {n:"Imom Termiziy",y:"209–279-h.",j:"Termiz",g:"Movarounnahr va Xuroson ulamolari",d:"Muhammad ibn Iso, Termiz yaqinidagi Bug' qishlog'idan. «Sunani Termiziy» (Al-Jome') va Payg'ambarimiz sifatlariga bag'ishlangan «Ash-Shamoil al-Muhammadiyya» muallifi. Imom Buxoriyning eng mashhur shogirdi. Umrining oxirida ko'zlari ojiz bo'lgan."},
+ {n:"Abu Mansur Moturidiy",y:"vaf. 333-h.",j:"Samarqand",g:"Movarounnahr va Xuroson ulamolari",d:"Ahli sunna val jamoa aqidasining ikki imomidan biri — moturidiya aqidaviy maktabining asoschisi. «Kitobut-tavhid» va «Ta'vilotu ahlis-sunna» tafsiri muallifi. Samarqanddagi Chokardiza qabristoniga dafn qilingan."},
+ {n:"Abu Lays Samarqandiy",y:"vaf. 373-h.",j:"Samarqand",g:"Movarounnahr va Xuroson ulamolari",d:"«Imomul huda» deb atalgan faqih va mufassir. «Tanbehul g'ofilin» va «Bahrul ulum» tafsiri muallifi."},
+ {n:"Najmiddin Umar Nasafiy",y:"461–537-h.",j:"Nasaf (Qarshi) — Samarqand",g:"Movarounnahr va Xuroson ulamolari",d:"«Al-Aqoid an-Nasafiyya» muallifi — moturidiya aqidasining asosiy matni, asrlar davomida madrasalarda o'qitilgan."},
+ {n:"Burhoniddin Marg'inoniy",y:"511–593-h.",j:"Marg'ilon — Samarqand",g:"Movarounnahr va Xuroson ulamolari",d:"Hanafiy fiqhining eng mashhur kitobi «Al-Hidoya» muallifi. Butun islom olamida hanafiy fiqhi shu kitob asosida o'qitiladi. Samarqandda dafn qilingan."},
+ {n:"Ahmad Yassaviy",y:"vaf. 562-h. (1166-m.)",j:"Turkiston (Yassi)",g:"Movarounnahr va Xuroson ulamolari",d:"Turkiy xalqlar orasida tasavvuf va Islom ma'rifatini yoygan ulug' shayx. «Hikmatlar»i turkiy tilda yozilgan. Yassaviya tariqati asoschisi."},
+ {n:"Bahouddin Naqshband",y:"718–791-h. (1318–1389-m.)",j:"Buxoro",g:"Movarounnahr va Xuroson ulamolari",d:"Naqshbandiya tariqatining asoschisi. «Dil ba yoru, dast ba kor» (Qalb Allohda, qo'l ishda) shiori bilan mashhur — halol mehnat va doimiy zikrni birga olib borishga chaqirgan. Buxoro yaqinidagi Qasri Orifonda dafn qilingan."},
+ {n:"Shayx Muhammad Sodiq Muhammad Yusuf",y:"1952–2015-m.",j:"Andijon — Toshkent",g:"Zamonaviy ulamolar",d:"1952-yil 15-aprelda Andijonda tug'ilgan. Buxoro Mir Arab madrasasi, Toshkent Islom instituti va Liviyadagi Islom universitetida tahsil olgan. 1989–1993-yillarda O'rta Osiyo va Qozog'iston musulmonlari idorasining muftiysi bo'lgan. «Tafsiri Hilol», «Hadis va hayot» turkumi, «Rasululloh sollallohu alayhi vasallam» kabi yuzdan ortiq kitob muallifi. 2015-yil 10-martda Toshkentda vafot etgan."}
+];
+
+/* ===================== VAQT CHIZIG'I ===================== */
+const VT = [
+ [571,0,"Tavallud, Fil voqeasi"],[575,4,"Sharhi sadr"],[577,6,"Onasi Omina vafoti"],[579,8,"Bobosi Abdulmuttalib vafoti"],[583,12,"Shom safari, Bahiro"],[586,15,"Fijor urushi"],[591,20,"Hilful fuzul"],[595,25,"Xadichaga uylanish"],[605,35,"Ka'ba qurilishi, Hajarul asvad"],
+ [610,40,"Birinchi vahiy · Xadicha, Abu Bakr, Ali, Zayd Islomi"],[613,43,"Ochiq da'vat"],[615,45,"Habashaga hijrat"],[616,46,"Hamza va Umar Islomi"],[617,47,"Shi'b qamali boshlandi"],[619,49,"Qayg'u yili, Toif safari"],[620,50,"Isro va Me'roj (taxminan)"],[621,51,"Birinchi Aqaba bay'ati"],[622,52,"Ikkinchi Aqaba · Hijrat"],
+ [623,53,"Masjidi Nabaviy, azon, birodarlik"],[624,54,"Badr · qibla o'zgarishi · Ramazon ro'zasi"],[625,55,"Uhud · Hamza shahid"],[626,56,"Bani Nazir"],[627,57,"Xandaq · Bani Qurayza"],[628,58,"Hudaybiya sulhi · podsholarga maktublar"],[629,59,"Xaybar · Umratul qazo · Mu'ta"],[630,60,"Makka fathi · Hunayn · Toif"],[631,61,"Tabuk · Elchilar yili"],[632,62,"Vidolashuv haji · Vafotlari (63 hijriy-qamariy yosh)"]
+];
+
+/* ===================== XARITA JOYLARI ===================== */
+const JOYLAR = [
+ ["Makka",21.42,39.83,"Tug'ilgan shahar, Ka'ba. 53 yoshgacha shu yerda yashadilar. 8-h.da fath qilindi."],
+ ["Madina",24.47,39.61,"Hijrat shahri (avvalgi nomi Yasrib). 10 yil yashab, shu yerda vafot etdilar."],
+ ["Toif",21.27,40.42,"Nubuvvatning 10-yilidagi da'vat safari; 8-h.da qamal."],
+ ["Badr",23.78,38.79,"2-h., Islomning birinchi katta g'alabasi."],
+ ["Xaybar",25.70,39.29,"7-h., yahudiy qal'alari fathi."],
+ ["Tabuk",28.38,36.57,"9-h., eng uzoq yurish."],
+ ["Mu'ta",31.07,35.70,"8-h., uch amir shahid bo'lgan jang."],
+ ["Quddus",31.78,35.23,"Masjidul Aqso — Isro manzili, birinchi qibla."],
+ ["Damashq",33.51,36.29,"Shom markazi. 14-h. Abu Ubayda va Xolid fath qildi."],
+ ["Busro",32.52,36.48,"12 yoshda Bahiro rohib bilan uchrashuv."],
+ ["Habasha (Aksum)",14.13,38.72,"Najoshiy yurti — birinchi hijrat manzili."],
+ ["Dumatul Jandal",29.81,39.87,"5-h.dagi g'azot."],
+ ["Kufa",32.03,44.40,"Sa'd ibn Abu Vaqqos asos solgan; Ali r.a. poytaxti."],
+ ["Qodisiya",31.70,44.50,"15-h., Fors ustidan g'alaba."],
+ ["San'o (Yaman)",15.37,44.19,"Muoz ibn Jabal yuborilgan yurt."]
+];
+const HIJRAT_YOLI = [[21.42,39.83],[21.38,39.85],[20.9,39.6],[21.9,38.95],[22.8,38.75],[23.7,38.85],[24.3,39.35],[24.44,39.62],[24.47,39.61]];
+
+/* ===================== YANGI SAVOLLAR ===================== */
+QS.push(
+ ["p","Qur'onda nomi zikr qilingan payg'ambarlar soni?",["25","124 000","313","10"],"Qur'onda 25 payg'ambarning nomi zikr qilingan."],
+ ["p","Ulul-azm payg'ambarlar kimlar?",["Nuh, Ibrohim, Muso, Iso, Muhammad","Odam, Nuh, Hud, Solih, Lut","Dovud, Sulaymon, Ayyub, Yunus, Yusuf","Ismoil, Is'hoq, Ya'qub, Yusuf, Muso"],"Ahqof, 35 va Ahzob, 7 oyatlariga ko'ra."],
+ ["p","Nuh alayhissalom qavmini necha yil da'vat qilgan?",["950","40","300","100"],"Ankabut, 14."],
+ ["p","Od qavmiga yuborilgan payg'ambar kim?",["Hud","Solih","Shuayb","Lut"],"Ahqofda yashagan kuchli qavm."],
+ ["p","Toshdan chiqqan tuya mo'jizasi qaysi payg'ambarga berilgan?",["Solih","Hud","Muso","Ibrohim"],"Samud qavmi tuyani so'yib, halok bo'ldi."],
+ ["p","«Ey olov, salqin va salomat bo'l» — kim haqida?",["Ibrohim","Muso","Yunus","Nuh"],"Anbiyo, 69."],
+ ["p","«Xalilulloh» — kimning laqabi?",["Ibrohim","Muso","Iso","Odam"],"Allohning do'sti."],
+ ["p","«Kalimulloh» — kimning laqabi?",["Muso","Ibrohim","Iso","Dovud"],"Alloh u bilan Tur tog'ida gaplashgan."],
+ ["p","Zamzam kimning oyog'i ostidan chiqqan?",["Ismoil","Ibrohim","Is'hoq","Ya'qub"],"Onasi Hojar Safo va Marva orasida yugurgan."],
+ ["p","«Bugun sizlarga malomat yo'q» degan payg'ambar kim?",["Yusuf","Muso","Ya'qub","Ayyub"],"Akalariga aytgan; Payg'ambarimiz ham Makka fathida shuni aytganlar."],
+ ["p","«Sabrun jamil» (chiroyli sabr) qaysi payg'ambar so'zi?",["Ya'qub","Ayyub","Yunus","Nuh"],"Yusufdan ayrilganda."],
+ ["p","Baliq qornida duo qilgan payg'ambar kim?",["Yunus","Nuh","Ilyos","Zakariyo"],"Zun-nun — baliq sohibi."],
+ ["p","Qavmi azob alomatini ko'rib tavba qilgan va azob qaytarilgan yagona qavm kimniki?",["Yunus","Nuh","Lut","Hud"],"Yunus, 98."],
+ ["p","Jolutni o'ldirgan payg'ambar kim?",["Dovud","Sulaymon","Muso","Horun"],"Baqara, 251."],
+ ["p","Chumolining gapini eshitib kulgan payg'ambar kim?",["Sulaymon","Dovud","Yunus","Idris"],"Naml, 18–19."],
+ ["p","Dovud alayhissalomga berilgan kitob qaysi?",["Zabur","Tavrot","Injil","Sahifalar"],"Tavrot — Musoga, Injil — Isoga."],
+ ["p","Madyan qavmiga yuborilgan payg'ambar kim?",["Shuayb","Solih","Hud","Lut"],"O'lchov va tarozida aldovchi qavm."],
+ ["p","Maryamni o'z kafolatiga olgan payg'ambar kim?",["Zakariyo","Yahyo","Imron","Iso"],"Oli Imron, 37."],
+ ["p","Ismi avval hech kimga qo'yilmagan payg'ambar kim?",["Yahyo","Iso","Idris","Ilyos"],"Maryam, 7."],
+ ["p","«Mendan keyin ismi Ahmad bo'lgan payg'ambar keladi» bashoratini kim bergan?",["Iso","Muso","Ibrohim","Yahyo"],"Saff, 6."],
+ ["m","Imom Buxoriy qayerda dafn qilingan?",["Samarqand yaqinidagi Xartangda","Buxoroda","Termizda","Nishopurda"],"256-hijriyda vafot etgan."],
+ ["m","Imom Buxoriy «Sahih»ini necha yilda yozgan?",["16 yil","3 yil","40 yil","1 yil"],"600 ming hadisdan saralab."],
+ ["m","«Shamoil al-Muhammadiyya» muallifi kim?",["Imom Termiziy","Imom Buxoriy","Imom Moturidiy","Imom Doramiy"],"Payg'ambarimiz sifatlariga bag'ishlangan."],
+ ["m","Ahli sunna aqidasidagi moturidiya maktabi asoschisi kim?",["Abu Mansur Moturidiy","Imom Ash'ariy","Imom Abu Hanifa","Umar Nasafiy"],"Samarqandlik olim."],
+ ["m","«Al-Hidoya» kitobi muallifi kim?",["Burhoniddin Marg'inoniy","Abu Lays Samarqandiy","Umar Nasafiy","Imom Termiziy"],"Hanafiy fiqhining eng mashhur kitobi."],
+ ["m","O'zbekiston musulmonlari qaysi mazhabga amal qiladi?",["Hanafiy","Molikiy","Shofi'iy","Hanbaliy"],"Imom Abu Hanifa mazhabi."],
+ ["m","«Dil ba yoru, dast ba kor» kimning shiori?",["Bahouddin Naqshband","Ahmad Yassaviy","Imom Buxoriy","Hasan Basriy"],"Qalb Allohda, qo'l ishda."],
+ ["m","Payg'ambarimiz Umarga duo so'rashni tavsiya qilgan tobe'in kim?",["Uvays Qaraniy","Hasan Basriy","Said ibn Musayyib","Umar ibn Abdulaziz"],"Onasiga yaxshiligi bilan mashhur (Muslim)."],
+ ["m","«Beshinchi roshid xalifa» deb kim ataladi?",["Umar ibn Abdulaziz","Muoviya","Hasan ibn Ali","Horun ar-Rashid"],"Adolati uchun."],
+ ["m","«Tafsiri Hilol» muallifi kim?",["Shayx Muhammad Sodiq Muhammad Yusuf","Imom Moturidiy","Zamaxshariy","Abu Lays Samarqandiy"],"O'zbek tilidagi mashhur tafsir."],
+ ["d","Tahoratdan keyin shahodat aytganga nima va'da qilingan?",["Jannatning sakkiz eshigi ochiladi","Boylik","Uzoq umr","Ilm"],"Muslim."],
+ ["d","Uxlashdan oldin Oyatul Kursi o'qiganga nima bo'ladi?",["Tong otguncha Alloh tomonidan qo'riqchi bo'ladi","Tushida jannatni ko'radi","Gunohlari ikki barobar kechiriladi","Hech narsa"],"Buxoriy."],
+ ["d","Kunlik 12 rakat ravotib sunnat o'qiganga nima va'da qilingan?",["Jannatda uy","Ko'p boylik","Sog'liq","Ilm"],"Muslim."],
+ ["d","Eng ulug' istig'for qanday ataladi?",["Sayyidul istig'for","Kafforatul majlis","Salovati Ibrohimiya","Tasbihi Fotima"],"Buxoriy."],
+ ["d","Payg'ambarimiz eng ko'p qiladigan duo qaysi?",["«Robbana atina fid-dunya hasanah...»","«Robbi zidniy ilma»","«G'ufronaka»","«Bismillah»"],"Buxoriy, Muslim."],
+ ["d","Hojatxonadan chiqqanda qanday duo o'qiladi?",["G'ufronaka","Bismillah","Alhamdulillah","Subhanalloh"],"Abu Dovud, Termiziy."],
+ ["d","Suv qanday ichiladi?",["O'tirib, uch nafasda","Tik turib, bir nafasda","Yotib","Ikki qo'l bilan"],"Muslim; Buxoriy."],
+ ["d","Qorinni qanday taqsimlash tavsiya qilingan?",["Uchdan biri taom, biri suv, biri nafas","Yarmi taom, yarmi suv","To'la taom","Faqat suv"],"Termiziy."],
+ ["d","Kim kimga birinchi salom beradi?",["Kichik kattaga, yuruvchi o'tirganga, oz ko'pga","Katta kichikka","Har doim mezbon","Faqat tanish kishiga"],"Buxoriy."],
+ ["d","Juma kuni qaysi surani o'qish sunnat?",["Kahf","Yosin","Mulk","Vaqi'a"],"Hokim, Bayhaqiy."],
+ ["d","Aksa urgan kishiga qanday javob beriladi?",["Yarhamukalloh","Bismillah","Alhamdulillah","Inna lillah"],"Buxoriy."],
+ ["d","Majlis oxirida aytiladigan kafforat duosi qanday boshlanadi?",["Subhanakallohumma va bihamdik...","Allohumma solli...","Robbana atina...","Bismika Allohumma..."],"Termiziy."]
+);
+
+LESSONS.push(
+ {id:"L17",ic:"📜",t:"Payg'ambarlar qissalari",d:"Odam alayhissalomdan Iso alayhissalomgacha",lib:["anbiyo"],
+  key:["Qur'onda 25 payg'ambarning nomi zikr qilingan.","Ulul-azmlar: Nuh, Ibrohim, Muso, Iso va Muhammad ﷺ.","Hud — Od, Solih — Samud, Shuayb — Madyan, Lut — Sadum qavmiga yuborilgan.","Kitoblar: Tavrot — Muso, Zabur — Dovud, Injil — Iso, Qur'on — Muhammad ﷺ.","Ismoil — arablarning otasi, Payg'ambarimiz uning naslidan."],
+  q:[["p",0,99]]},
+ {id:"L18",ic:"🤲",t:"Sunnatlar va duolar",d:"Kundalik hayotda Payg'ambarimiz yo'li",lib:["sunnat"],
+  key:["Ovqat: Bismillah, o'ng qo'l, o'z oldidan; oxirida hamd.","Uyqu: tahorat, o'ng yonbosh, Oyatul Kursi, uch qul suralar, 33–33–34.","Tahoratdan keyin shahodat — jannatning sakkiz eshigi.","Salom: kichik kattaga, yuruvchi o'tirganga, oz ko'pga.","Sayyidul istig'for — eng ulug' istig'for; eng ko'p duo — «Robbana atina...»."],
+  q:[["d",0,99]]},
+ {id:"L19",ic:"📚",t:"Tobe'inlar va bizning ulamolar",d:"Imom Buxoriydan Shayx Muhammad Sodiqqacha",lib:["ulamo"],
+  key:["Tobe'in — sahobani ko'rgan musulmon: Uvays Qaraniy, Said ibn Musayyib, Hasan Basriy.","To'rt mazhab imomlari: Abu Hanifa, Molik, Shofi'iy, Ahmad.","Buxoriy (Xartang), Termiziy (Termiz), Doramiy (Samarqand) — hadis imomlari.","Moturidiy — aqida imomi; Marg'inoniy — «Hidoya»; Nasafiy — «Aqoid».","Naqshband — «Dil ba yoru, dast ba kor»; Shayx Muhammad Sodiq — «Tafsiri Hilol»."],
+  q:[["m",0,99]]}
+);
+
 const CATS = {all:"Barchasi",s:"Siyrat (hayoti)",o:"Oila va yaqinlar",n:"Nasab",h:"Ashara mubashshara",b:"Ulug' sahobalar",g:"G'azotlar",u:"Umumiy ma'lumotlar",a:"Axloq, hadis, nasihatlar"};
 
 /* ===================== YORDAMCHI ===================== */
@@ -1623,6 +1942,319 @@ $("#searchInput").dispatchEvent(new Event("input"));
 
 /* ===================== ISHGA TUSHIRISH ===================== */
 renderHome();checkBadges();
+
+/* ======================================================================
+   3-BOSQICH: yangi bo'limlar, ko'rgazmali vositalar, o'yinlar, oflayn
+   ====================================================================== */
+Object.assign(CATS,{p:"Payg'ambarlar",m:"Ulamolar",d:"Sunnat va duolar"});
+
+/* ---------- Kutubxona: bo'limlar to'ri ---------- */
+const LIBGRID=[
+ ["siyrat","📜","Siyrat","Hayoti yil-ma-yil"],["vaqt","⏳","Vaqt chizig'i","63 yil bir lentada"],["xarita","🗺️","Xarita","Joylar va hijrat yo'li"],
+ ["oila","🌳","Oila","Nasab, ayollar, farzandlar"],["shajara","🌲","Shajara","Oila daraxti"],["sahoba","⭐","Ashara mubashshara","Jannat bashorati berilgan 10"],
+ ["boshqa","🕌","Ulug' sahobalar","Bilol, Oisha va boshqalar"],["gazot","⚔️","27 g'azot","Barcha yurishlar"],["nasihat","💌","Nasihatlar","Sahobalarga vasiyatlar"],
+ ["anbiyo","📖","Payg'ambarlar","25 payg'ambar qissasi"],["sunnat","🌿","Sunnatlar","Kundalik odoblar"],["duo","🤲","Duolar","Arabcha, o'qilishi, ma'nosi"],
+ ["ulamo","📚","Ulamolar","Tobe'inlar va allomalar"],["axloq","✨","Axloqi","Olamlarga rahmat xulqi"],["hadis","🕋","Hadislar","22 sahih hadis"],
+ ["shamoil","🌙","Shamoil va mo'jiza","Ismlari, sifatlari"],["malumot","💡","Qiziqarli","Muazzin, kotib, uzuk..."]
+];
+libCur=null;
+renderLib=function(){
+  if(!libCur){
+    $("#libChips").innerHTML="";
+    $("#libBody").innerHTML=`<div class="hero" style="padding:18px 16px;margin-bottom:14px"><div style="font-size:32px">📚</div><h2>Kutubxona</h2><p>${LIBGRID.length} bo'lim · o'qing, tinglang, o'rganing</p></div>
+     <div class="grid3">${LIBGRID.map(g=>`<div class="tile" data-lg="${g[0]}"><span class="i">${g[1]}</span><b>${g[2]}</b><small>${g[3]}</small></div>`).join("")}</div>`;
+    return;
+  }
+  $("#libChips").innerHTML=`<button class="chip" data-l="__home">‹ Bo'limlar</button>`+LIBGRID.map(f=>`<button class="chip ${f[0]===libCur?"on":""}" data-l="${f[0]}">${f[1]} ${f[2]}</button>`).join("");
+  let h="";
+  if(libCur==="siyrat")h=`<div class="chips">${TLF.map(f=>`<button class="chip ${f[0]===tlCur?"on":""}" data-t="${f[0]}">${f[1]}</button>`).join("")}</div>`+tlHTML(t=>tlCur==="all"||t.p===tlCur,tlCur==="all");
+  else if(libCur==="oila")h=`<div class="chips">${FAM.map(f=>`<button class="chip ${f[0]===famCur?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")}</div>`+R[famCur]();
+  else if(libCur==="sahoba")h=`<div class="card"><p class="muted" style="margin:0">Abdurrahmon ibn Avf va Said ibn Zayd roziyallohu anhumodan rivoyat qilingan hadisda (Termiziy, Abu Dovud) Payg'ambarimiz ﷺ o'n sahobani nomma-nom sanab, ularning har biri «jannatda» ekanini aytganlar.</p></div>`+R.sahoba();
+  else h=R[libCur]();
+  $("#libBody").innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn sec" onclick="speakEl('#libBody')" style="padding:10px">🔊 Ovoz bilan tinglash</button></div>`+h;
+  setTimeout(()=>{const c=$("#libChips .chip.on");if(c)c.scrollIntoView({inline:"center",block:"nearest"})},50);
+};
+$("#p-kutub").addEventListener("click",e=>{const t=e.target.closest("[data-lg]");if(t){libCur=t.dataset.lg;renderLib();window.scrollTo(0,0)}
+  const c=e.target.closest('[data-l="__home"]');if(c){e.stopPropagation();libCur=null;renderLib();window.scrollTo(0,0)}},true);
+renderLib();
+
+/* ---------- Saboqlar timeline kartalariga ---------- */
+const _tlHTML=tlHTML;
+tlHTML=function(f,h){return _tlHTML(f,h).replace(/<h3>([^<]+)<\/h3><p>([\s\S]*?)<\/p><\/div>/g,(m,t,d)=>SABOQ[t]?`<h3>${t}</h3><p>${d}</p><div class="saboq">💡 <b>Saboq:</b> ${SABOQ[t]}</div></div>`:m)};
+
+/* ---------- Yangi renderlar ---------- */
+Object.assign(R,{
+  anbiyo:()=>`<div class="card"><p style="margin:0">Alloh har bir ummatga payg'ambar yuborgan (Nahl, 36). Qur'onda <b>25 payg'ambarning</b> nomi zikr qilingan. Ulardan beshtasi — Nuh, Ibrohim, Muso, Iso va Muhammad ﷺ — <b>ulul-azm</b> (qat'iyat sohiblari) deyiladi. Payg'ambarlar haqida gapirganda «alayhissalom» deyiladi.</p></div>`+
+    ANBIYO.map((a,i)=>`<details><summary><span><span class="medal" style="width:32px;height:32px;font-size:13px;display:inline-flex;vertical-align:middle;margin-right:8px">${i+1}</span>${a.n} ${i<24?"a.s.":""}</span></summary><div class="in"><div class="muted"><b>${a.l}</b> · ${a.q}</div><p>${a.d}</p><div class="saboq">💡 <b>Saboq:</b> ${a.s}</div></div></details>`).join(""),
+  sunnat:()=>{const t=dayNum(),done=store.get("sun_"+t,{});const n=Object.keys(done).length;
+    return `<div class="card"><h3>✅ Bugungi sunnatlarim — ${n}/${DAILY_SUNNAT.length}</h3><div class="pbar"><i style="width:${n/DAILY_SUNNAT.length*100}%"></i></div>
+     ${DAILY_SUNNAT.map((s,i)=>`<label class="chk"><input type="checkbox" data-sun="${i}" ${done[i]?"checked":""}><span>${s}</span></label>`).join("")}
+     <p class="muted" style="margin:6px 0 0">Har bir belgi +3 ⭐. Ertaga ro'yxat yangilanadi.</p></div>`+
+    SUNNAT.map(c=>`<details><summary>${c.c}</summary><div class="in"><ul style="padding-left:18px;margin:0">${c.i.map(x=>`<li style="margin:7px 0">${x[0]} <span class="tag">${x[1]}</span></li>`).join("")}</ul></div></details>`).join("")},
+  duo:()=>`<div class="card"><p class="muted" style="margin:0">Har bir duo arabcha matni, o'qilishi, ma'nosi va manbasi bilan. Arabcha matnni ustoz yordamida to'g'ri talaffuz bilan o'rganish tavsiya etiladi.</p></div>`+
+    DUOLAR.map(d=>`<div class="card hadis"><h3>🤲 ${d.t}</h3><div class="ar" dir="rtl" style="font-size:24px;line-height:1.9;color:var(--pri);text-align:right">${d.ar}</div><p style="font-style:italic;color:var(--gold3);font-weight:600">${d.tr}</p><p>${d.m}</p><div class="src">📖 ${d.s}</div></div>`).join(""),
+  ulamo:()=>{let last="";return `<div class="card"><p style="margin:0"><b>Tobe'in</b> — sahobani ko'rgan musulmon. Payg'ambarimiz: «Odamlarning yaxshisi — mening asrim, so'ng ulardan keyingilar, so'ng ulardan keyingilar», deganlar (Buxoriy, Muslim). Movarounnahr — bugungi O'zbekiston zamini — islom olamiga eng buyuk allomalarni bergan.</p></div>`+
+    ULAMO.map(u=>{let h="";if(u.g!==last){last=u.g;h=`<div class="sec-t">${u.g}</div>`}return h+personCard(u.n,`📅 ${u.y} · 📍 ${u.j}`,u.d,u.g.includes("Movarounnahr")?"g":"")}).join("")},
+  vaqt:vaqtHTML, xarita:xaritaHTML, shajara:shajaraHTML
+});
+document.addEventListener("change",e=>{const c=e.target.closest("[data-sun]");if(!c)return;const t=dayNum(),d=store.get("sun_"+t,{});
+  if(c.checked){d[c.dataset.sun]=1;P.addXP(3)}else delete d[c.dataset.sun];store.set("sun_"+t,d);
+  const n=Object.keys(d).length;if(n===DAILY_SUNNAT.length){toast("🌿 Barcha sunnatlar bajarildi! Barakalla!");store.set("sunAll",1);checkBadges()}
+  const card=c.closest(".card");card.querySelector("h3").textContent=`✅ Bugungi sunnatlarim — ${n}/${DAILY_SUNNAT.length}`;card.querySelector(".pbar i").style.width=(n/DAILY_SUNNAT.length*100)+"%"});
+
+/* ---------- Vaqt chizig'i ---------- */
+function vaqtHTML(){
+  const seg=[[571,579,"#b08d57","Yetimlik"],[579,610,"#8aa58a","Yoshlik"],[610,622,"#2f8a68","Makka davri"],[622,632,"#0b3d2e","Madina davri"]];
+  const W=61;const pct=y=>((y-571)/W*100).toFixed(2);
+  return `<div class="card"><h3>63 yillik muborak umr</h3>
+   <div class="vbar">${seg.map(s=>`<div style="left:${pct(s[0])}%;width:${((s[1]-s[0])/W*100).toFixed(2)}%;background:${s[2]}" title="${s[3]}"></div>`).join("")}</div>
+   <div class="vleg">${seg.map(s=>`<span><i style="background:${s[2]}"></i>${s[3]} (${s[0]}–${s[1]})</span>`).join("")}</div>
+   <p class="muted" style="margin:6px 0 0">Yoshlar hijriy-qamariy hisobda va taxminiy. Milodiy yillar ham taxminiy.</p></div>
+   <div class="vt">${VT.map(v=>`<div class="vr ${v[0]>=622?"md":v[0]>=610?"mk":""}"><div class="vy"><b>${v[0]}</b><small>${v[1]} yosh</small></div><div class="vd">${v[2]}</div></div>`).join("")}</div>
+   <div class="sec-t">Sahobalarning Islomga kirishi</div>
+   <div class="card"><div class="vt sm">${[["610","Xadicha, Abu Bakr, Ali, Zayd ibn Horisa"],["610–611","Usmon, Zubayr, Abdurrahmon ibn Avf, Sa'd, Talha (Abu Bakr da'vati bilan)"],["611","Abu Ubayda, Bilol, Ibn Mas'ud, Said ibn Zayd va Fotima binti Xattob"],["613–614","Ja'far, Mus'ab, Ammor oilasi, Abu Zarr"],["616","Hamza, Umar ibn Xattob"],["621–622","Muoz, Ubay, Sa'd ibn Muoz, Abu Ayyub (Aqaba va Mus'ab da'vati)"],["622–623","Salmon Forsiy, Abdulloh ibn Salom"],["629","Xolid ibn Valid, Amr ibn Os, Abu Hurayra (Madinaga kelishi)"],["630","Abu Sufyon, Ikrima va Makka ahli (fathdan keyin)"]].map(r=>`<div class="vr"><div class="vy"><b>${r[0]}</b></div><div class="vd">${r[1]}</div></div>`).join("")}</div><p class="muted" style="margin:6px 0 0">Ayrim sanalar taxminiy.</p></div>`;
+}
+
+/* ---------- Xarita (sxematik) ---------- */
+function xaritaHTML(){
+  const X0=31,X1=50,Y0=12,Y1=34.5,W=380,H=Math.round(W*(Y1-Y0)/(X1-X0)*1.0);
+  const px=(la,lo)=>[((lo-X0)/(X1-X0)*W).toFixed(1),((Y1-la)/(Y1-Y0)*H).toFixed(1)];
+  const poly=pts=>pts.map(p=>px(p[0],p[1]).join(",")).join(" ");
+  const red=[[29.95,32.55],[29.2,32.75],[28.4,33.15],[27.75,33.75],[27,33.95],[25,35.1],[23,36.2],[21,37.1],[19,37.9],[17,38.9],[15.5,39.8],[14,41],[12.6,43.3],[12.5,43.5],[13.2,43.25],[15,42.8],[16.5,42.6],[18,41.6],[20,40.5],[21.5,39.1],[23,38.4],[24.5,37.4],[26,36.6],[27.3,35.3],[27.9,34.45],[27.75,34.25],[28.3,33.5],[29.2,32.95],[29.95,32.6]];
+  const gulf=[[30,47.9],[29.3,48.3],[28.4,48.6],[27.3,49.4],[26.4,50.1],[25.6,50.6],[24.6,51.3],[24.2,52.6],[24.1,54.2],[24.9,55.1],[25.6,56.1],[26.5,56.3],[27.1,56.4],[27.2,54.6],[27.8,52.4],[29,50.7],[29.9,49.6],[30.3,48.9]];
+  const aden=[[10,43.6],[12.6,43.45],[12.8,45],[13.6,47.5],[14.5,49],[15.5,51.5],[16.2,52.8],[16.8,54],[10,54],[10,50]];
+  const med=[[34.5,31],[34.5,35.95],[33.5,35.45],[32.8,34.95],[31.9,34.65],[31.4,34.3],[31.1,33.6],[31.2,32.4],[31.5,31.6],[31.5,31]];
+  const tg=[[27.95,34.42],[28.6,34.6],[29.2,34.85],[29.53,35.0]];
+  const OFF={"Toif":[8,14],"Qodisiya":[8,14],"Busro":[8,10],"Quddus":[-46,4],"Mu'ta":[8,8],"Makka":[-38,2],"Madina":[-44,2],"Badr":[-34,2]};
+  const pts=JOYLAR.map((j,i)=>{const[x,y]=px(j[1],j[2]);const o=OFF[j[0]]||[8,4];return `<g class="mpt" data-mp="${i}"><circle cx="${x}" cy="${y}" r="5.5"/><text x="${+x+o[0]}" y="${+y+o[1]}">${j[0]}</text></g>`}).join("");
+  return `<div class="card" style="padding:8px"><svg viewBox="0 0 ${W} ${H}" class="map">
+    <rect width="${W}" height="${H}" class="land"/>
+    <polygon points="${poly(red)}" class="sea"/><polygon points="${poly(gulf)}" class="sea"/><polygon points="${poly(aden)}" class="sea"/><polygon points="${poly(med)}" class="sea"/><polyline points="${poly(tg)}" class="gulfl"/>
+    <text x="${px(20.6,38.0)[0]}" y="${px(20.6,38.0)[1]}" class="sealab" transform="rotate(-62 ${px(20.6,38.0).join(" ")})">Qizil dengiz</text>
+    <text x="${px(27,51.2)[0]}" y="${px(27,51.2)[1]}" class="sealab">Fors ko'rfazi</text>
+    <text x="${px(33.5,32)[0]}" y="${px(33.5,32)[1]}" class="sealab">O'rta yer dengizi</text>
+    <text x="${px(22.3,45.2)[0]}" y="${px(22.3,45.2)[1]}" class="reglab">ARABISTON YARIMOROLI</text>
+    <polyline points="${poly(HIJRAT_YOLI)}" class="hroute"/>
+    ${pts}</svg>
+   <div class="vleg" style="padding:0 6px"><span><i style="background:var(--gold)"></i>Joylar (bosing)</span><span><i style="background:#c0392b"></i>Hijrat yo'li (taxminiy)</span></div></div>
+   <div class="card" id="mapInfo"><h3>📍 Joyni tanlang</h3><p class="muted" style="margin:0">Xaritadagi nuqtani bosing — u yerda nima bo'lganini ko'rasiz. Xarita sxematik, masofalar taxminiy.</p></div>
+   <div class="sec-t">Hijrat yo'li</div><div class="card"><p style="margin:0">Payg'ambarimiz va Abu Bakr Makkadan <b>janubga</b> — Savr g'origa yo'l oldilar (quvg'inchilar shimolni izlashini hisobga olib). 3 kechadan so'ng yo'lboshchi Abdulloh ibn Urayqit ularni <b>Qizil dengiz sohili bo'ylab</b> odam kam yuradigan yo'ldan olib bordi. Taxminan 8–10 kunda Qubaga, so'ng Madinaga yetib keldilar (taxminan 400 km).</p></div>
+   ${JOYLAR.map(j=>`<details><summary>📍 ${j[0]}</summary><div class="in">${j[3]}</div></details>`).join("")}`;
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-mp]");if(!g)return;const j=JOYLAR[+g.dataset.mp];
+  document.querySelectorAll(".mpt").forEach(x=>x.classList.remove("on"));g.classList.add("on");
+  $("#mapInfo").innerHTML=`<h3>📍 ${j[0]}</h3><p style="margin:0">${j[3]}</p>`;$("#mapInfo").scrollIntoView({behavior:"smooth",block:"nearest"})});
+
+/* ---------- Shajara ---------- */
+function shajaraHTML(){
+  const N=(t,s,c,k)=>`<li><span class="tn ${k||""}">${t}${s?`<small>${s}</small>`:""}</span>${c?`<ul>${c.join("")}</ul>`:""}</li>`;
+  const tree=N("Hoshim","Bani Hoshim",[N("Abdulmuttalib","Shayba; Zamzamni qazigan",[
+    N("Abdulloh","otasi · ayoli: Omina binti Vahb",[N("Muhammad ﷺ","ayollari: Xadicha va boshqalar",[
+      N("Qosim","go'dakligida vafot"),N("Abdulloh (Toyyib, Tohir)","go'dakligida vafot"),
+      N("Zaynab","eri: Abul Os ibn Rabi'",[N("Ali","yosh vafot"),N("Umoma","keyin Ali r.a.ga turmushga chiqqan")],"f"),
+      N("Ruqayya","eri: Usmon ibn Affon",[N("Abdulloh ibn Usmon","6 yoshda vafot")],"f"),
+      N("Ummu Kulsum","eri: Usmon ibn Affon","","f"),
+      N("Fotima az-Zahro","eri: Ali ibn Abu Tolib",[N("Hasan","3-h."),N("Husayn","4-h."),N("Muhsin","go'dak"),N("Zaynab","","","f"),N("Ummu Kulsum","","","f")],"f"),
+      N("Ibrohim","onasi: Moriya; 18 oylikda vafot")],"main")],"anc"),
+    N("Abu Tolib","kafili",[N("Tolib"),N("Aqil"),N("Ja'far Tayyor","Mu'ta shahidi"),N("Ali","4-xalifa, Fotimaning eri")]),
+    N("Hamza","Sayyidush-shuhado · musulmon",""),
+    N("Abbos","musulmon · Abbosiylar bobosi",[N("Abdulloh ibn Abbos","Hibrul umma"),N("Fazl"),N("Ubaydulloh"),N("Qusam")]),
+    N("Horis","to'ng'ich o'g'il",[N("Abu Sufyon ibn Horis","Makka fathida musulmon"),N("Navfal")]),
+    N("Abu Lahab","Masad surasi",[N("Utba"),N("Utayba")],"bad"),
+    N("Safiyya (qizi)","musulmon",[N("Zubayr ibn Avvom","Ashara mubashsharadan")],"f"),
+    N("Umayma (qizi)","",[N("Zaynab binti Jahsh","Ummul mo'minin","","f"),N("Abdulloh ibn Jahsh","Uhud shahidi")],"f")
+  ],"anc")],"anc");
+  return `<div class="card"><p style="margin:0">Payg'ambarimiz ﷺ oila daraxti — bobolari Hoshimdan nevaralarigacha. Daraxtni gorizontal surib ko'ring. <span class="tag">🟪 ayol</span><span class="tag">🟩 Payg'ambarimiz</span></p></div>
+   <div class="treewrap"><ul class="tree">${tree}</ul></div>
+   <div class="sec-t">Ummahotul mo'minin</div><div class="card"><div class="wives">${WIVES.map((w,i)=>`<span class="tn f">${i+1}. ${w.n}</span>`).join("")}<span class="tn g">Moriya Qibtiya</span></div></div>`;
+}
+
+/* ---------- Darslar ---------- */
+Object.assign(LC,{L17:()=>R.anbiyo(),L18:()=>R.sunnat()+`<div class="sec-t">Duolar</div>`+R.duo(),L19:()=>R.ulamo()});
+
+/* ======================= O'YINLAR ======================= */
+/* ---------- Juftlash ---------- */
+const PAIRS={
+ "Sahoba — laqab":[["Abu Bakr","Siddiq"],["Umar","Foruq"],["Usmon","Zunnurayn"],["Ali","Abu Turob"],["Zubayr","Havoriy"],["Abu Ubayda","Ummatning amini"],["Xolid ibn Valid","Sayfulloh"],["Hamza","Sayyidush-shuhado"],["Ja'far","Tayyor"],["Ibn Abbos","Tarjumonul Qur'on"],["Asmo","Zotun-nitoqayn"],["Ubay ibn Ka'b","Sayyidul qurro"],["Zaynab binti Xuzayma","Ummul masokin"],["Bilol","Birinchi muazzin"],["Talha","Tirik shahid"]],
+ "Payg'ambar — belgi":[["Ibrohim","Xalilulloh"],["Muso","Kalimulloh"],["Iso","Ruhulloh"],["Hud","Od qavmi"],["Solih","Samud qavmi"],["Shuayb","Madyan"],["Yunus","Zun-nun"],["Lut","Sadum"],["Dovud","Zabur"],["Nuh","Kema"],["Ayyub","Sabr"],["Yusuf","Eng go'zal qissa"],["Ismoil","Zamzam"]],
+ "Ummul mo'minin — otasi":[["Oisha","Abu Bakr"],["Hafsa","Umar"],["Ummu Habiba","Abu Sufyon"],["Safiyya","Huyay ibn Axtab"],["Juvayriya","Horis (Bani Mustaliq)"],["Savda","Zam'a"],["Xadicha","Xuvaylid"],["Fotima (qizi)","Muhammad ﷺ"]],
+ "Voqea — yil":[["Badr","2-hijriy"],["Uhud","3-hijriy"],["Xandaq","5-hijriy"],["Hudaybiya","6-hijriy"],["Xaybar","7-hijriy"],["Makka fathi","8-hijriy"],["Tabuk","9-hijriy"],["Vidolashuv haji","10-hijriy"],["Vafotlari","11-hijriy"],["Bi'ru Ma'una","4-hijriy"]],
+ "Olim — kitob":[["Imom Buxoriy","Al-Jome' as-sahih"],["Imom Termiziy","Shamoil"],["Imom Molik","Al-Muvatto"],["Imom Ahmad","Al-Musnad"],["Marg'inoniy","Al-Hidoya"],["Umar Nasafiy","Al-Aqoid"],["Abu Lays Samarqandiy","Tanbehul g'ofilin"],["Shayx Muhammad Sodiq","Tafsiri Hilol"],["Imom Shofi'iy","Ar-Risola"],["Moturidiy","Kitobut-tavhid"]]
+};
+let M=null;
+function startMatch(set){
+  const keys=Object.keys(PAIRS);set=set||keys[Math.floor(Math.random()*keys.length)];
+  const p=shuffle(PAIRS[set]).slice(0,5);M={set,p,L:shuffle(p.map((x,i)=>i)),Rr:shuffle(p.map((x,i)=>i)),sel:null,done:[],err:0};renderMatch();
+}
+function renderMatch(){
+  $("#testBody").innerHTML=`<div class="qhead"><span>🔗 Juftlash · ${M.set}</span><span>❌ ${M.err}</span></div><div class="pbar"><i style="width:${M.done.length/5*100}%"></i></div>
+   <div class="chips" style="margin-bottom:4px">${Object.keys(PAIRS).map(k=>`<button class="chip ${k===M.set?"on":""}" onclick="startMatch('${k.replace(/'/g,"\\'")}')">${k}</button>`).join("")}</div>
+   <p class="muted" style="margin:0 0 8px">Chapdan birini, so'ng o'ngdan unga mosini bosing.</p>
+   <div class="match"><div>${M.L.map(i=>`<button class="mt ${M.done.includes(i)?"ok":""} ${M.sel===i?"sel":""}" data-ml="${i}" ${M.done.includes(i)?"disabled":""}>${M.p[i][0]}</button>`).join("")}</div>
+   <div>${M.Rr.map(i=>`<button class="mt ${M.done.includes(i)?"ok":""}" data-mr="${i}" ${M.done.includes(i)?"disabled":""}>${M.p[i][1]}</button>`).join("")}</div></div>
+   <button class="btn sec" style="margin-top:12px" onclick="testHome()">✕ Menyu</button>`;
+  document.querySelectorAll("[data-ml]").forEach(b=>b.onclick=()=>{M.sel=+b.dataset.ml;renderMatch()});
+  document.querySelectorAll("[data-mr]").forEach(b=>b.onclick=()=>{if(M.sel===null){toast("Avval chap ustundan tanlang");return}
+    const r=+b.dataset.mr;if(r===M.sel){M.done.push(r);P.addXP(5);P.cat("u",true)}else{M.err++;P.cat("u",false);b.classList.add("bad");if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){};setTimeout(renderMatch,350);M.sel=null;return}
+    M.sel=null;if(M.done.length===5){$("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:52px">🔗</div><h2>${M.err===0?"Mukammal!":"Barakalla!"}</h2><p>${M.set} · xatolar: ${M.err} · +25 ⭐</p></div><div class="row"><button class="btn" onclick="startMatch()">Yana ↻</button><button class="btn sec" onclick="testHome()">Menyu</button></div>`;if(M.err===0)store.set("match0",1);checkBadges()}else renderMatch()});
+}
+
+/* ---------- Bo'sh joyni to'ldirish ---------- */
+function blankQs(){
+  const src=[...HADIS.map(h=>[h[0],h[1]]),...NASIHAT.map(n=>[n[1].replace(/[«»]/g,""),n[2]])];
+  const words=s=>s.split(/\s+/).map(w=>w.replace(/[.,;:!?()«»—"]/g,"")).filter(w=>w.length>=5&&!/^[A-ZO‘G‘]/.test(w)&&!/'$/.test(w));
+  const all=[...new Set(src.flatMap(s=>words(s[0])))];
+  return src.map(([t,s])=>{const w=words(t);if(!w.length)return null;const ans=w.reduce((a,b)=>b.length>a.length?b:a);
+    const dis=shuffle(all.filter(x=>x!==ans&&Math.abs(x.length-ans.length)<4)).slice(0,3);if(dis.length<3)return null;
+    return ["a","Bo'sh joyni to'ldiring:\n«"+t.replace(ans,"______")+"»",[ans,...dis],"To'liq matn: «"+t+"» ("+s+")"]}).filter(Boolean);
+}
+function startBlank(){startQuiz(shuffle(blankQs()).slice(0,10),{title:"✍️ Bo'sh joyni to'ldirish"})}
+
+/* ---------- Oilaviy musobaqa ---------- */
+let FG=null;
+function startFamily(){
+  const saved=store.get("players",["Ota","Ona","Farzand"]);
+  $("#testBody").innerHTML=`<div class="hero" style="padding:18px"><div style="font-size:34px">👨‍👩‍👧‍👦</div><h2>Oilaviy musobaqa</h2><p>Bitta telefonda navbat bilan javob bering</p></div>
+   <div class="card" style="margin-top:12px"><h3>O'yinchilar (2–4)</h3>
+   ${[0,1,2,3].map(i=>`<input class="search" style="margin:5px 0" id="pl${i}" placeholder="${i+1}-o'yinchi ismi${i>1?" (ixtiyoriy)":""}" value="${esc(saved[i]||"")}">`).join("")}
+   <label class="muted">Har bir o'yinchiga savollar</label><select class="sel" id="flN"><option>3</option><option selected>5</option><option>7</option><option>10</option></select>
+   <label class="muted">Mavzu</label><select class="sel" id="flC">${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+   <button class="btn gold" id="flGo">Boshlash 🏁</button></div><button class="btn sec" onclick="testHome()">‹ Menyu</button>`;
+  $("#flGo").onclick=()=>{const pl=[0,1,2,3].map(i=>$("#pl"+i).value.trim()).filter(Boolean);if(pl.length<2){toast("Kamida 2 o'yinchi kerak");return}
+    store.set("players",pl);const n=+$("#flN").value,c=$("#flC").value;const pool=shuffle(c==="all"?QS:QS.filter(q=>q[0]===c));
+    FG={pl,sc:pl.map(()=>0),qs:pool.slice(0,n*pl.length).map(q=>({q:q[1],e:q[3],opts:shuffle(q[2].map((t,i)=>({t,ok:i===0})))})),i:0};
+    if(FG.qs.length<pl.length*n)toast("Bu mavzuda savollar kam — mavjudlari ishlatiladi");renderFG()};
+}
+function renderFG(){
+  const p=FG.i%FG.pl.length,q=FG.qs[FG.i];
+  $("#testBody").innerHTML=`<div class="fgscore">${FG.pl.map((n,i)=>`<div class="${i===p?"on":""}"><b>${FG.sc[i]}</b>${esc(n)}</div>`).join("")}</div>
+   <div class="qhead"><span>Navbat: <b style="color:var(--pri)">${esc(FG.pl[p])}</b></span><span>${FG.i+1} / ${FG.qs.length}</span></div><div class="pbar"><i style="width:${FG.i/FG.qs.length*100}%"></i></div>
+   <div class="card"><div class="qtxt">${q.q}</div>${q.opts.map((o,i)=>`<button class="opt" data-fo="${i}"><span class="l">${"ABCD"[i]}</span>${o.t}</button>`).join("")}<div id="fgF"></div></div>
+   <button class="btn sec" onclick="testHome()">✕ To'xtatish</button>`;
+  document.querySelectorAll("[data-fo]").forEach(b=>b.onclick=()=>{if(FG.ans)return;FG.ans=1;const i=+b.dataset.fo,ok=q.opts[i].ok;if(ok)FG.sc[p]++;
+    const bs=document.querySelectorAll("[data-fo]");q.opts.forEach((o,j)=>{if(o.ok)bs[j].classList.add("ok");else if(j===i)bs[j].classList.add("bad")});
+    $("#fgF").innerHTML=`<div class="expl"><b>${ok?"✅ To'g'ri!":"❌ Noto'g'ri."}</b> ${q.e}</div><button class="btn" id="fgN">${FG.i+1<FG.qs.length?"Keyingi o'yinchi ›":"Natijalar 🏆"}</button>`;
+    $("#fgN").onclick=()=>{FG.ans=0;FG.i++;if(FG.i<FG.qs.length)renderFG();else{
+      const ord=FG.pl.map((n,i)=>({n,s:FG.sc[i]})).sort((a,b)=>b.s-a.s);const md=["🥇","🥈","🥉","🎖️"];
+      $("#testBody").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:52px">🏆</div><h2>G'olib: ${esc(ord[0].n)}!</h2>${ord.map((o,i)=>`<p style="font-size:18px">${md[i]} <b>${esc(o.n)}</b> — ${o.s} ball</p>`).join("")}<p class="muted">Ilm talab qilishda musobaqalashinglar! 🤲</p></div><div class="row"><button class="btn" onclick="startFamily()">Yana o'ynash</button><button class="btn sec" onclick="testHome()">Menyu</button></div>`;
+      P.addXP(20);store.set("family",1);checkBadges()}};
+    $("#fgN").scrollIntoView({behavior:"smooth",block:"center"})});
+}
+
+/* ======================= OVOZLI O'QISH ======================= */
+let speaking=false;
+function pickVoice(){const vs=speechSynthesis.getVoices();const kir=store.get("kir",0);
+  return vs.find(v=>/^uz/i.test(v.lang))||(kir?vs.find(v=>/^ru/i.test(v.lang)):null)||vs.find(v=>/^tr/i.test(v.lang))||vs.find(v=>/^ru/i.test(v.lang))||null}
+function speakText(t){
+  if(!("speechSynthesis" in window)){toast("Bu qurilmada ovozli o'qish mavjud emas");return}
+  if(speaking){speechSynthesis.cancel();speaking=false;toast("⏹ To'xtatildi");return}
+  const parts=t.replace(/\s+/g," ").match(/[^.!?»]+[.!?»]*/g)||[t];const v=pickVoice();
+  speaking=true;parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}else u.lang="uz-UZ";u.rate=.95;if(i===parts.length-1)u.onend=()=>speaking=false;speechSynthesis.speak(u)});
+  toast("🔊 O'qilmoqda — to'xtatish uchun yana bosing");
+}
+function speakEl(sel){const el=$(sel);if(!el)return;const c=el.cloneNode(true);c.querySelectorAll(".ar,button,.chips,.tag,svg").forEach(x=>x.remove());speakText(c.textContent)}
+const _openSheet=openSheet;
+openSheet=function(t,s,b,ar){_openSheet(t,s,b,ar);const top=$("#sheet .top");const bt=document.createElement("button");bt.className="ibtn";bt.textContent="🔊";bt.title="Tinglash";bt.onclick=()=>speakEl("#sheet .body");top.insertBefore(bt,top.lastElementChild)};
+const _close=closeModal;closeModal=function(){if(speaking){speechSynthesis.cancel();speaking=false}_close()};
+
+/* ======================= NATIJANI ULASHISH ======================= */
+function shareCard(title,big,sub){
+  const c=document.createElement("canvas");c.width=1080;c.height=1080;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,"#145a43");g.addColorStop(1,"#062419");x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.strokeStyle="rgba(212,169,74,.25)";x.lineWidth=2;for(let i=0;i<14;i++)for(let j=0;j<14;j++){const cx=i*80+40,cy=j*80+40;x.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?14:30;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}x.closePath();x.stroke()}
+  x.strokeStyle="#d4a94a";x.lineWidth=6;x.strokeRect(50,50,980,980);
+  x.textAlign="center";x.fillStyle="#f1d48f";x.font="bold 64px Georgia,serif";x.fillText("Siyrat ﷺ",540,190);
+  x.fillStyle="#cfe2d9";x.font="40px Arial";x.fillText(title,540,280);
+  x.fillStyle="#fff";x.font="bold 230px Georgia,serif";x.fillText(big,540,560);
+  x.fillStyle="#f1d48f";x.font="bold 48px Arial";const lines=sub.split("\n");lines.forEach((l,i)=>x.fillText(l,540,680+i*64));
+  const lv=P.level();x.fillStyle="#cfe2d9";x.font="36px Arial";x.fillText(`${lv.name} · ⭐ ${P.xp()} XP · 🔥 ${P.streak()} kun`,540,880);
+  x.font="30px Arial";x.fillStyle="#9fc3b3";x.fillText(location.host?location.host+location.pathname:"Siyrat ilovasi",540,960);
+  c.toBlob(async b=>{const f=new File([b],"siyrat-natija.png",{type:"image/png"});
+    try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Siyrat",text:`${title}: ${big} — Siyrat ilovasida o'rganyapman!`});return}}catch(e){if(e.name==="AbortError")return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="siyrat-natija.png";a.click();toast("Rasm yuklab olindi")},"image/png");
+}
+
+/* ======================= ESLATMA (kalendar) ======================= */
+function reminderSheet(){
+  const t=store.get("remT","20:00");
+  openSheet("⏰ Kundalik eslatma","Har kuni o'rganishni unutmang",`
+   <div class="card"><p style="margin:0">Telefoningiz kalendariga har kuni takrorlanadigan eslatma qo'shiladi. Belgilangan vaqtda telefon sizga «Siyrat: bugungi darsingiz» deb eslatadi.</p></div>
+   <div class="card"><label class="muted">Eslatma vaqti</label><input type="time" id="remT" class="search" value="${t}">
+   <button class="btn" id="remGo" style="margin-top:12px">📅 Kalendarga qo'shish</button>
+   <p class="muted" style="margin:10px 0 0">iPhone'da: faylni ochib, «Hammasini qo'shish» (Add All) tugmasini bosing. Android'da: Google Kalendar bilan oching.</p></div>`);
+  $("#remGo").onclick=()=>{const v=$("#remT").value||"20:00";store.set("remT",v);const [h,m]=v.split(":");const d=new Date();const ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+    const url=location.href.split("#")[0];
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Siyrat//UZ","BEGIN:VEVENT","UID:siyrat-daily-"+Date.now()+"@siyrat","DTSTAMP:"+ds+"T000000",`DTSTART:${ds}T${h}${m}00`,"DURATION:PT15M","RRULE:FREQ=DAILY","SUMMARY:📖 Siyrat: bugungi darsingiz","DESCRIPTION:Takrorlash kartalari va bitta dars — 10 daqiqa. "+url,"URL:"+url,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Siyrat — o'rganish vaqti","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");a.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(ics);a.download="siyrat-eslatma.ics";document.body.appendChild(a);a.click();a.remove();toast("📅 Eslatma fayli tayyor")};
+}
+
+/* ======================= KIRILL YOZUVI ======================= */
+const L2C=(()=>{
+  const m={a:"а",b:"б",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",x:"х",y:"й",z:"з",c:"ц",w:"в"};
+  const up=s=>s.toUpperCase();
+  return s=>s.replace(/([OoGg])['‘’ʻʼ`]/g,(x,c)=>({O:"Ў",o:"ў",G:"Ғ",g:"ғ"})[c])
+   .replace(/(^|[^A-Za-zʻʼ'‘’])([Ee])/g,(x,p,e)=>p+(e==="E"?"Э":"э"))
+   .replace(/Sh|SH|sh/g,x=>x==="sh"?"ш":"Ш").replace(/Ch|CH|ch/g,x=>x==="ch"?"ч":"Ч")
+   .replace(/Yo|YO|yo/g,x=>x==="yo"?"ё":"Ё").replace(/Yu|YU|yu/g,x=>x==="yu"?"ю":"Ю").replace(/Ya|YA|ya/g,x=>x==="ya"?"я":"Я").replace(/Ye|YE|ye/g,x=>x==="ye"?"е":"Е")
+   .replace(/([A-Za-z])['‘’ʻʼ]/g,"$1ъ")
+   .replace(/[A-Za-z]/g,c=>{const l=c.toLowerCase();const r=m[l]||c;return c===l?r:up(r)});
+})();
+function kirNode(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest(".ar,script,style,[dir=rtl],.nokir"))return NodeFilter.FILTER_REJECT;return /[A-Za-z]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(n=>n.nodeValue=L2C(n.nodeValue));
+  root.querySelectorAll&&root.querySelectorAll("input[placeholder]").forEach(i=>i.placeholder=L2C(i.placeholder));
+}
+let kirObs=null;
+function applyKir(){if(!store.get("kir",0))return;kirNode(document.body);document.title=L2C(document.title);
+  kirObs=new MutationObserver(ms=>{kirObs.disconnect();ms.forEach(m=>{m.addedNodes.forEach(n=>{if(n.nodeType===3){if(/[A-Za-z]/.test(n.nodeValue)&&!(n.parentElement&&n.parentElement.closest(".ar,script,style,[dir=rtl],.nokir")))n.nodeValue=L2C(n.nodeValue)}else if(n.nodeType===1)kirNode(n)});if(m.type==="characterData"&&/[A-Za-z]/.test(m.target.nodeValue))m.target.nodeValue=L2C(m.target.nodeValue)});kirObs.observe(document.body,{childList:true,subtree:true,characterData:true})});
+  kirObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  const _t=toast;toast=m=>_t(L2C(m));
+}
+
+/* ======================= SOZLAMALAR, MASHQ, NATIJA kengaytmalari ======================= */
+const _more=$("#moreBtn").onclick;
+$("#moreBtn").onclick=()=>{_more();const b=$("#sheet .body");const k=store.get("kir",0);
+  b.insertAdjacentHTML("afterbegin",`<div class="card"><h3>🔤 Yozuv</h3><div class="row"><button class="btn ${k?"sec":""} nokir" id="stLat">Lotin</button><button class="btn ${k?"":"sec"} nokir" id="stKir">Кирилл</button></div></div>
+   <div class="card"><h3>⏰ Kundalik eslatma</h3><button class="btn sec" id="stRem">Eslatma o'rnatish</button></div>
+   <div class="card"><h3>📲 Ilovani o'rnatish</h3><p class="muted" style="margin:0">iPhone: Safari → Ulashish ⬆️ → «Bosh ekranga qo'shish». Android: Chrome → ⋮ → «Ilovani o'rnatish». Bir marta ochilgandan keyin <b>internetsiz ham ishlaydi</b>.</p>${window._inst?`<button class="btn" style="margin-top:10px" id="stInst">O'rnatish</button>`:""}</div>`);
+  $("#stLat").onclick=()=>{store.set("kir",0);location.reload()};$("#stKir").onclick=()=>{store.set("kir",1);location.reload()};
+  $("#stRem").onclick=reminderSheet;if($("#stInst"))$("#stInst").onclick=()=>{window._inst.prompt();window._inst=null}};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();window._inst=e});
+
+const _th=testHome;
+testHome=function(){_th();const g=$("#testBody .grid2");if(g)g.insertAdjacentHTML("beforeend",`
+  <div class="tile" onclick="startMatch()"><span class="i">🔗</span><b>Juftlash</b><small>5 xil to'plam</small></div>
+  <div class="tile" onclick="startBlank()"><span class="i">✍️</span><b>Bo'sh joy</b><small>Hadis va nasihatlar</small></div>
+  <div class="tile" onclick="startFamily()" style="grid-column:span 2"><span class="i">👨‍👩‍👧‍👦</span><b>Oilaviy musobaqa</b><small>2–4 kishi bitta telefonda</small></div>`)};
+const _res=result;
+result=function(){const n=Q.qs.length,ok=Q.ok,t=Q.o.title||"Test";_res();const c=$("#testBody .card");if(c)c.insertAdjacentHTML("beforeend",`<button class="btn gold" style="margin-top:8px" id="shRes">📤 Natijani ulashish</button>`);
+  if($("#shRes"))$("#shRes").onclick=()=>shareCard(t,Math.round(ok/n*100)+"%",`${ok} / ${n} to'g'ri javob`)};
+const _rs=renderStats;
+renderStats=function(){_rs();$("#p-natija").insertAdjacentHTML("beforeend",`<button class="btn gold" style="margin-top:14px" onclick="shareCard('Mening yutuqlarim','${P.level().lv}-daraja','${Object.keys(P.lessons()).length}/${LESSONS.length} dars · ${Object.keys(P.read()).length+Object.keys(store.get("read2",{})).length} sahoba')">📤 Yutuqlarni ulashish</button>`)};
+BADGES.push(["sun","🌿","Sunnatlar kuni",()=>store.get("sunAll",0)],["fam","👨‍👩‍👧","Oilaviy o'yin",()=>store.get("family",0)],["mt0","🔗","Xatosiz juftlash",()=>store.get("match0",0)]);
+
+/* Bosh sahifaga yangi plitkalar */
+const _rh=renderHome;
+renderHome=function(){_rh();const g=$("#p-home .grid2");if(g)g.insertAdjacentHTML("beforeend",`
+  <div class="tile" onclick="openLib('sunnat')"><span class="i">🌿</span><b>Bugungi sunnatlar</b><small>${Object.keys(store.get("sun_"+dayNum(),{})).length}/${DAILY_SUNNAT.length} bajarildi</small></div>
+  <div class="tile" onclick="openLib('duo')"><span class="i">🤲</span><b>Duolar</b><small>${DUOLAR.length} ta kundalik duo</small></div>`)};
+openLib=function(l,f){libCur=l;if(f)famCur=f;renderLib();go("kutub")};
+
+/* Qidiruvga yangi bo'limlar */
+INDEX.push(
+  ...ANBIYO.map(a=>({sec:"Payg'ambarlar",t:a.n+" — "+a.l,d:a.d,go:()=>openLib("anbiyo")})),
+  ...SUNNAT.flatMap(c=>c.i.map(x=>({sec:"Sunnat",t:c.c,d:x[0],go:()=>openLib("sunnat")}))),
+  ...DUOLAR.map(d=>({sec:"Duo",t:d.t,d:d.tr+" — "+d.m,go:()=>openLib("duo")})),
+  ...ULAMO.map(u=>({sec:"Ulamolar",t:u.n+" ("+u.y+")",d:u.d,go:()=>openLib("ulamo")})),
+  ...Object.entries(SABOQ).map(([k,v])=>({sec:"Saboq",t:k,d:v,go:()=>{tlCur="all";openLib("siyrat")}})),
+  ...JOYLAR.map(j=>({sec:"Xarita",t:j[0],d:j[3],go:()=>openLib("xarita")}))
+);
+
+/* ======================= OFLAYN (Service Worker) ======================= */
+if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+
+/* Ishga tushirish */
+renderHome();applyKir();
 
 </script>
 </body>
