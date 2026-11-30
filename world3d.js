@@ -159,7 +159,7 @@ function well(r=.35,x=0,z=0,y=0){const g=new THREE.Group();const rim=new THREE.M
 function sceneMakka(){
   seed=11;const G=new THREE.Group();
   const M=[[24,2,15,15],[30,-16,13,14],[-26,-6,15,15],[-30,14,12,14],[-8,-42,10,16],[10,36,11,15],[42,30,14,18],[-42,-34,13,18],[62,8,17,20],[-62,30,15,20],[0,-82,14,24],[-82,-10,18,22],[85,-24,15,20],[-50,70,16,22],[50,70,15,22]];
-  const NUR=[72,-74],SAVR=[-12,90];
+  const NUR=[66,-72],SAVR=[42,84];
   const PADS=[[13,-13,2.4,.25],[15,-25,2.4,.3],[11.5,8,2,.6],[-4.5,-6.5,2.4,.15]];
   const hb=(x,z)=>{let h=0;for(const m of M){const d2=((x-m[0])**2+(z-m[1])**2)/(m[2+1]**2);h+=m[2]*Math.exp(-d2)*(.7+.6*fbm(x*.08,z*.08))}
     const r=Math.hypot(x,z);h+=sstep(22,70,r)*fbm(x*.05+3,z*.05)*12;
@@ -208,8 +208,8 @@ function sceneMakka(){
    ["Abu Qubays tog'i",25,2,15,"Ka'baning sharqidagi tog'. Shaqqul qamar mo'jizasi bilan bog'liq rivoyatlar uchraydi.",1],
    ["Qu'ayqi'on tog'i",-26,-6,15,"Ka'baning g'arbidagi tog'.",0],
    ["Shi'bi Abu Tolib",32,4,6,"Abu Qubays ortidagi dara — Bani Hoshim uch yil qamalda qolgan joy.",1],
-   ["Nur tog'i — Hiro g'ori",NUR[0],NUR[1],24.5,"Makkadan ~4 km shimoli-sharqda (sahnada qisqartirilgan). Payg'ambarimiz shu tog'dagi Hiro g'orida ibodat qilardilar va 40 yoshlarida birinchi vahiy — «Iqro'» shu yerda nozil bo'lgan.",1],
-   ["Savr tog'i",SAVR[0],SAVR[1],22.5,"Makkadan ~4 km janubda (sahnada qisqartirilgan). Hijratda Payg'ambarimiz va Abu Bakr shu tog'dagi g'orda 3 kecha yashiringan — «Qayg'urma, Alloh biz bilan».",1]
+   ["Nur tog'i — Hiro g'ori",NUR[0],NUR[1],24.5,"Ka'badan shimoli-sharqda, ~4–5 km (bu sahnada masofa qisqartirilgan — haqiqiy joylashuvni «🧭 Makka atrofi» sahnasida ko'ring). Balandligi dengiz sathidan 642 m. Payg'ambarimiz shu tog'dagi Hiro g'orida ibodat qilardilar va 40 yoshlarida birinchi vahiy — «Iqro'» shu yerda nozil bo'lgan.",1],
+   ["Savr tog'i",SAVR[0],SAVR[1],22.5,"Ka'badan janubda (biroz sharqqa), ~4–5 km (bu sahnada qisqartirilgan — «🧭 Makka atrofi» sahnasida haqiqiy masofada). Balandligi ~750 m. Hijratda Payg'ambarimiz va Abu Bakr shu tog'dagi g'orda 3 kecha yashiringan — «Qayg'urma, Alloh biz bilan».",1]
   ];
   return {G,hf,L,cam:{p:[5,12,11],t:[0,.4,0]},sh:70,fogN:60,fogF:230};
 }
@@ -323,6 +323,53 @@ function sceneBadr(){
   return {G,hf,L,cam:{p:[10,16,-30],t:[0,0,4]},sh:70,fogN:70,fogF:240};
 }
 
+
+/* ---------- Makka atrofi: haqiqiy masofalar (1 birlik = 100 m, balandlik ×2) ---------- */
+function sceneAtrof(){
+  seed=55;const G=new THREE.Group();const OX=80,OZ=30;const p=(x,z)=>[x-OX,z-OZ];
+  const KA=[0,0],NUR=[36.5,-39.6],SAVR=[25.5,50.1],MINA=[69.5,10.2],MUZ=[114,43],ARAF=[163.7,75.2],MUAL=[2.5,-10.2],TAN=[-15.4,-52.5];
+  const COR=[[0,-30],[0,-12],[2,-8],[12,-12],[30,-6],[50,2],[69.5,10.2],[90,24],[114,43],[135,58],[160,76]],WAD=[[0,0],[3,18],[10,34],[14,46]];
+  const pk=[[NUR,7.3,3.2],[SAVR,9.5,4.5],[[4,.5],2.9,1.5],[[-4,-1],3,1.7],[[7,3.5],2.6,1.8],[ARAF,1.3,1.1]];
+  const hf=(xw,zw)=>{const x=xw+OX,z=zw+OZ;
+    let dv=1e9;for(let i=0;i<COR.length-1;i++)dv=Math.min(dv,segDist(x,z,COR[i][0],COR[i][1],COR[i+1][0],COR[i+1][1]));for(let i=0;i<WAD.length-1;i++)dv=Math.min(dv,segDist(x,z,WAD[i][0],WAD[i][1],WAD[i+1][0],WAD[i+1][1]));
+    const wv=x>95?8:x>60?3.5:3;let vf=sstep(wv,wv+7,dv);vf=Math.min(vf,sstep(20,34,Math.hypot((x-ARAF[0])*.8,z-ARAF[1]-3)));
+    let h=.2+(1.4+fbm(x*.06,z*.06)*3.4+fbm(x*.3,z*.3)*.9)*vf;
+    for(const [c,hh,s] of pk){const d2=((x-c[0])**2+(z-c[1])**2)/(s*s);h+=hh*Math.exp(-d2)*(.85+.3*fbm(x*.5,z*.5))}
+    h+=1.2*Math.exp(-(((x-NUR[0]-1.5)**2+(z-NUR[1]+1)**2)/1.2));return h};
+  const cf=(x,z,y,ny,c)=>{c.set("#cdb084").lerp(C("#8f7357"),sstep(.8,3.5,y)).lerp(C("#5e4b3c"),sstep(.95,.72,ny)*.75);c.offsetHSL(0,0,(fbm(x*.4,z*.4)-.5)*.07)};
+  const T=terrainMesh(260,240,hf,cf,200,90);G.add(T);
+  const at=(pt,yo=0)=>{const [x,z]=p(pt[0],pt[1]);return new THREE.Vector3(x,hf(x,z)+yo,z)};
+  // Makka shahri (VII asr) — kichik uylar vodiyda
+  const H=[];for(let i=0;i<3000&&H.length<420;i++){const x=(rnd()-.5)*22,z=-14+rnd()*30;if(Math.hypot(x,z)<.7)continue;const [xw,zw]=p(x,z);const y=hf(xw,zw);if(y>.9)continue;
+    const s=.12+rnd()*.12;H.push({x:xw,y:y-.01,z:zw,sx:s,sy:.08+rnd()*.08,sz:s*(.8+rnd()*.4),ry:rnd()*.4,c:["#b9946a","#a7845c","#c3a47a"][i%3]})}
+  const hg=new THREE.BoxGeometry(1,1,1);hg.translate(0,.5,0);G.add(inst(hg,tmat("plaster",{},1),H));
+  const k=kaaba();k.scale.setScalar(.14);k.position.copy(at(KA));G.add(k);
+  const beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,9,12,1,true),new THREE.MeshBasicMaterial({color:"#ffd36b",transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide}));beam.position.copy(at(KA,4.5));G.add(beam);
+  const cave=(pt)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.35,10,8),new THREE.MeshStandardMaterial({color:"#1a120c",roughness:1}));m.scale.set(1,.7,.6);m.position.copy(at(pt,.1));G.add(m);
+    const r=new THREE.Mesh(new THREE.TorusGeometry(.9,.08,8,30),new THREE.MeshBasicMaterial({color:"#ffd36b"}));r.rotation.x=-Math.PI/2;r.position.copy(at(pt,.15));G.add(r);return r};
+  const HIRA=[NUR[0]-.8,NUR[1]+.9],THAWRC=[SAVR[0]-.5,SAVR[1]-.6];
+  const rings=[cave(HIRA),cave(THAWRC)];G.userData.rings=rings;
+  const route=(pts,col,r=.18)=>{const v=pts.map(q=>at(q,.25));const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(v),200,r,6),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.5}));G.add(m)};
+  route([KA,[3,12],[9,26],[16,38],[22,46],THAWRC],"#c0392b");
+  route([KA,[2,-8],[12,-12],[30,-6],[50,2],MINA,[90,24],MUZ,[135,58],ARAF],"#2f9a6b",.14);
+  route([KA,[6,-12],[18,-24],[30,-34],HIRA],"#d4a94a",.12);
+  for(let j=0;j<3;j++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,.7,8),tmat("rock",{color:"#9a8a75"},1));s.position.copy(at([MINA[0]-4+j*2.2,MINA[1]-1.5+j*.9],.35));G.add(s)}
+  addRocks(G,hf,900,120,(x,z)=>hf(x,z)>1.2);addAcacias(G,scatter(hf,90,120,(x,z,y)=>y<1.1).map(t=>({...t,s:t.s*.6})));
+  const km=q=>(Math.hypot(q[0],q[1])/10).toFixed(1).replace(".0","");
+  const L=[
+   ["Ka'ba (Masjidul Harom)",...p(0,0),1.4,"Makka — Ibrohim vodiysi (Vodiy Ibrohim) deb ataladigan tor, qumli vodiyning eng past joyida, dengiz sathidan ~277 m balandlikda. Atrofi tog'lar bilan o'ralgan: sharqda Abu Qubays, g'arbda Qu'ayqi'on. Shuning uchun Ka'ba haqiqatan ham tog'lar orasidagi vodiyda turadi. Ibrohim a.s. duosi: «Robbimiz, men zurriyotimdan ba'zilarini ekin o'smaydigan vodiyga, Sening hurmatli uying oldiga joylashtirdim» (Ibrohim, 37).",1],
+   ["Abu Qubays tog'i",...p(4,.5),1,"Ka'badan bevosita sharqda, ~400 m. Safo tepaligi uning etagida edi (keyinchalik ajratilgan).",1],
+   ["Qu'ayqi'on tog'i",...p(-4,-1),1,"Ka'badan g'arbda. Marva tepaligi uning etagiga tutashgan edi.",0],
+   ["Jannatul Mu'allo (Hajun)",...p(MUAL[0],MUAL[1]),.5,`Ka'badan shimolda, ~${km(MUAL)} km. Xadicha onamiz, Abdulmuttalib va Abu Tolib shu qabristonda dafn qilingan.`,0],
+   ["Nur tog'i — Hiro g'ori",...p(HIRA[0],HIRA[1]),.6,`Ka'badan shimoli-sharqda, to'g'ri chiziqda ~${km(HIRA)} km (yo'l bo'ylab ~4–6 km). Tog' balandligi dengiz sathidan 642 m, vodiydan ~365 m baland. Hiro g'ori cho'qqiga yaqin joyda; g'orning ichki tomoni Ka'ba tomonga qaragan. Payg'ambarimiz shu yerda ibodat qilardilar va 40 yoshlarida birinchi vahiy — «Iqro'» nozil bo'ldi. Sariq yo'l — Makkadan Hiroga taxminiy yo'nalish.`,1],
+   ["Savr tog'i — Savr g'ori",...p(THAWRC[0],THAWRC[1]),.6,`Ka'badan janubda (biroz sharqqa), to'g'ri chiziqda ~${km(THAWRC)} km. Balandligi ~750 m — atrofdagi eng baland tog'lardan. Hijrat kechasi Payg'ambarimiz va Abu Bakr shimoldagi Madinaga emas, aksincha janubga — shu g'orga yo'l olib, 3 kecha yashiringan (Tavba, 40). Qizil yo'l — taxminiy yo'nalish.`,1],
+   ["Mino",...p(MINA[0],MINA[1]),.5,`Ka'badan sharqda, ~${km(MINA)} km. Tog'lar orasidagi tor vodiy — haj kunlari shu yerda qolinadi va Jamaralarga tosh otiladi. Aqaba bay'atlari Mino yaqinidagi Aqaba degan joyda bo'lgan.`,1],
+   ["Muzdalifa (Mash'arul Harom)",...p(MUZ[0],MUZ[1]),.5,`Ka'badan ~${km(MUZ)} km sharqi-janubi-sharqda, Mino bilan Arofat oralig'ida. Hojilar Arofatdan qaytib, shu yerda tunaydi.`,1],
+   ["Arofat — Jabalur-Rahma",...p(ARAF[0],ARAF[1]),1.6,`Ka'badan ~${km(ARAF)} km janubi-sharqda — keng tekislik. Haj ruknining asosi — Arafa kuni shu yerda turish. 10-hijriyda Payg'ambarimiz Vidolashuv xutbasini Arofatda o'qiganlar. Yashil yo'l — Makka → Mino → Muzdalifa → Arofat haj yo'li.`,1],
+   ["Tan'im (Masjidi Oisha)",...p(TAN[0],TAN[1]),.5,`Ka'badan shimolda, ~${km(TAN)} km — Harom chegarasidagi eng yaqin joy. Oisha onamiz umra uchun shu yerdan ehrom bog'lagan.`,0]
+  ];
+  const c0=p(40,0),c1=p(10,105);return {G,hf,L,cam:{p:[c1[0],95,c1[1]],t:[c0[0],0,c0[1]]},sh:150,fogN:220,fogF:520,atrof:true};
+}
 function addPalms(G,list){
   const {trunk,crown}=palmGeoms();
   G.add(inst(trunk,tmat("bark",{color:"#8a6c4a"},1),list.map(p=>({x:p.x,y:p.y,z:p.z,sx:p.s,sy:p.s,sz:p.s,ry:p.x*3}))));
@@ -399,20 +446,20 @@ export function mount(el,api){
   function clearScene(){if(!cur)return;scene.remove(cur.G);cur.G.traverse(o=>{if(o.geometry)o.geometry.dispose()});labWrap.innerHTML="";if(water){scene.remove(water);water=null}fires.length=0;hijAnim=null;camel=null}
   function build(name){
     clearScene();curName=name;
-    cur=name==="makka"?sceneMakka():name==="madina"?sceneMadina():name==="badr"?sceneBadr():sceneRegion(api.data);
+    cur=name==="makka"?sceneMakka():name==="madina"?sceneMadina():name==="badr"?sceneBadr():name==="atrof"?sceneAtrof():sceneRegion(api.data);
     scene.add(cur.G);scene.fog=new THREE.Fog("#e3d6bb",cur.fogN,cur.fogF);
     if(cur.water){water=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.MeshStandardMaterial({color:"#1f6f96",roughness:.12,metalness:.25,normalMap:wn,normalScale:new THREE.Vector2(.55,.55),transparent:true,opacity:.92,envMapIntensity:1.2}));water.rotation.x=-Math.PI/2;water.position.y=-.02;water.receiveShadow=true;scene.add(water)}
     if(name!=="region"){seed=91;for(let i=0;i<24;i++){const a=rnd()*6.28,r=6+rnd()*40,x=Math.cos(a)*r,z=Math.sin(a)*r,y=cur.hf(x,z);if(y>2)continue;
       const f=new THREE.PointLight("#ffa040",2.5,7,2);f.position.set(x,y+.35,z);const fm=new THREE.Mesh(new THREE.SphereGeometry(.06,6,5),new THREE.MeshBasicMaterial({color:"#ffb050"}));fm.position.copy(f.position);const gF=new THREE.Group();gF.add(f,fm);if(fires.length<8)gF.add(f);else gF.remove(f);cur.G.add(gF);fires.push(gF)}}
     cur.labs=cur.L.map((l,i)=>{const d=document.createElement("button");d.className="w3lab"+(l[5]?" maj":"")+(l[6]?" c"+l[6]:"");d.innerHTML=`<span>${l[0]}</span>`;d.onclick=e=>{e.stopPropagation();select(i,true)};labWrap.appendChild(d);return {el:d,v:new THREE.Vector3(l[1],cur.region?l[3]:cur.hf(l[1],l[2])+Math.min(l[3],1.5)+.3,l[2])}});
     cam.position.set(...cur.cam.p);ctl.target.set(...cur.cam.t);
-    ctl.minDistance=cur.region?4:1.6;ctl.maxDistance=cur.region?95:120;ctl.update();setTOD(tod);
+    ctl.minDistance=cur.region?4:cur.atrof?3:1.6;ctl.maxDistance=cur.region?95:cur.atrof?220:120;ctl.update();setTOD(tod);
     if(cur.region){cam.position.set(cur.cam.p[0],60,cur.cam.p[2]+40);fly(cur.cam.t,cur.cam.p,1800)}else{const p=cur.cam.p;cam.position.set(p[0]*4,p[1]*4,p[2]*4);fly(cur.cam.t,p,1800)}
     api.onScene&&api.onScene(name);
   }
   let flyA=null;function fly(t,p,ms=900){const t0=performance.now(),st=ctl.target.clone(),sp=cam.position.clone(),et=new THREE.Vector3(...t),ep=p?new THREE.Vector3(...p):sp.clone().sub(st).setLength(Math.min(sp.distanceTo(st),cur.region?14:9)).add(et);flyA={t0,ms,st,sp,et,ep}}
   function select(i,go){const l=cur.L[i];cur.labs.forEach((x,j)=>x.el.classList.toggle("on",j===i));api.onInfo(l[0],l[4],curName,l);
-    if(go){const y=cur.region?Math.max(cur.hf(l[1],l[2]),0):cur.hf(l[1],l[2]);const dir=cam.position.clone().sub(ctl.target).normalize();const dist=cur.region?12:(l[3]>3?Math.max(18,l[3]*1.6):6.5);let hx=dir.x,hz=dir.z;const hl=Math.hypot(hx,hz)||1;hx/=hl;hz/=hl;const el=cur.region?.75:.6;let cx=l[1]+hx*dist*Math.cos(el),cz=l[2]+hz*dist*Math.cos(el),cy=y+dist*Math.sin(el);if(!cur.region)cy=Math.max(cy,cur.hf(cx,cz)+2.5);fly([l[1],y+(cur.region?0:.4),l[2]],[cx,cy,cz])}}
+    if(go){const y=cur.region?Math.max(cur.hf(l[1],l[2]),0):cur.hf(l[1],l[2]);const dir=cam.position.clone().sub(ctl.target).normalize();const dist=cur.region?12:cur.atrof?22:(l[3]>3?Math.max(18,l[3]*1.6):6.5);let hx=dir.x,hz=dir.z;const hl=Math.hypot(hx,hz)||1;hx/=hl;hz/=hl;const el=cur.region?.75:.6;let cx=l[1]+hx*dist*Math.cos(el),cz=l[2]+hz*dist*Math.cos(el),cy=y+dist*Math.sin(el);if(!cur.region)cy=Math.max(cy,cur.hf(cx,cz)+2.5);fly([l[1],y+(cur.region?0:.4),l[2]],[cx,cy,cz])}}
   function playHijrat(){if(!cur||!cur.region)return;if(camel)cur.G.remove(camel);camel=new THREE.Group();
     const orb=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),new THREE.MeshStandardMaterial({color:"#ffd36b",emissive:"#ffb02e",emissiveIntensity:2.2}));orb.position.y=.45;
     const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.035,8,30),new THREE.MeshBasicMaterial({color:"#ffe39a",transparent:true,opacity:.8}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;
@@ -430,10 +477,12 @@ export function mount(el,api){
     fires.forEach((f,i)=>{if(f.children[0]&&f.children[0].isPointLight)f.children[0].intensity=2+Math.sin(animT*9+i)*.6});
     if(water){wn.offset.set(animT*.004,animT*.0025)}
     if(cur)cur.G.children.forEach(o=>{if(o.userData&&o.userData.cloud){o.position.x+=dt*o.userData.cloud;if(o.position.x>150)o.position.x=-150}});
+    if(api.compass){api.compass.style.transform=`rotate(${ctl.getAzimuthalAngle()}rad)`}
+    if(cur&&cur.G.userData.rings)cur.G.userData.rings.forEach(r=>r.scale.setScalar(1+Math.sin(animT*3)*.2));
     if(camel&&camel.userData.ring){camel.userData.ring.scale.setScalar(1+Math.sin(animT*6)*.25)}
     ctl.update();if(cur&&!cur.region){const gy=cur.hf(cam.position.x,cam.position.z)+1.2;if(cam.position.y<gy)cam.position.y=gy}placeSun();R.render(scene,cam);
     if(cur&&cur.labs){const w=el.clientWidth,h=el.clientHeight;const dist=cam.position.distanceTo(ctl.target);
-      cur.labs.forEach((lb,i)=>{v.copy(lb.v).project(cam);const vis=v.z<1&&v.x>-1.1&&v.x<1.1&&v.y>-1.1&&v.y<1.15;const maj=cur.L[i][5];const show=vis&&(maj||dist<(cur.region?22:14));
+      cur.labs.forEach((lb,i)=>{v.copy(lb.v).project(cam);const vis=v.z<1&&v.x>-1.1&&v.x<1.1&&v.y>-1.1&&v.y<1.15;const maj=cur.L[i][5];const show=vis&&(maj||dist<(cur.region?22:cur.atrof?60:14));
         lb.el.style.display=show?"":"none";if(show){lb.el.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-100%)`;lb.el.style.zIndex=String(1000-Math.round(v.z*1000))}})}
   }
   const ro=new ResizeObserver(()=>{R.setSize(el.clientWidth,el.clientHeight);cam.aspect=el.clientWidth/el.clientHeight;cam.updateProjectionMatrix()});ro.observe(el);

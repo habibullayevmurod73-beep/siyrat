@@ -314,6 +314,9 @@ body.dark .w3info{background:rgba(21,33,28,.97);color:var(--ink)}
 .w3load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#0b3d2e;font-weight:700;z-index:4}
 .w3spin{width:42px;height:42px;border-radius:50%;border:4px solid rgba(11,61,46,.2);border-top-color:#0b3d2e;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .w3 .m3hint{z-index:6}
+.w3comp{position:absolute;left:10px;bottom:44px;z-index:6;width:46px;text-align:center;pointer-events:none}
+.w3comp>div{width:46px;height:46px;border-radius:50%;background:rgba(255,253,248,.92);box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c0392b;font-size:14px;line-height:1;border:2px solid #c59a3c}
+.w3comp>div b{color:#0b3d2e;font-size:12px}.w3comp small{display:block;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);margin-top:2px}
 </style>
 </head>
 <body>
@@ -2331,31 +2334,48 @@ function playHijrat(){
 }
 
 /* ======================= HAQIQIY 3D (WebGL) ======================= */
-let W3=null;const W3SC=[["region","🌍 Arabiston"],["makka","🕋 Makka"],["madina","🕌 Madina"],["badr","⚔️ Badr"]];
+let W3=null;const W3SC=[["region","🌍 Arabiston"],["atrof","🧭 Makka atrofi"],["makka","🕋 Makka"],["madina","🕌 Madina"],["badr","⚔️ Badr"]];
 const W3ENTER={"Makka":"makka","Madina":"madina","Badr":"badr","Uhud":"madina"};
 function world3dHTML(){
   return `<div class="w3" id="w3"><div class="w3load"><div class="w3spin"></div>3D dunyo yuklanmoqda…</div>
    <div class="w3tabs">${W3SC.map(s=>`<button data-w3s="${s[0]}" class="${s[0]==="region"?"on":""}">${s[1]}</button>`).join("")}</div>
    <div class="w3ctl"><button data-w3c="tod" title="Kun vaqti">☀️</button><button data-w3c="rot" title="Avto aylanish">🔄</button><button data-w3c="home" title="Boshlang'ich">⌂</button><button data-w3c="full" title="To'liq ekran">⛶</button></div>
-   <div class="m3cap" id="w3cap"></div>
+   <div class="m3cap" id="w3cap"></div><div class="w3comp"><div id="w3compass">▲<b>N</b></div><small>Shimol</small></div>
    <div class="w3info" id="w3info" style="display:none"><button class="w3x" onclick="this.parentNode.style.display='none'">✕</button><div id="w3infoB"></div></div>
    <div class="m3hint" id="w3hint">☝️ aylantiring · 🤏 kattalashtiring · ✌️ suring · nomlarni bosing</div></div>
    <div class="row" style="margin-top:10px"><button class="btn gold" id="w3hij">🐪 Hijrat yo'lini ko'rsatish</button></div>
    <div class="card" style="margin-top:12px"><h3>🌍 3D sayohat</h3><p style="margin:0">Yuqoridagi tugmalar bilan <b>Arabiston</b> xaritasidan <b>Makka</b>, <b>Madina</b> va <b>Badr</b> sahnalariga o'ting. Binolar, tog'lar, xurmozorlar va quduqlar o'sha davr tasvirlari asosida qayta yaratilgan: xom g'ishtli uylar, xurmo tanasidan ustunli Masjidi Nabaviy, devorsiz Ka'ba maydoni. ☀️ tugmasi bilan kunduz, shom va tun yorug'ligini almashtiring.</p>
    <p class="muted" style="margin:8px 0 0">Eslatma: sahnalar ilmiy manbalarga tayangan taxminiy rekonstruksiya; masofalar ko'rish qulayligi uchun qisqartirilgan. Islom odobiga ko'ra Payg'ambarimiz va sahobalar tasvirlanmaydi.</p></div>
    <details><summary>🗺️ Yengil xarita (eski qurilmalar uchun)</summary><div class="in"><button class="btn sec" id="w3lite">Yengil xaritani ochish</button><div id="w3liteBox"></div></div></details>
+
+   <div class="sec-t">🧭 Makka geografiyasi</div>
+   <div class="card"><p style="margin:0"><b>Ka'ba qayerda joylashgan?</b> Makka — <b>Ibrohim vodiysi</b> deb ataladigan tor, qumli vodiyda, dengiz sathidan ~277 m balandlikda. Ka'ba shu vodiyning eng past joyida turadi va har tomondan tog'lar bilan o'ralgan: <b>sharqda — Abu Qubays</b>, <b>g'arbda — Qu'ayqi'on</b>. Safo Abu Qubays etagida (Ka'badan ~130 m janubi-sharqda), Marva esa Qu'ayqi'onga tutashgan edi.</p>
+   <p>Ibrohim a.s. duosi: «Robbimiz, men zurriyotimdan ba'zilarini <b>ekin o'smaydigan vodiyga</b>, Sening hurmatli uying oldiga joylashtirdim» (Ibrohim, 37).</p></div>
+   <div class="tbl"><table class="t"><tr><th>Joy</th><th>Ka'badan yo'nalish</th><th>Masofa</th><th>Balandlik</th></tr>
+   <tr><td><b>Abu Qubays</b></td><td>Sharq</td><td>~0,4 km</td><td>~372 m</td></tr>
+   <tr><td><b>Qu'ayqi'on</b></td><td>G'arb</td><td>~0,5 km</td><td>~427 m</td></tr>
+   <tr><td><b>Jannatul Mu'allo</b></td><td>Shimol</td><td>~1 km</td><td>—</td></tr>
+   <tr><td><b>Nur tog'i (Hiro g'ori)</b></td><td>Shimoli-sharq</td><td>~4–5 km</td><td>642 m</td></tr>
+   <tr><td><b>Savr tog'i (Savr g'ori)</b></td><td>Janub</td><td>~4–5 km</td><td>~750 m</td></tr>
+   <tr><td><b>Tan'im</b></td><td>Shimol</td><td>~5–6 km</td><td>—</td></tr>
+   <tr><td><b>Mino</b></td><td>Sharq</td><td>~7 km</td><td>vodiy</td></tr>
+   <tr><td><b>Muzdalifa</b></td><td>Janubi-sharq</td><td>~12 km</td><td>vodiy</td></tr>
+   <tr><td><b>Arofat</b></td><td>Janubi-sharq</td><td>~18–20 km</td><td>tekislik</td></tr></table></div>
+   <div class="card" style="margin-top:12px"><h3>⛰️ Hiro g'ori</h3><p style="margin:0">Nur tog'ining cho'qqisiga yaqin joyda joylashgan kichik g'or. Tog'ning eng baland nuqtasi tuya o'rkachiga o'xshaydi. G'orning ichki tomoni Ka'ba tomonga qaragan. Hozir unga 1750 ga yaqin zinapoya orqali chiqiladi. Payg'ambarimiz bu yerga oziq-ovqat olib chiqib, kunlab ibodat qilardilar; 40 yoshlarida birinchi vahiy shu yerda nozil bo'lgan.</p></div>
+   <div class="card"><h3>⛰️ Savr g'ori</h3><p style="margin:0">Savr tog'ining tepasida. Hijrat kechasi Payg'ambarimiz va Abu Bakr Madina tomonga — shimolga emas, balki <b>teskari yo'nalishga — janubga</b> yo'l olib, shu g'orda 3 kecha yashiringan. Quvg'inchilar g'or og'zigacha kelgan, ammo Alloh ularni ko'rmaydigan qildi: «Qayg'urma, Alloh biz bilan» (Tavba, 40).</p></div>
+   <p class="muted">Manbalar: Britannica, Saudiya Haramayn boshqarmasi, DiscoverMakkah. «🧭 Makka atrofi» 3D sahnasida barcha joylar shu haqiqiy masofa va yo'nalishlarda ko'rsatilgan (1 birlik = 100 m, balandliklar yaqqol ko'rinishi uchun 2 barobar oshirilgan).</p>
    <div class="sec-t">Hijrat yo'li</div><div class="card"><p style="margin:0">Payg'ambarimiz va Abu Bakr Makkadan <b>janubga</b> — Savr g'origa yo'l oldilar. 3 kechadan so'ng yo'lboshchi Abdulloh ibn Urayqit ularni <b>Qizil dengiz sohili</b> bo'ylab kam yuriladigan yo'ldan olib bordi. Taxminan 8–10 kunda Qubaga, so'ng Madinaga yetib keldilar (~450 km).</p></div>
    ${Object.entries(CATN).map(([k,v])=>`<div class="sec-t">${v[0]} ${v[1]}</div>`+MPOINTS.map((p,i)=>p[3]===k?`<details><summary><span>${p[0]}</span></summary><div class="in">${p[5]}</div></details>`:"").join("")).join("")}`;
 }
 function w3info(t,txt,sc,l){const b=$("#w3info");if(!b)return;const en=sc==="region"&&W3ENTER[t];
-  $("#w3infoB").innerHTML=`<h3>${t}</h3><p>${txt}</p>${en?`<button class="btn" style="padding:10px" onclick="W3.build('${en}')">🏙 3D sahnaga kirish</button>`:""}`;b.style.display="";b.scrollTop=0}
+  $("#w3infoB").innerHTML=`<h3>${t}</h3><p>${txt}</p>${en?`<div class="row"><button class="btn" style="padding:10px" onclick="W3.build('${en}')">🏙 3D sahnaga kirish</button>${en==="makka"?`<button class="btn sec" style="padding:10px" onclick="W3.build('atrof')">🧭 Atrofi</button>`:""}</div>`:""}`;b.style.display="";b.scrollTop=0}
 function initW3(){
   const el=$("#w3");if(!el||el.dataset.ok)return;el.dataset.ok=1;
   const fallback=()=>{el.style.display="none";$("#w3liteBox").innerHTML=map3dHTML();setTimeout(init3d,30);document.querySelector("#p-kutub details").open=true;toast("Bu qurilmada 3D ishlamadi — yengil xarita ochildi")};
   let ok=false;try{const c=document.createElement("canvas");ok=!!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){}
   if(!ok){fallback();return}
   import("./world3d.js").then(m=>{
-    W3=m.mount(el,{data:{GEO,RANGES,MPOINTS,HIJ},start:"region",onInfo:w3info,
+    W3=m.mount(el,{data:{GEO,RANGES,MPOINTS,HIJ},start:"region",onInfo:w3info,compass:$("#w3compass"),
       onCaption:h=>{const c=$("#w3cap");if(!c)return;c.innerHTML=h;c.classList.toggle("on",!!h)},
       onScene:n=>{el.querySelectorAll("[data-w3s]").forEach(b=>b.classList.toggle("on",b.dataset.w3s===n));$("#w3info").style.display="none";$("#w3hij").style.display=n==="region"?"":"none"},
       onDone:()=>{P.addXP(5)}});
