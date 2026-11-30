@@ -317,6 +317,19 @@ body.dark .w3info{background:rgba(21,33,28,.97);color:var(--ink)}
 .w3comp{position:absolute;left:10px;bottom:44px;z-index:6;width:46px;text-align:center;pointer-events:none}
 .w3comp>div{width:46px;height:46px;border-radius:50%;background:rgba(255,253,248,.92);box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c0392b;font-size:14px;line-height:1;border:2px solid #c59a3c}
 .w3comp>div b{color:#0b3d2e;font-size:12px}.w3comp small{display:block;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7);margin-top:2px}
+#aubar{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:40;background:#0b3d2e;color:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3);border:1px solid #c59a3c;overflow:hidden;display:none}
+#aubar.on{display:block;animation:up .25s}
+body.auon{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.aup{height:6px;background:rgba(255,255,255,.15);cursor:pointer}.aup i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f1d48f,#c59a3c)}
+.aurow{display:flex;align-items:center;gap:6px;padding:8px 10px}
+.aurow button{flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;height:36px;min-width:36px;padding:0 8px;font:700 13px Inter,Arial,sans-serif;cursor:pointer}
+#auPP{background:#c59a3c;font-size:16px;min-width:42px}
+.aut{flex:1;min-width:0}.aut b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.aut small{font-size:11.5px;color:#cfe2d9}
+.auitem{display:flex;gap:12px;align-items:center;cursor:pointer;padding:12px 14px}
+.auitem b{display:block;font-size:14.5px}.auitem small{display:block}
+.auic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--gold3)}
+.auitem.playing{border-color:var(--gold);background:var(--gold2)}.auitem.playing .auic{background:var(--gold);color:#fff}
+.aubtn.playing{background:linear-gradient(135deg,var(--pri2),var(--pri))}
 </style>
 </head>
 <body>
@@ -2577,6 +2590,74 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventLi
 
 /* Ishga tushirish */
 renderHome();applyKir();
+
+/* ======================= AUDIO DARSLAR (tabiiy ovoz) ======================= */
+const AU={list:null,el:new Audio(),cur:null,queue:[],ok:{}};
+AU.el.preload="metadata";
+const AU_GROUPS=[["dars","🎓 Darslar"],["ashara","⭐ Ashara mubashshara"],["sahoba","🕌 Ulug' sahobalar"]];
+function auList(){if(AU.list)return Promise.resolve(AU.list);return fetch("audio/index.json",{cache:"no-cache"}).then(r=>r.json()).then(j=>AU.list=j).catch(()=>AU.list=[])}
+function auUrl(id){return "audio/mp3/"+id+".mp3"}
+function auCheck(id){if(id in AU.ok)return Promise.resolve(AU.ok[id]);return fetch(auUrl(id),{method:"HEAD",cache:"no-cache"}).then(r=>AU.ok[id]=r.ok).catch(()=>AU.ok[id]=false)}
+const fmt=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function auPlay(id,title,queue){
+  auCheck(id).then(ok=>{
+    if(!ok){toast("🎧 Bu audio hali tayyorlanmoqda. Birozdan so'ng qayta urinib ko'ring.");return}
+    if(queue)AU.queue=queue;
+    AU.cur={id,title};AU.el.src=auUrl(id);AU.el.playbackRate=store.get("auRate",1);
+    const pos=store.get("aupos",{})[id];AU.el.addEventListener("loadedmetadata",()=>{if(pos&&pos<AU.el.duration-5)AU.el.currentTime=pos},{once:true});
+    AU.el.play().catch(()=>{});auBar();P.day();
+    if("mediaSession" in navigator){navigator.mediaSession.metadata=new MediaMetadata({title,artist:"Siyrat — audio darslar",album:"Payg'ambarimiz ﷺ hayoti",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
+      navigator.mediaSession.setActionHandler("play",()=>AU.el.play());navigator.mediaSession.setActionHandler("pause",()=>AU.el.pause());
+      navigator.mediaSession.setActionHandler("seekbackward",()=>AU.el.currentTime-=15);navigator.mediaSession.setActionHandler("seekforward",()=>AU.el.currentTime+=15);
+      navigator.mediaSession.setActionHandler("nexttrack",auNext)}
+  })}
+function auNext(){if(!AU.cur||!AU.queue.length)return;const i=AU.queue.findIndex(q=>q.id===AU.cur.id);const n=AU.queue[i+1];if(n)auPlay(n.id,n.t)}
+function auBar(){
+  let b=$("#aubar");if(!b){b=document.createElement("div");b.id="aubar";document.body.appendChild(b);
+    b.innerHTML=`<div class="aup"><i id="auProg"></i></div><div class="aurow"><button id="auPP">⏸</button><div class="aut"><b id="auT"></b><small id="auTime">0:00</small></div><button id="auB">↺15</button><button id="auF">15↻</button><button id="auR">1×</button><button id="auX">✕</button></div>`;
+    $("#auPP").onclick=()=>AU.el.paused?AU.el.play():AU.el.pause();$("#auB").onclick=()=>AU.el.currentTime-=15;$("#auF").onclick=()=>AU.el.currentTime+=15;
+    $("#auR").onclick=()=>{const R=[.75,1,1.25,1.5,2];const r=R[(R.indexOf(AU.el.playbackRate)+1)%R.length]||1;AU.el.playbackRate=r;store.set("auRate",r);$("#auR").textContent=r+"×"};
+    $("#auX").onclick=()=>{AU.el.pause();b.classList.remove("on");document.body.classList.remove("auon")};
+    b.querySelector(".aup").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(AU.el.duration)AU.el.currentTime=(e.clientX-r.left)/r.width*AU.el.duration}}
+  $("#auT").textContent=AU.cur.title;$("#auR").textContent=AU.el.playbackRate+"×";b.classList.add("on");document.body.classList.add("auon");
+}
+AU.el.addEventListener("timeupdate",()=>{if(!AU.cur)return;const d=AU.el.duration||0,t=AU.el.currentTime;const p=$("#auProg");if(p)p.style.width=(d?t/d*100:0)+"%";const tm=$("#auTime");if(tm)tm.textContent=fmt(t)+" / "+fmt(d);
+  if(Math.floor(t)%5===0){const s=store.get("aupos",{});s[AU.cur.id]=t;store.set("aupos",s)}});
+AU.el.addEventListener("play",()=>{const b=$("#auPP");if(b)b.textContent="⏸";document.querySelectorAll(`[data-au="${AU.cur&&AU.cur.id}"]`).forEach(x=>x.classList.add("playing"))});
+AU.el.addEventListener("pause",()=>{const b=$("#auPP");if(b)b.textContent="▶";document.querySelectorAll(".auitem.playing,[data-au].playing").forEach(x=>x.classList.remove("playing"))});
+AU.el.addEventListener("ended",()=>{const s=store.get("aupos",{});delete s[AU.cur.id];store.set("aupos",s);const d=store.get("audone",{});if(!d[AU.cur.id]){d[AU.cur.id]=1;store.set("audone",d);P.addXP(15);toast("🎧 Tinglandi! +15 ⭐")}auNext()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-au]");if(!b)return;e.preventDefault();e.stopPropagation();
+  if(AU.cur&&AU.cur.id===b.dataset.au&&!AU.el.paused){AU.el.pause();return}
+  auList().then(L=>{const g=b.dataset.au.split("-")[0];auPlay(b.dataset.au,b.dataset.aut,L.filter(x=>x.id.startsWith(g+"-")))})},true);
+
+/* Darslar va sahoba oynalariga «Tinglash» tugmasi */
+function auBtn(id,title){return `<button class="btn gold aubtn" data-au="${id}" data-aut="${esc(title)}" style="margin-bottom:12px">🎧 Audio darsni tinglash</button>`}
+const _ol4=openLesson;openLesson=function(i){_ol4(i);$("#sheet .body").insertAdjacentHTML("afterbegin",auBtn("dars-"+(i+1),(i+1)+"-dars. "+LESSONS[i].t))};
+const _os4=openSahoba;openSahoba=function(i){_os4(i);$("#sheet .body").insertAdjacentHTML("afterbegin",auBtn("ashara-"+(i+1),SAHABA[i].n))};
+const _oo4=openOther;openOther=function(i){_oo4(i);$("#sheet .body").insertAdjacentHTML("afterbegin",auBtn("sahoba-"+(i+1),OTHERS[i].n))};
+/* kompyuter ovozidagi eski tugmalarni olib tashlash */
+openSheet=_openSheet;
+
+/* Kutubxona: Audio darslar bo'limi */
+LIBGRID.unshift(["audio","🎧","Audio darslar","Tabiiy o'zbekcha ovozda"]);
+R.audio=()=>{
+  const done=store.get("audone",{}),pos=store.get("aupos",{});
+  setTimeout(()=>auList().then(L=>{const box=$("#auList");if(!box)return;
+    if(!L.length){box.innerHTML=`<div class="card"><p class="muted" style="margin:0">Audio ro'yxati yuklanmadi. Internetni tekshiring.</p></div>`;return}
+    box.innerHTML=AU_GROUPS.map(([g,n])=>{const items=L.filter(x=>x.id.startsWith(g+"-"));return `<div class="sec-t">${n} <small class="muted" style="font-weight:500">${items.length} ta</small></div>
+      <button class="btn sec" style="margin-bottom:8px" data-au="${items[0].id}" data-aut="${esc(items[0].t)}">▶ Hammasini ketma-ket tinglash</button>`+
+      items.map(x=>`<div class="card auitem" data-au="${x.id}" data-aut="${esc(x.t)}"><span class="auic">${done[x.id]?"✅":"▶"}</span><div style="flex:1"><b>${x.t}</b><small class="muted" id="aud-${x.id}">${pos[x.id]?"Davom ettirish: "+fmt(pos[x.id]):"Tinglash"}</small></div></div>`).join("")}).join("");
+    L.forEach(x=>auCheck(x.id).then(ok=>{const s=$("#aud-"+x.id);if(s&&!ok)s.textContent="⏳ Tayyorlanmoqda…"}))}),20);
+  return `<div class="hero" style="padding:18px 16px"><div style="font-size:34px">🎧</div><h2>Audio darslar</h2><p>Tabiiy o'zbekcha ovozda · ekran o'chiq holda ham tinglash mumkin</p></div>
+   <div class="card" style="margin-top:12px"><p style="margin:0" class="muted">Yo'lda, ishda yoki uyda tinglang. Tezlikni 0,75× dan 2× gacha o'zgartirish mumkin; to'xtagan joyingiz eslab qolinadi. Har bir to'liq tinglangan dars uchun +15 ⭐. Audio internet orqali eshittiriladi.</p></div>
+   <div id="auList"><div class="card"><p class="muted" style="margin:0">Yuklanmoqda…</p></div></div>`;
+};
+/* «Ovoz bilan tinglash» (kompyuter ovozi) tugmasini Kutubxonadan olib tashlash */
+const _rl4=renderLib;renderLib=function(){_rl4();const b=$("#libBody .row");if(b&&b.textContent.includes("Ovoz bilan tinglash"))b.remove()};
+/* Bosh sahifaga plitka */
+const _rh4=renderHome;renderHome=function(){_rh4();const g=$("#p-home .grid2");if(g)g.insertAdjacentHTML("afterbegin",`<div class="tile" onclick="openLib('audio')" style="grid-column:span 2"><span class="i">🎧</span><b>Audio darslar</b><small>${AU_GROUPS.length} bo'lim · tabiiy o'zbekcha ovozda tinglang</small></div>`)};
+if($("#p-home").classList.contains("on"))renderHome();
+INDEX.push({sec:"Audio",t:"Audio darslar",d:"tinglash audio ovoz eshitish darslar",go:()=>openLib("audio")});
 
 </script>
 </body>
