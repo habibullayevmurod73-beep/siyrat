@@ -11,6 +11,7 @@
 <title>Siyrat ﷺ — Payg'ambarimiz hayoti va sahobalar</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b3d2e'/%3E%3Cpath d='M50 14l9 22 22-9-9 22 22 9-22 9 9 22-22-9-9 22-9-22-22 9 9-22-22-9 22-9-9-22 22 9z' fill='%23d4a94a'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-180.png">
+<script type="importmap">{"imports":{"three":"./three.module.min.js","three/addons/":"./addons/"}}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -288,6 +289,31 @@ body.dark .m3ctl button{background:rgba(21,33,28,.92);color:#e2b75a}
 .m3cap{position:absolute;left:10px;right:56px;top:10px;background:rgba(11,61,46,.92);color:#fff;font-size:13.5px;padding:9px 12px;border-radius:14px;opacity:0;transform:translateY(-10px);transition:.35s;pointer-events:none;border:1px solid #c59a3c}
 .m3cap.on{opacity:1;transform:none}.m3cap b{color:#f1d48f;margin-right:4px}
 #hjPlay{margin-top:4px}
+.w3{position:relative;height:min(72vh,620px);border-radius:20px;overflow:hidden;background:linear-gradient(#9cc9e6,#e9dcc0);box-shadow:var(--shadow);border:1px solid var(--line);touch-action:none}
+.w3.w3full{position:fixed;inset:0;height:100%;z-index:200;border-radius:0;border:0}
+body.w3lock{overflow:hidden}
+.w3cv{display:block;width:100%;height:100%}
+.w3labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.w3lab{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:rgba(255,253,248,.93);color:#1b2621;font:700 11.5px Inter,Arial,sans-serif;padding:4px 9px;border-radius:10px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:pointer}
+.w3lab:after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:rgba(255,253,248,.93)}
+.w3lab.maj{font-size:12.5px;background:#0b3d2e;color:#fff}.w3lab.maj:after{border-top-color:#0b3d2e}
+.w3lab.cj.maj{background:#a83226}.w3lab.cj.maj:after{border-top-color:#a83226}.w3lab.cp.maj{background:#2e6fa3}.w3lab.cp.maj:after{border-top-color:#2e6fa3}.w3lab.cf.maj{background:#6b4490}.w3lab.cf.maj:after{border-top-color:#6b4490}
+.w3lab.on{background:#c59a3c!important;color:#fff}.w3lab.on:after{border-top-color:#c59a3c!important}
+.w3tabs{position:absolute;left:8px;right:56px;top:8px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;z-index:5}
+.w3tabs::-webkit-scrollbar{display:none}
+.w3tabs button{flex:none;border:0;background:rgba(255,253,248,.9);color:#0b3d2e;font:700 12.5px Inter,Arial,sans-serif;padding:8px 12px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+.w3tabs button.on{background:#0b3d2e;color:#f1d48f}
+.w3ctl{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:6}
+.w3ctl button{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,253,248,.92);font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+.w3ctl button.on{background:#c59a3c}
+.w3 .m3cap{top:54px;z-index:6}
+.w3info{position:absolute;left:8px;right:8px;bottom:8px;max-height:44%;overflow:auto;background:rgba(255,253,248,.97);color:#1b2621;border-radius:16px;padding:12px 14px;z-index:7;box-shadow:0 6px 20px rgba(0,0,0,.3);border:1px solid #c59a3c}
+body.dark .w3info{background:rgba(21,33,28,.97);color:var(--ink)}
+.w3info h3{margin:0 30px 4px 0;font-size:16px;color:var(--pri)}.w3info p{margin:4px 0 8px;font-size:14px;line-height:1.5}
+.w3x{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--bg2);cursor:pointer;color:var(--ink)}
+.w3load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#0b3d2e;font-weight:700;z-index:4}
+.w3spin{width:42px;height:42px;border-radius:50%;border:4px solid rgba(11,61,46,.2);border-top-color:#0b3d2e;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.w3 .m3hint{z-index:6}
 </style>
 </head>
 <body>
@@ -2303,8 +2329,50 @@ function playHijrat(){
     if(k<1)requestAnimationFrame(step);else{setTimeout(()=>{cap.classList.remove("on");showPin(1,false)},2500);P.addXP(5)}};
   requestAnimationFrame(step);
 }
-R.xarita=map3dHTML;
-const _rl3=renderLib;renderLib=function(){_rl3();if(libCur==="xarita")setTimeout(init3d,30)};
+
+/* ======================= HAQIQIY 3D (WebGL) ======================= */
+let W3=null;const W3SC=[["region","🌍 Arabiston"],["makka","🕋 Makka"],["madina","🕌 Madina"],["badr","⚔️ Badr"]];
+const W3ENTER={"Makka":"makka","Madina":"madina","Badr":"badr","Uhud":"madina"};
+function world3dHTML(){
+  return `<div class="w3" id="w3"><div class="w3load"><div class="w3spin"></div>3D dunyo yuklanmoqda…</div>
+   <div class="w3tabs">${W3SC.map(s=>`<button data-w3s="${s[0]}" class="${s[0]==="region"?"on":""}">${s[1]}</button>`).join("")}</div>
+   <div class="w3ctl"><button data-w3c="tod" title="Kun vaqti">☀️</button><button data-w3c="rot" title="Avto aylanish">🔄</button><button data-w3c="home" title="Boshlang'ich">⌂</button><button data-w3c="full" title="To'liq ekran">⛶</button></div>
+   <div class="m3cap" id="w3cap"></div>
+   <div class="w3info" id="w3info" style="display:none"><button class="w3x" onclick="this.parentNode.style.display='none'">✕</button><div id="w3infoB"></div></div>
+   <div class="m3hint" id="w3hint">☝️ aylantiring · 🤏 kattalashtiring · ✌️ suring · nomlarni bosing</div></div>
+   <div class="row" style="margin-top:10px"><button class="btn gold" id="w3hij">🐪 Hijrat yo'lini ko'rsatish</button></div>
+   <div class="card" style="margin-top:12px"><h3>🌍 3D sayohat</h3><p style="margin:0">Yuqoridagi tugmalar bilan <b>Arabiston</b> xaritasidan <b>Makka</b>, <b>Madina</b> va <b>Badr</b> sahnalariga o'ting. Binolar, tog'lar, xurmozorlar va quduqlar o'sha davr tasvirlari asosida qayta yaratilgan: xom g'ishtli uylar, xurmo tanasidan ustunli Masjidi Nabaviy, devorsiz Ka'ba maydoni. ☀️ tugmasi bilan kunduz, shom va tun yorug'ligini almashtiring.</p>
+   <p class="muted" style="margin:8px 0 0">Eslatma: sahnalar ilmiy manbalarga tayangan taxminiy rekonstruksiya; masofalar ko'rish qulayligi uchun qisqartirilgan. Islom odobiga ko'ra Payg'ambarimiz va sahobalar tasvirlanmaydi.</p></div>
+   <details><summary>🗺️ Yengil xarita (eski qurilmalar uchun)</summary><div class="in"><button class="btn sec" id="w3lite">Yengil xaritani ochish</button><div id="w3liteBox"></div></div></details>
+   <div class="sec-t">Hijrat yo'li</div><div class="card"><p style="margin:0">Payg'ambarimiz va Abu Bakr Makkadan <b>janubga</b> — Savr g'origa yo'l oldilar. 3 kechadan so'ng yo'lboshchi Abdulloh ibn Urayqit ularni <b>Qizil dengiz sohili</b> bo'ylab kam yuriladigan yo'ldan olib bordi. Taxminan 8–10 kunda Qubaga, so'ng Madinaga yetib keldilar (~450 km).</p></div>
+   ${Object.entries(CATN).map(([k,v])=>`<div class="sec-t">${v[0]} ${v[1]}</div>`+MPOINTS.map((p,i)=>p[3]===k?`<details><summary><span>${p[0]}</span></summary><div class="in">${p[5]}</div></details>`:"").join("")).join("")}`;
+}
+function w3info(t,txt,sc,l){const b=$("#w3info");if(!b)return;const en=sc==="region"&&W3ENTER[t];
+  $("#w3infoB").innerHTML=`<h3>${t}</h3><p>${txt}</p>${en?`<button class="btn" style="padding:10px" onclick="W3.build('${en}')">🏙 3D sahnaga kirish</button>`:""}`;b.style.display="";b.scrollTop=0}
+function initW3(){
+  const el=$("#w3");if(!el||el.dataset.ok)return;el.dataset.ok=1;
+  const fallback=()=>{el.style.display="none";$("#w3liteBox").innerHTML=map3dHTML();setTimeout(init3d,30);document.querySelector("#p-kutub details").open=true;toast("Bu qurilmada 3D ishlamadi — yengil xarita ochildi")};
+  let ok=false;try{const c=document.createElement("canvas");ok=!!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){}
+  if(!ok){fallback();return}
+  import("./world3d.js").then(m=>{
+    W3=m.mount(el,{data:{GEO,RANGES,MPOINTS,HIJ},start:"region",onInfo:w3info,
+      onCaption:h=>{const c=$("#w3cap");if(!c)return;c.innerHTML=h;c.classList.toggle("on",!!h)},
+      onScene:n=>{el.querySelectorAll("[data-w3s]").forEach(b=>b.classList.toggle("on",b.dataset.w3s===n));$("#w3info").style.display="none";$("#w3hij").style.display=n==="region"?"":"none"},
+      onDone:()=>{P.addXP(5)}});
+    const ld=el.querySelector(".w3load");if(ld)ld.remove();
+  }).catch(e=>{console.warn(e);fallback()});
+  el.addEventListener("pointerdown",()=>{const h=$("#w3hint");if(h)h.style.opacity=0},{once:true});
+  el.querySelector(".w3tabs").addEventListener("click",e=>{const b=e.target.closest("[data-w3s]");if(b&&W3)W3.build(b.dataset.w3s)});
+  el.querySelector(".w3ctl").addEventListener("click",e=>{const b=e.target.closest("[data-w3c]");if(!b||!W3)return;const c=b.dataset.w3c;
+    if(c==="tod"){const n=W3.setTOD();toast(({Kunduz:"☀️ Kunduz",Shom:"🌇 Shom",Tun:"🌙 Tun"})[n]||n)}
+    if(c==="rot"){const a=W3.autoRotate();b.classList.toggle("on",a)}
+    if(c==="home")W3.home();
+    if(c==="full"){el.classList.toggle("w3full");document.body.classList.toggle("w3lock",el.classList.contains("w3full"))}});
+  $("#w3hij").onclick=()=>{if(!W3)return;if(W3.scene!=="region")W3.build("region");el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>W3.playHijrat(),W3.scene==="region"?300:2200)};
+  $("#w3lite").onclick=()=>{$("#w3liteBox").innerHTML=map3dHTML();setTimeout(init3d,30)};
+}
+R.xarita=world3dHTML;
+const _rl3=renderLib;renderLib=function(){document.body.classList.remove("w3lock");_rl3();if(libCur==="xarita")setTimeout(initW3,30)};
 
 /* ======================= O'YINLAR ======================= */
 /* ---------- Juftlash ---------- */
