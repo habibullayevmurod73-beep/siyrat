@@ -115,6 +115,29 @@ function addHouses(G,H,style){
   G.add(inst(hg,hm,H));G.add(inst(hg,hm,up));G.add(inst(hg,new THREE.MeshStandardMaterial({roughness:.95}),cap));G.add(inst(pg,hm,par));G.add(inst(pg,hm,yard));
   const sm=new THREE.MeshStandardMaterial({roughness:.9});G.add(inst(hg,sm,door,false));G.add(inst(hg,sm,win,false));G.add(inst(hg,sm,beam,false));
 }
+/* ---------- nomlangan binolar (alohida modellar) ---------- */
+function flatPads(h,x,z,pads){for(const p of pads){const d=Math.hypot(x-p[0],z-p[1]);const k=1-sstep(p[2],p[2]+2.5,d);h=h*(1-k)+(p[3]||.2)*k}return h}
+function landmark(o){
+  const g=new THREE.Group();const wm=tmat(o.brick?"brick":"plaster",{color:o.col||"#cdb18a"},1);const pg=parapetGeom();const fr=tmat("frondroof",{color:"#a08a55"},1);
+  const W=o.w||1.8,D=o.d||1.4,H=o.h||.85;
+  const main=new THREE.Mesh(new THREE.BoxGeometry(W,H,D),wm);main.position.set(0,H/2,-o.yd*.35||0);main.castShadow=main.receiveShadow=true;g.add(main);
+  const par=new THREE.Mesh(pg,wm);par.scale.set(W+.04,.1,D+.04);par.position.set(0,H,main.position.z);g.add(par);
+  if(o.up){const u=new THREE.Mesh(new THREE.BoxGeometry(W*.5,o.up,D*.6),wm);u.position.set(-W*.2,H+o.up/2,main.position.z-D*.15);u.castShadow=true;g.add(u);
+    const up2=new THREE.Mesh(pg,wm);up2.scale.set(W*.5+.04,.08,D*.6+.04);up2.position.set(-W*.2,H+o.up,main.position.z-D*.15);g.add(up2)}
+  const dm=new THREE.MeshStandardMaterial({color:"#5b3d22",roughness:.8});
+  const door=new THREE.Mesh(new THREE.BoxGeometry(.26,.46,.03),dm);door.position.set(0,.23,main.position.z+D/2+.01);g.add(door);
+  for(const s of[-1,1]){const wi=new THREE.Mesh(new THREE.BoxGeometry(.14,.14,.03),new THREE.MeshStandardMaterial({color:"#21170f"}));wi.position.set(s*W*.32,H*.62,main.position.z+D/2+.01);g.add(wi)}
+  for(let k=0;k<5;k++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.14,5),dm);b.rotation.x=Math.PI/2;b.position.set(-W/2+.2+k*(W-.4)/4,H-.09,main.position.z+D/2+.06);g.add(b)}
+  if(o.yd){const yw=new THREE.Mesh(pg,wm);yw.scale.set(W+.3,.3,o.yd);yw.position.set(0,0,main.position.z+D/2+o.yd/2-.02);yw.castShadow=true;g.add(yw);
+    const gate=new THREE.Mesh(new THREE.BoxGeometry(.32,.3,.09),dm);gate.position.set(.25,.15,main.position.z+D/2+o.yd-.05);g.add(gate);
+    if(o.palm){const t=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,1.2,6),tmat("bark",{color:"#8a6c4a"},1));t.position.set(-W*.3,.6,main.position.z+D/2+o.yd*.5);t.castShadow=true;g.add(t);
+      const {crown}=palmGeoms();const c=new THREE.Mesh(crown,new THREE.MeshStandardMaterial({map:frondTex(),alphaTest:.45,side:THREE.DoubleSide,color:"#c9d9a0"}));c.scale.setScalar(1.25);c.position.set(-W*.3,1.18,t.position.z);c.castShadow=true;g.add(c)}
+    if(o.well){const wl=well(.16,W*.28,main.position.z+D/2+o.yd*.5);g.add(wl)}}
+  if(o.shade){const r=new THREE.Mesh(new THREE.BoxGeometry(W*.8,.04,.6),fr);r.position.set(0,.5,main.position.z+D/2+.3);r.castShadow=true;g.add(r);
+    for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.5,5),dm);p.position.set(s*W*.38,.25,main.position.z+D/2+.58);g.add(p)}}
+  const ring=new THREE.Mesh(new THREE.RingGeometry(Math.max(W,D)*.95+.4,Math.max(W,D)*.95+.55,40),new THREE.MeshBasicMaterial({color:"#e2b75a",transparent:true,opacity:.55,depthWrite:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.04;g.add(ring);
+  g.position.set(o.x,o.y,o.z);g.rotation.y=o.ry||0;return g;
+}
 /* ---------- Ka'ba ---------- */
 function kaaba(){
   const g=new THREE.Group();
@@ -137,11 +160,14 @@ function sceneMakka(){
   seed=11;const G=new THREE.Group();
   const M=[[24,2,15,15],[30,-16,13,14],[-26,-6,15,15],[-30,14,12,14],[-8,-42,10,16],[10,36,11,15],[42,30,14,18],[-42,-34,13,18],[62,8,17,20],[-62,30,15,20],[0,-82,14,24],[-82,-10,18,22],[85,-24,15,20],[-50,70,16,22],[50,70,15,22]];
   const NUR=[72,-74],SAVR=[-12,90];
-  const hf=(x,z)=>{let h=0;for(const m of M){const d2=((x-m[0])**2+(z-m[1])**2)/(m[2+1]**2);h+=m[2]*Math.exp(-d2)*(.7+.6*fbm(x*.08,z*.08))}
+  const PADS=[[13,-13,2.4,.25],[15,-25,2.4,.3],[11.5,8,2,.6],[-4.5,-6.5,2.4,.15]];
+  const hb=(x,z)=>{let h=0;for(const m of M){const d2=((x-m[0])**2+(z-m[1])**2)/(m[2+1]**2);h+=m[2]*Math.exp(-d2)*(.7+.6*fbm(x*.08,z*.08))}
     const r=Math.hypot(x,z);h+=sstep(22,70,r)*fbm(x*.05+3,z*.05)*12;
     h+=24*Math.exp(-(((x-NUR[0])**2+(z-NUR[1])**2)/120))+22*Math.exp(-(((x-SAVR[0])**2+(z-SAVR[1])**2)/150));
     h+=1.4*Math.exp(-(((x-9)**2+(z-5)**2)/5))+1.2*Math.exp(-(((x-13)**2+(z+33)**2)/5));
-    h+=(fbm(x*.6,z*.6)-.5)*.25*sstep(4,10,r);return h*sstep(0,6,r)+0};
+    h+=(fbm(x*.6,z*.6)-.5)*.25*sstep(4,10,r);return h*sstep(0,6,r)};
+  PADS.forEach(p=>{let s=0;for(let k=0;k<9;k++){const a=k/9*6.28;s+=hb(p[0]+Math.cos(a)*p[2]*.6,p[1]+Math.sin(a)*p[2]*.6)}p[3]=Math.min(s/9,hb(p[0],p[1]))});
+  const hf=(x,z)=>flatPads(hb(x,z),x,z,PADS);
   const cf=(x,z,y,ny,c)=>{const r=Math.hypot(x,z);const sand=C("#c9ab7c"),rock=C("#8a6e55"),dark=C("#5e4a3b"),mat_=C("#d6c7a8");
     c.copy(sand).lerp(rock,sstep(.8,3.5,y)).lerp(dark,sstep(.94,.75,ny)*.8);if(r<5)c.copy(mat_);c.offsetHSL(0,0,(fbm(x*.9,z*.9)-.5)*.07)};
   const T=terrainMesh(240,220,hf,cf);G.add(T);
@@ -151,7 +177,7 @@ function sceneMakka(){
   // uylar
   const H=[],D=[],tents=[],palms=[],camels=[];
   for(let i=0;i<4000&&H.length<950;i++){const a=rnd()*Math.PI*2,r=5.6+Math.pow(rnd(),1.7)*55;const x=Math.cos(a)*r,z=Math.sin(a)*r*1.15;const y=hf(x,z);
-    if(y>2.6)continue;if(hf(x+1,z)-y>.7||hf(x,z+1)-y>.7)continue;if(segDist(x,z,9,5,13,-33)<1.6)continue;if(Math.hypot(x-2.1,z-1.2)<1)continue;if(H.some(o=>Math.abs(o.x-x)<(o.sx+.9)/2&&Math.abs(o.z-z)<(o.sz+.9)/2))continue;
+    if(y>2.6)continue;if(hf(x+1,z)-y>.7||hf(x,z+1)-y>.7)continue;if(segDist(x,z,9,5,13,-33)<1.6)continue;if(PADS.some(p=>Math.hypot(x-p[0],z-p[1])<p[2]+.8))continue;if(Math.hypot(x-2.1,z-1.2)<1)continue;if(H.some(o=>Math.abs(o.x-x)<(o.sx+.9)/2&&Math.abs(o.z-z)<(o.sz+.9)/2))continue;
     const w=.8+rnd()*1.1,d=.8+rnd()*1,h=.5+rnd()*.7+(rnd()<.15?.6:0),ry=Math.round(rnd()*3)*Math.PI/2+(rnd()-.5)*.25;
     const cc=["#b9946a","#a7845c","#c3a47a","#9c8063","#b0a08a","#c9b08a"][Math.floor(rnd()*6)];
     H.push({x,y:y-.05,z,sx:w,sy:h,sz:d,ry,c:cc})}
@@ -160,7 +186,11 @@ function sceneMakka(){
   G.add(inst(tentGeom(),tmat("tent",{roughness:1},1),tents));
   for(let i=0;i<40;i++){const a=rnd()*Math.PI*2,r=8+rnd()*40,x=Math.cos(a)*r,z=Math.sin(a)*r;const y=hf(x,z);if(y>1.8)continue;palms.push({x,y,z,s:1.6+rnd()*.8})}
   addPalms(G,palms);
-  addRocks(G,hf,700,100,(x,z)=>Math.hypot(x,z)>14);
+  G.add(landmark({x:13,y:hf(13,-13),z:-13,w:1.8,d:1.4,h:.9,up:.45,yd:1.1,palm:1,well:1,ry:-.4,col:"#d3b98f"}));
+  G.add(landmark({x:15,y:hf(15,-25),z:-25,w:2.2,d:1.6,h:1,up:.5,yd:1.3,palm:1,ry:-.5,col:"#cbb08a"}));
+  G.add(landmark({x:11.5,y:hf(11.5,8),z:8,w:1.7,d:1.3,h:.8,yd:1,shade:1,ry:-2.2,col:"#c8ae88"}));
+  G.add(landmark({x:-4.5,y:hf(-4.5,-6.5),z:-6.5,w:2.6,d:1.9,h:1.1,shade:1,ry:.6,col:"#bfa27a"}));
+  addRocks(G,hf,700,100,(x,z)=>Math.hypot(x,z)>14&&!PADS.some(p=>Math.hypot(x-p[0],z-p[1])<p[2]+1));
   addAcacias(G,scatter(hf,70,90,(x,z,y)=>Math.hypot(x,z)>40&&y<5));addShrubs(G,scatter(hf,260,95,(x,z,y)=>Math.hypot(x,z)>20).map(t=>({...t,s:t.s*.25})));
   addClouds(G,14,140,45);
   const L=[
@@ -171,10 +201,10 @@ function sceneMakka(){
    ["Maqomi Ibrohim",.6,-1.35,.4,"Ibrohim alayhissalom Ka'bani qurayotganda ustida turgan tosh. «Maqomi Ibrohimni namozgoh qilinglar» (Baqara, 125).",0],
    ["Safo",9,5,2,"Hojar onamiz suv izlab yugurgan tepalik. Payg'ambarimiz ochiq da'vatni shu yerga chiqib boshlaganlar: «Agar sizlarga tog' ortida otliqlar bor desam, ishonasizlarmi?» Abu Lahabning «Halok bo'l» deyishi va Masad surasi shu voqeada.",1],
    ["Marva",13,-33,2,"Sa'y Safo va Marva orasida yetti marta qilinadi — Hojar onamiz yo'lini eslab.",1],
-   ["Dorul Arqam",11,7.5,1.2,"Safo yonidagi Arqam ibn Abul Arqam uyi — maxfiy da'vat davrida musulmonlar yig'iladigan birinchi «madrasa». Umar r.a. shu yerda Islomni qabul qilgan.",0],
-   ["Dorun-nadva",-4,-6,1.2,"Quraysh kengashi uyi. Hijrat kechasi shu yerda Payg'ambarimizni o'ldirish fitnasi tuzilgan.",0],
-   ["Payg'ambarimiz tug'ilgan uy",18,-16,1.4,"Bani Hoshim mahallasidagi (Shi'bi Bani Hoshim/Suq al-Layl) uy — rivoyatlarga ko'ra Payg'ambarimiz shu yerda tug'ilganlar.",1],
-   ["Xadicha onamiz uyi",19,-27,1.4,"Payg'ambarimiz Madinaga hijratgacha 28 yil shu uyda yashaganlar; farzandlarining ko'pi shu yerda tug'ilgan, birinchi vahiydan so'ng shu yerga qaytganlar.",0],
+   ["Dorul Arqam",11.5,8,1.5,"Safo yonidagi Arqam ibn Abul Arqam uyi — maxfiy da'vat davrida musulmonlar yig'iladigan birinchi «madrasa». Umar r.a. shu yerda Islomni qabul qilgan.",0],
+   ["Dorun-nadva",-4.5,-6.5,1.5,"Quraysh kengashi uyi. Hijrat kechasi shu yerda Payg'ambarimizni o'ldirish fitnasi tuzilgan.",0],
+   ["Payg'ambarimiz tug'ilgan uy",13,-13,1.5,"Ka'baning sharq tomonidagi, Abu Qubays tog'i etagidagi Bani Hoshim mahallasida (Suq al-Layl) joylashgan uy — rivoyatlarga ko'ra Payg'ambarimiz shu yerda tug'ilganlar. Keyinchalik bu joyda masjid, hozir esa kutubxona bor. Bino ko'rinishi o'sha davr Makka uylari asosida taxminiy qayta yaratilgan.",1],
+   ["Xadicha onamiz uyi",15,-25,1.5,"Payg'ambarimiz Madinaga hijratgacha 28 yil shu uyda yashaganlar; farzandlarining ko'pi shu yerda tug'ilgan, birinchi vahiydan so'ng shu yerga qaytganlar.",0],
    ["Abu Qubays tog'i",25,2,15,"Ka'baning sharqidagi tog'. Shaqqul qamar mo'jizasi bilan bog'liq rivoyatlar uchraydi.",1],
    ["Qu'ayqi'on tog'i",-26,-6,15,"Ka'baning g'arbidagi tog'.",0],
    ["Shi'bi Abu Tolib",32,4,6,"Abu Qubays ortidagi dara — Bani Hoshim uch yil qamalda qolgan joy.",1],
@@ -186,7 +216,8 @@ function sceneMakka(){
 
 function sceneMadina(){
   seed=23;const G=new THREE.Group();
-  const hf=(x,z)=>{let h=0;
+  const MP_=[[4.8,-5.6,1.8,0]];
+  const hf0=(x,z)=>{let h=0;
     const uh=Math.exp(-((z+62)**2)/90)*sstep(-40,-20,x)*(1-sstep(25,45,x));h+=uh*15*(.65+.7*fbm(x*.09,z*.09));
     h+=11*Math.exp(-((z-80)**2)/140)*Math.exp(-(x**2)/700);
     h+=4*Math.exp(-(((x+9)**2+(z+15)**2)/14));
@@ -195,6 +226,7 @@ function sceneMadina(){
     h-=.55*Math.exp(-((z+25)**2)/.35)*sstep(-30,-26,x)*(1-sstep(26,30,x));
     h-=.25*Math.exp(-((x+22)**2)/6);
     h+=(fbm(x*.3,z*.3)-.5)*.3;return h};
+  const hf=(x,z)=>flatPads(hf0(x,z),x,z,MP_);
   const cf=(x,z,y,ny,c)=>{const harra=sstep(26,34,Math.abs(x+z*.08));c.set("#cdb48a");c.lerp(C("#9c7a5c"),sstep(1.5,6,y));c.lerp(C("#3b322d"),harra*.85);
     c.lerp(C("#8d9a5a"),.25*sstep(.55,.75,fbm(x*.12+5,z*.12))*(1-harra));if(y<-.2)c.set("#6b5440");c.offsetHSL(0,0,(fbm(x,z)-.5)*.06)};
   G.add(terrainMesh(240,220,hf,cf));
@@ -215,7 +247,7 @@ function sceneMadina(){
   // uylar, xurmolar
   const H=[],D=[],palms=[],tow=[];
   for(let i=0;i<4000&&H.length<650;i++){const a=rnd()*Math.PI*2,r=4.2+Math.pow(rnd(),1.6)*32;const x=Math.cos(a)*r,z=Math.sin(a)*r*1.1;const y=hf(x,z);
-    if(Math.abs(x)<3.4&&Math.abs(z)<3.6)continue;if(y>1.2||y<-.15)continue;if(Math.abs(z+25)<1.2)continue;if(Math.hypot(x-11,z-2)<3.5)continue;if(H.some(o=>Math.abs(o.x-x)<(o.sx+.8)/2&&Math.abs(o.z-z)<(o.sz+.8)/2))continue;
+    if(Math.abs(x)<3.4&&Math.abs(z)<3.6)continue;if(Math.hypot(x-4.8,z+5.6)<2.6)continue;if(y>1.2||y<-.15)continue;if(Math.abs(z+25)<1.2)continue;if(Math.hypot(x-11,z-2)<3.5)continue;if(H.some(o=>Math.abs(o.x-x)<(o.sx+.8)/2&&Math.abs(o.z-z)<(o.sz+.8)/2))continue;
     const w=.7+rnd()*.9,d=.7+rnd()*.8,h=.35+rnd()*.45,ry=(rnd()-.5)*.5;H.push({x,y:y-.04,z,sx:w,sy:h,sz:d,ry,c:["#b4956c","#a88a62","#c1a57d","#9f8361"][Math.floor(rnd()*4)]})}
   addHouses(G,H,"madina");
   for(let i=0;i<2600&&palms.length<1100;i++){const x=(rnd()-.5)*150,z=(rnd()-.5)*150;const y=hf(x,z);
@@ -230,6 +262,7 @@ function sceneMadina(){
   const graves=[];for(let i=0;i<90;i++){const x=11+(rnd()-.5)*5,z=2+(rnd()-.5)*5;graves.push({x,y:hf(x,z),z,sx:.06,sy:.08,sz:.14,ry:.1,c:"#7b6e60"})}
   const gg=new THREE.BoxGeometry(1,1,1);gg.translate(0,.5,0);G.add(inst(gg,new THREE.MeshStandardMaterial({roughness:1}),graves,false));
   G.add(well(.3,-20,-36,hf(-20,-36)));
+  G.add(landmark({x:4.8,y:hf(4.8,-5.6),z:-5.6,w:1.5,d:1.2,h:.6,up:.5,yd:.9,palm:1,brick:1,ry:2.6,col:"#c2a37b"}));
   addRocks(G,hf,600,110,(x,z)=>Math.abs(x+z*.08)>26||Math.abs(z+62)<12);
   addShrubs(G,scatter(hf,300,90,(x,z,y)=>Math.hypot(x,z)>8&&Math.abs(z+25)>2).map(t=>({...t,s:t.s*.22})));
   addAcacias(G,scatter(hf,50,95,(x,z,y)=>Math.hypot(x,z)>34&&y<3));addClouds(G,14,140,45);
@@ -238,7 +271,7 @@ function sceneMadina(){
    ["Suffa",W/2-.9,-Dd/2+.35,.6,"Masjidning shimoliy qismidagi soyabon — uysiz, kambag'al sahobalar (Suffa ahli) yashab, ilm o'rganadigan joy. Abu Hurayra shulardan edi.",0],
    ["Ummahotul mo'minin hujralari",W/2+.33,0,.7,"Masjidning sharqiy devori yonida Payg'ambarimiz ayollarining kichik hujralari bo'lgan. Oisha onamiz hujrasida Payg'ambarimiz vafot etib, o'sha yerga dafn qilinganlar.",1],
    ["Minbar",.35,Dd/2-.3,.5,"Avval Payg'ambarimiz xurmo tanasiga suyanib xutba qilardilar. Uch pog'onali yog'och minbar yasalgach, xurmo tanasi ingrab yig'lagan (Buxoriy).",0],
-   ["Abu Ayyub Ansoriy uyi",4.6,-5,1,"Hijratda Qasvo tuyasi shu yerga cho'kdi. Masjid va hujralar qurilguncha Payg'ambarimiz 7 oyga yaqin shu uyda yashadilar.",0],
+   ["Abu Ayyub Ansoriy uyi",4.8,-5.6,1.4,"Ikki qavatli uy. Hijratda Qasvo tuyasi shu yerga cho'kdi. Masjid va hujralar qurilguncha Payg'ambarimiz 7 oyga yaqin shu uyning pastki qavatida yashadilar; Abu Ayyub hurmat yuzasidan u zotni yuqori qavatga ko'chishlarini so'ragan (Muslim).",1],
    ["Baqi' qabristoni",11,2,.6,"Madinaning asosiy qabristoni. Usmon ibn Maz'un (birinchi dafn qilingan muhojir), o'g'illari Ibrohim, qizlari, ko'plab ayollari va sahobalar shu yerda.",1],
    ["Uhud tog'i",0,-62,15,"«Uhud bizni yaxshi ko'radigan, biz ham uni yaxshi ko'radigan tog'» (Buxoriy). 3-h.da Uhud jangi shu tog' etagida bo'lgan (asl masofa ~5 km).",1],
    ["Jabal Rumot (kamonchilar tepaligi)",-1,-48,1.6,"Uhudda 50 kamonchi turgan kichik tepalik. Ularning joyni tashlab ketishi jang taqdirini o'zgartirdi.",0],
@@ -355,7 +388,7 @@ export function mount(el,api){
   let water=null;let cur=null,curName="",animT=0,hijAnim=null,camel=null,auto=false,tod=0;
   const fires=[];
   function setTOD(k){tod=k;const P=[
-    {n:"Kunduz",sd:[.55,.62,.4],top:"#4f8fd0",bot:"#e9dcc0",sc:"#fff1d6",si:2.0,hs:"#cfe8ff",hg:"#b08a5a",hi:.85,fog:"#e3d6bb",exp:1.05,night:0},
+    {n:"Kunduz",sd:[.25,.9,.38],top:"#4f8fd0",bot:"#e9dcc0",sc:"#fff1d6",si:2.0,hs:"#cfe8ff",hg:"#b08a5a",hi:.85,fog:"#e3d6bb",exp:1.05,night:0},
     {n:"Shom",sd:[-.8,.18,.3],top:"#3b4f86",bot:"#f2a65a",sc:"#ffb26b",si:2.2,hs:"#ffc9a0",hg:"#5a3b2a",hi:.6,fog:"#e0a77a",exp:1.0,night:0},
     {n:"Tun",sd:[.4,.6,-.6],top:"#06102a",bot:"#233a5e",sc:"#b4c8ff",si:1.0,hs:"#6f84bd",hg:"#2a2018",hi:.7,fog:"#142038",exp:1.35,night:1}][k];
     skyU.top.value.set(P.top);skyU.bot.value.set(P.bot);skyU.sunCol.value.set(P.sc);skyU.night.value=P.night;skyU.sunDir.value.set(...P.sd).normalize();
@@ -379,7 +412,7 @@ export function mount(el,api){
   }
   let flyA=null;function fly(t,p,ms=900){const t0=performance.now(),st=ctl.target.clone(),sp=cam.position.clone(),et=new THREE.Vector3(...t),ep=p?new THREE.Vector3(...p):sp.clone().sub(st).setLength(Math.min(sp.distanceTo(st),cur.region?14:9)).add(et);flyA={t0,ms,st,sp,et,ep}}
   function select(i,go){const l=cur.L[i];cur.labs.forEach((x,j)=>x.el.classList.toggle("on",j===i));api.onInfo(l[0],l[4],curName,l);
-    if(go){const y=cur.region?Math.max(cur.hf(l[1],l[2]),0):cur.hf(l[1],l[2]);const dir=cam.position.clone().sub(ctl.target).normalize();const dist=cur.region?12:Math.max(5,l[3]*1.4+3);fly([l[1],y,l[2]],[l[1]+dir.x*dist,y+Math.max(dir.y,.45)*dist,l[2]+dir.z*dist])}}
+    if(go){const y=cur.region?Math.max(cur.hf(l[1],l[2]),0):cur.hf(l[1],l[2]);const dir=cam.position.clone().sub(ctl.target).normalize();const dist=cur.region?12:(l[3]>3?Math.max(18,l[3]*1.6):6.5);let hx=dir.x,hz=dir.z;const hl=Math.hypot(hx,hz)||1;hx/=hl;hz/=hl;const el=cur.region?.75:.6;let cx=l[1]+hx*dist*Math.cos(el),cz=l[2]+hz*dist*Math.cos(el),cy=y+dist*Math.sin(el);if(!cur.region)cy=Math.max(cy,cur.hf(cx,cz)+2.5);fly([l[1],y+(cur.region?0:.4),l[2]],[cx,cy,cz])}}
   function playHijrat(){if(!cur||!cur.region)return;if(camel)cur.G.remove(camel);camel=new THREE.Group();
     const orb=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),new THREE.MeshStandardMaterial({color:"#ffd36b",emissive:"#ffb02e",emissiveIntensity:2.2}));orb.position.y=.45;
     const ring=new THREE.Mesh(new THREE.TorusGeometry(.42,.035,8,30),new THREE.MeshBasicMaterial({color:"#ffe39a",transparent:true,opacity:.8}));ring.rotation.x=-Math.PI/2;ring.position.y=.05;
@@ -398,7 +431,7 @@ export function mount(el,api){
     if(water){wn.offset.set(animT*.004,animT*.0025)}
     if(cur)cur.G.children.forEach(o=>{if(o.userData&&o.userData.cloud){o.position.x+=dt*o.userData.cloud;if(o.position.x>150)o.position.x=-150}});
     if(camel&&camel.userData.ring){camel.userData.ring.scale.setScalar(1+Math.sin(animT*6)*.25)}
-    ctl.update();placeSun();R.render(scene,cam);
+    ctl.update();if(cur&&!cur.region){const gy=cur.hf(cam.position.x,cam.position.z)+1.2;if(cam.position.y<gy)cam.position.y=gy}placeSun();R.render(scene,cam);
     if(cur&&cur.labs){const w=el.clientWidth,h=el.clientHeight;const dist=cam.position.distanceTo(ctl.target);
       cur.labs.forEach((lb,i)=>{v.copy(lb.v).project(cam);const vis=v.z<1&&v.x>-1.1&&v.x<1.1&&v.y>-1.1&&v.y<1.15;const maj=cur.L[i][5];const show=vis&&(maj||dist<(cur.region?22:14));
         lb.el.style.display=show?"":"none";if(show){lb.el.style.transform=`translate(${(v.x*.5+.5)*w}px,${(-v.y*.5+.5)*h}px) translate(-50%,-100%)`;lb.el.style.zIndex=String(1000-Math.round(v.z*1000))}})}
