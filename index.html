@@ -2687,6 +2687,106 @@ QS.push(
 );
 INDEX.push(...KUYOV.map(k=>({sec:"Kuyovlari",t:k.n,d:k.q+" "+k.r+" "+k.d+" amakivachcha kuyov eri turmush",go:()=>openLib("oila","kuyov")})),...UNASH.map(k=>({sec:"Kuyovlari",t:k.n,d:k.q+" "+k.d+" unashtirilgan amakivachcha",go:()=>openLib("oila","kuyov")})));
 
+/* ======================= KIM KIMGA KIM? (qarindoshlik xaritasi) ======================= */
+const QARINDOSH=[
+ {g:"🍼 Emikdoshlar (sut qarindoshlar)",i:"Bir ayolning sutini emganlar sut orqali aka-uka, opa-singil hisoblanadi.",L:[
+  ["Hamza ibn Abdulmuttalib","Amakisi va emikdosh akasi","Ikkalasini ham Suvayba emizgan. Payg'ambarimiz Hamzaning qizi haqida: «U mening emikdosh akamning qizi», deganlar."],
+  ["Abu Salama","Ammavachchasi va emikdosh akasi","Onasi — ammalari Barra binti Abdulmuttalib. Uni ham Suvayba emizgan: «Meni va Abu Salamani Suvayba emizgan» (Buxoriy). Vafotidan keyin bevasi Ummu Salama Payg'ambarimizga turmushga chiqdi."],
+  ["Masruh","Emikdosh akasi","Suvaybaning o'z o'g'li — Payg'ambarimiz u bilan birga emgan."],
+  ["Abdulloh ibn Horis","Emikdosh akasi","Halima Sa'diyaning o'g'li — Bani Sa'd yurtida birga emgan va qo'y boqib yurgan."],
+  ["Shaymo (Huzofa) binti Horis","Emikdosh opasi","Halimaning qizi, go'dak Payg'ambarimizni ko'tarib, alla aytib yurgan. Hunayndan keyin asir tushganda Payg'ambarimiz uni tanib, ridolarini to'shab o'tqazganlar va izzat bilan qavmiga qaytarganlar."],
+  ["Unaysa binti Horis","Emikdosh opasi","Halima Sa'diyaning ikkinchi qizi."],
+  ["Abu Sufyon ibn Horis","Amakivachchasi va emikdosh akasi","Amakilari Horisning o'g'li; Halima Sa'diya uni ham emizgan. Uzoq yillar dushmanlik qilgan, Makka fathidan oldin musulmon bo'lib, Hunaynda Payg'ambarimiz xachirining jilovini ushlab turgan."]]},
+ {g:"👨‍👦 Amakivachchalar (amakilarining farzandlari)",i:"Abdulmuttalib o'g'illarining farzandlari.",L:[
+  ["Ali ibn Abu Tolib","Abu Tolibning o'g'li","Kuyovi (Fotimaning eri), to'rtinchi xalifa."],
+  ["Ja'far ibn Abu Tolib","Abu Tolibning o'g'li","Ja'fari Tayyor — Mu'ta shahidi."],
+  ["Aqil ibn Abu Tolib","Abu Tolibning o'g'li","Badrda mushriklar safida asir tushgan, keyin musulmon bo'lgan; nasabshunos olim edi."],
+  ["Abdulloh ibn Abbos","Abbosning o'g'li","Hibrul umma — tafsir imomi."],
+  ["Fazl ibn Abbos","Abbosning o'g'li","Vidolashuv hajida Muzdalifadan Minoga Payg'ambarimiz tuyasida orqalarida o'tirgan (Buxoriy)."],
+  ["Abu Sufyon ibn Horis","Horisning o'g'li","Emikdosh akasi ham."],
+  ["Utba va Utayba","Abu Lahabning o'g'illari","Ruqayya va Ummu Kulsumga unashtirilgan, otasi buyrug'i bilan ajratilgan."]]},
+ {g:"👩‍👦 Ammavachchalar (ammalarining farzandlari)",i:"Abdulmuttalib qizlarining farzandlari.",L:[
+  ["Zubayr ibn Avvom","Ammalari Safiyyaning o'g'li","Ashara mubashsharadan, «Havoriy»."],
+  ["Zaynab binti Jahsh","Ammalari Umaymaning qizi","Keyinchalik Ummul mo'minin bo'ldi (Ahzob, 37)."],
+  ["Abdulloh ibn Jahsh","Umaymaning o'g'li","Uhud shahidi; Islomdagi birinchi amir qo'yilgan sariya (Naxla) boshlig'i."],
+  ["Abu Salama","Ammalari Barraning o'g'li","Emikdosh akasi ham."]]},
+ {g:"👴 Qaynotalari (ayollarining otalari)",i:"Ummahotul mo'mininning otalari.",L:[
+  ["Abu Bakr Siddiq","Oishaning otasi","Birinchi xalifa."],
+  ["Umar ibn Xattob","Hafsaning otasi","Ikkinchi xalifa."],
+  ["Abu Sufyon ibn Harb","Ummu Habibaning otasi","Qurayshning yetakchisi; Makka fathida musulmon bo'lgan."],
+  ["Xuvaylid ibn Asad","Xadichaning otasi","Payg'ambarlikdan oldin vafot etgan."],
+  ["Huyay ibn Axtab","Safiyyaning otasi","Bani Nazir boshlig'i, Bani Qurayza bilan birga qatl qilingan."],
+  ["Horis ibn Abu Ziror","Juvayriyaning otasi","Bani Mustaliq boshlig'i; keyin musulmon bo'lgani rivoyat qilinadi."],
+  ["Zam'a ibn Qays","Savdaning otasi","Quraysh, Bani Omir ibn Luayy."]]},
+ {g:"🔗 Ayollari va kuyovlari orqali qarindoshlar",i:"Nikoh orqali bog'langan mashhur sahobalar.",L:[
+  ["Abdulloh ibn Abbos","Maymunaning jiyani","Onasi Ummul Fazl Lubaba — Maymuna onamizning opasi. Shuning uchun Ibn Abbos xolasi Maymunaning uyida tunab, Payg'ambarimizning tungi namozini kuzatgan (Buxoriy)."],
+  ["Xolid ibn Valid","Maymunaning jiyani","Onasi Lubaba as-Sug'ro — Maymunaning singlisi."],
+  ["Abul Os ibn Rabi'","Xadichaning jiyani, Zaynabning eri","Xolavachchasi va kuyovi."],
+  ["Usmon ibn Affon","Ikki qizining eri","Onasining onasi — ammalari Ummu Hakim al-Bayzo."],
+  ["Zayd ibn Horisa","Asrandi o'g'li","Ummu Aymanga uylangan, o'g'li Usoma — «Rasulullohning sevimlisi»."]]},
+ {g:"🌙 Tog'alari (ona tomoni)",i:"Onalari Omina Bani Zuhra urug'idan edi.",L:[
+  ["Sa'd ibn Abu Vaqqos","Bani Zuhradan — «tog'asi»","Payg'ambarimiz: «Bu mening tog'am, kim menga tog'asini ko'rsatsin», deganlar (Termiziy)."],
+  ["Abdurrahmon ibn Avf","Bani Zuhradan","Onalari Omina urug'idan."],
+  ["Bani Najjor (Madina)","Bobosi tarafidan tog'alari","Bobolari Abdulmuttalibning onasi Salmo binti Amr Madinaning Bani Najjor urug'idan edi. Shuning uchun Payg'ambarimiz hijratda Bani Najjorni «tog'alarim» deb ataganlar; otalari Abdulloh ham ular huzurida vafot etgan."]]}
+];
+
+/* ======================= PODSHOLARGA MAKTUBLAR ======================= */
+const MAKTUB=[
+ ["Najoshiy (As'hama)","Habasha podshohi","Amr ibn Umayya ad-Damriy","✅ Iymon keltirdi","Ja'far va muhojirlarni Madinaga qaytardi, Ummu Habibaning Payg'ambarimizga nikohini o'qib, mahrini o'zi to'ladi. 9-hijriyda vafot etganda, Payg'ambarimiz u uchun g'oyibona janoza o'qidilar (Buxoriy, Muslim)."],
+ ["Hiraql (Iraklios)","Rum (Vizantiya) imperatori","Dihya ibn Xalifa al-Kalbiy","⚖️ Tan oldi, lekin qabul qilmadi","Maktub Busro hokimi orqali yetkazildi. Hiraql o'sha paytda Shomda bo'lgan Abu Sufyonni chaqirib, Payg'ambarimiz haqida so'roq qildi va javoblaridan keyin: «Agar aytganlaring rost bo'lsa, u oyog'im ostidagi yerga ham egalik qiladi», dedi (Buxoriy). Ammo saltanatidan qo'rqib, Islomni qabul qilmadi."],
+ ["Kisro Xusrav Parviz","Fors shohi","Abdulloh ibn Huzofa as-Sahmiy","❌ Maktubni yirtdi","Payg'ambarimiz: «Alloh ularning mulkini parcha-parcha qilsin», deb duo qildilar (Buxoriy). Ko'p o'tmay Kisroni o'z o'g'li Shiruya o'ldirdi, keyinchalik Fors davlati butunlay quladi."],
+ ["Muqavqis","Misr (Iskandariya) hokimi","Hotib ibn Abu Balta'a","🎁 Hurmat qildi, hadya yubordi","Islomni qabul qilmadi, lekin elchini izzat bilan qabul qilib, hadyalar yubordi: Moriya (keyin Ibrohimning onasi bo'lgan), uning singlisi Sirin va Duldul ismli xachir."],
+ ["Munzir ibn Sovo","Bahrayn hokimi","Alo' ibn al-Hazramiy","✅ Musulmon bo'ldi","Qavmining bir qismi bilan Islomni qabul qildi."],
+ ["Jayfar va Abd (Julando o'g'illari)","Ummon podshohlari","Amr ibn Os","✅ Musulmon bo'ldi","8-hijriyda ikkala aka-uka Islomni qabul qildi; Amr ibn Os Payg'ambarimiz vafotigacha Ummonda qoldi."],
+ ["Havza ibn Ali al-Hanafiy","Yamoma hokimi","Salit ibn Amr","❌ Rad etdi","Agar hokimiyatda sherik qilinsa, musulmon bo'lishini aytdi; Payg'ambarimiz buni rad etdilar. Ko'p o'tmay vafot etdi."],
+ ["Horis ibn Abu Shamir al-G'assoniy","Shom chegarasidagi G'assoniylar hokimi","Shujo' ibn Vahb al-Asadiy","❌ G'azablanib rad etdi","Maktubni otib yuborib, Madinaga qo'shin tortmoqchi bo'ldi."]
+];
+
+/* ======================= RAQAMLARDA SIYRAT ======================= */
+const RAQAM=[
+ ["63","yosh","Payg'ambarimizning muborak umrlari"],["40","yosh","Payg'ambarlik berilgan yosh"],["23","yil","Vahiy davri: Makkada 13, Madinada 10 yil"],
+ ["25","yosh","Xadicha onamizga uylangan yosh; birga 25 yil yashaganlar"],["6","yosh","Onasi Omina vafot etganda"],["8","yosh","Bobosi Abdulmuttalib vafot etganda"],
+ ["11","ayol","Ummahotul mo'minin; vafot etganlarida 9 tasi hayot edi"],["7","farzand","3 o'g'il, 4 qiz"],["3","kuyov","Ali, Usmon (ikki qiziga), Abul Os"],
+ ["27","g'azot","O'zlari qatnashgan yurishlar; 9 tasida jang bo'lgan"],["1","haj","Vidolashuv haji (10-h.); umralari — 4 ta"],["8","maktub","Podsho va hokimlarga yuborilgan mashhur maktublar"],
+ ["313","kishi","Badrdagi musulmonlar (taxminan)"],["70","shahid","Uhudda shahid bo'lgan sahobalar"],["1400","kishi","Hudaybiyadagi sahobalar"],
+ ["10 000","kishi","Makka fathidagi qo'shin"],["30 000","kishi","Tabuk qo'shini — eng katta yurish"],["100 000+","kishi","Vidolashuv hajidagi musulmonlar"],
+ ["360","but","Makka fathida Ka'badan olib tashlangan"],["3","kecha","Savr g'orida yashiringan"],["75","kishi","Ikkinchi Aqaba bay'ati (73 erkak, 2 ayol)"],
+ ["114","sura","Qur'oni Karim suralari"],["6236","oyat","Qur'on oyatlari (Kufa hisobiga ko'ra)"],["25","payg'ambar","Qur'onda nomi zikr qilinganlar"],
+ ["10","sahoba","Ashara mubashshara — jannat bashorati berilganlar"],["5374","hadis","Abu Hurayra rivoyat qilgan — eng ko'p"],["2210","hadis","Oisha onamiz rivoyat qilgan"]
+];
+
+Object.assign(R,{
+  qarindosh:()=>`<div class="card"><p style="margin:0">Payg'ambarimiz ﷺ atrofidagi ko'plab sahobalar u zotga qon, sut yoki nikoh orqali qarindosh bo'lgan. Bu jadval «kim kimga kim» ekanini bir joyda ko'rsatadi.</p></div>`+
+    QARINDOSH.map(g=>`<div class="sec-t">${g.g}</div><p class="muted" style="margin:-4px 2px 8px">${g.i}</p>`+g.L.map(x=>personCard(x[0],x[1],x[2],/opasi|binti|Zaynab/.test(x[0]+x[1])?"f":"")).join("")).join(""),
+  maktub:()=>`<div class="card"><p style="margin:0">Hudaybiya sulhidan keyin (6-hijriy oxiri – 7-hijriy) Payg'ambarimiz ﷺ atrofdagi podsho va hokimlarga Islomga da'vat maktublarini yubordilar. Podsholar muhrsiz maktubni o'qimasligi aytilgach, kumush uzuk yasatib, unga «Muhammad Rasululloh» deb o'yib yozdirdilar (Buxoriy). Elchilar borgan yurtlarining tilini biladigan sahobalardan tanlangan.</p></div>
+    <div class="tbl"><table class="t"><tr><th>Kimga</th><th>Elchi</th><th>Natija</th></tr>${MAKTUB.map(m=>`<tr><td><b>${m[0]}</b><br><small class="muted">${m[1]}</small></td><td>${m[2]}</td><td>${m[3]}</td></tr>`).join("")}</table></div>
+    <div class="sec-t">Batafsil</div>`+MAKTUB.map(m=>`<details><summary><span>✉️ ${m[0]} — ${m[1]}</span></summary><div class="in"><p><b>Elchi:</b> ${m[2]}<br><b>Natija:</b> ${m[3]}</p><p style="margin:0">${m[4]}</p></div></details>`).join("")+
+    `<p class="muted">Manbalar: Buxoriy; Ibn Qayyim «Zodul ma'od»; Ibn Hishom «Siyrat»; Ibn Sa'd «Tabaqot».</p>`,
+  raqam:()=>`<div class="card"><p style="margin:0">Siyratdagi eng muhim sonlar bir joyda — yodlash uchun qulay.</p></div><div class="grid3">`+
+    RAQAM.map(r=>`<div class="stat" style="text-align:center"><b style="font-size:24px;color:var(--gold3)">${r[0]}</b><small style="text-transform:none;letter-spacing:0">${r[1]}</small><div style="font-size:12.5px;margin-top:4px">${r[2]}</div></div>`).join("")+`</div>`
+});
+LIBGRID.splice(LIBGRID.findIndex(g=>g[0]==="shajara")+1,0,["qarindosh","🤝","Kim kimga kim?","Qarindoshlik xaritasi"]);
+LIBGRID.splice(LIBGRID.findIndex(g=>g[0]==="nasihat")+1,0,["maktub","✉️","Maktublar","Podsholarga elchilar"],["raqam","🔢","Raqamlarda","Asosiy sonlar"]);
+LC.L9=(()=>{const o=LC.L9;return ()=>o()+`<div class="sec-t">Kim kimga kim?</div>`+R.qarindosh()})();
+LESSONS.find(l=>l.id==="L9").key.push("Hamza va Abu Salama — Suvayba orqali emikdosh akalari; Sa'd ibn Abu Vaqqos — ona tarafidan «tog'asi»; Madinadagi Bani Najjor — bobosi tarafidan tog'alari.");
+QS.push(
+ ["o","Hamza ibn Abdulmuttalib Payg'ambarimizga amakidan tashqari yana kim bo'lgan?",["Emikdosh akasi","Qaynotasi","Kuyovi","Tog'asi"],"Ikkalasini Suvayba emizgan."],
+ ["o","«Meni va Abu Salamani Suvayba emizgan» — Abu Salama Payg'ambarimizga yana kim edi?",["Ammavachchasi","Amakivachchasi","Tog'asi","Qaynotasi"],"Onasi Barra binti Abdulmuttalib — Payg'ambarimizning ammalari."],
+ ["o","Hunayndan keyin asir tushib, Payg'ambarimiz ridolarini to'shab izzat qilgan emikdosh opalari kim?",["Shaymo binti Horis","Ummu Ayman","Safiyya","Asmo"],"Halima Sa'diyaning qizi."],
+ ["o","«Bu mening tog'am» deb Payg'ambarimiz qaysi sahobani aytganlar?",["Sa'd ibn Abu Vaqqos","Abbos","Hamza","Abdurrahmon ibn Avf"],"Onalari Omina bilan bir urug'dan — Bani Zuhra (Termiziy)."],
+ ["o","Abdulloh ibn Abbos qaysi Ummul mo'mininning jiyani edi?",["Maymuna","Oisha","Hafsa","Savda"],"Onasi Ummul Fazl — Maymunaning opasi."],
+ ["o","Payg'ambarimiz Madinadagi Bani Najjorni nega «tog'alarim» deganlar?",["Bobosi Abdulmuttalibning onasi shu urug'dan edi","Onasi shu urug'dan edi","Xadicha shu urug'dan edi","Ular Makkadan ko'chib kelgan edi"],"Salmo binti Amr — Bani Najjordan."],
+ ["s","Hiraqlga maktubni kim olib borgan?",["Dihya ibn Xalifa al-Kalbiy","Abdulloh ibn Huzofa","Hotib ibn Abu Balta'a","Amr ibn Os"],"Busro hokimi orqali yetkazilgan."],
+ ["s","Maktubni yirtgan podsho kim?",["Kisro Xusrav Parviz","Hiraql","Najoshiy","Muqavqis"],"Payg'ambarimiz: «Alloh ularning mulkini parcha-parcha qilsin», dedilar."],
+ ["s","Moriya onamizni hadya qilib yuborgan hokim kim?",["Muqavqis","Najoshiy","Hiraql","Munzir ibn Sovo"],"Hotib ibn Abu Balta'a elchi bo'lgan."],
+ ["s","Najoshiyga maktubni kim olib borgan?",["Amr ibn Umayya ad-Damriy","Ja'far ibn Abu Tolib","Dihya al-Kalbiy","Salit ibn Amr"],"Najoshiy iymon keltirdi."],
+ ["s","Payg'ambarimiz maktublarga bosgan muhrda nima yozilgan edi?",["Muhammad Rasululloh","Bismillah","La iloha illalloh","Allohu Akbar"],"Kumush uzuk (Buxoriy)."],
+ ["u","Qur'oni Karimda nechta sura bor?",["114","113","120","99"],"Fotihadan Nos surasigacha."]
+);
+INDEX.push(...QARINDOSH.flatMap(g=>g.L.map(x=>({sec:"Kim kimga kim",t:x[0]+" — "+x[1],d:x[2]+" qarindosh emikdosh amakivachcha ammavachcha qaynota tog'a",go:()=>openLib("qarindosh")}))),
+  ...MAKTUB.map(m=>({sec:"Maktublar",t:m[0]+" ("+m[1]+")",d:m[2]+" "+m[3]+" "+m[4]+" maktub elchi",go:()=>openLib("maktub")})),
+  {sec:"Raqamlarda",t:"Raqamlarda siyrat",d:"sonlar raqam yosh necha",go:()=>openLib("raqam")});
+
 </script>
 </body>
 </html>
